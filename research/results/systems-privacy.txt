@@ -1,0 +1,5 @@
+domain=[0,2], epsilon=1.0, geometric ratio=0.367879441
+conditioned-with-original-calibration max adjacent ratio: 3.138794313 > exp(epsilon)=2.718281828
+clamped geometric max adjacent ratio: 2.718281828 <= exp(epsilon)
+one remote write + 20-tick partition: 20 stale reads before healing (at 1 read/tick)
+all toy assertions passed
