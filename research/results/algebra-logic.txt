@@ -1,0 +1,4 @@
+modular subset-sum instances cross-checked: 8190
+probability instances cross-checked: 36
+counterexample to 'reachable residues form a subgroup': modulus 7, items [1], reachable {0,1}
+all exact integer/Fraction comparisons passed

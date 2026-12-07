@@ -1,0 +1,773 @@
+This is a peer-reviewed, accepted author manuscript of the following conference paper: Murray, A, Arulselvan, A,
+Cashmore, M, Roper, M & Frank, J 2023, A column generation approach to correlated simple temporal networks.
+in S Koenig, R Stern & M Vallati (eds), Proceedings of the International Conference on Automated Planning and
+Scheduling, vol. 33, AAAI Press, Palo Alto, CA, pp. 295-303. https://doi.org/10.1609/icaps.v33i1.27207
+
+
+
+      A Column Generation Approach to Correlated Simple Temporal Networks
+                            Andrew Murray1 , Ashwin Arulselvan1 , Michael Cashmore1 ,
+                                        Marc Roper1 , Jeremy Frank2
+                                          1
+                                            University of Strathclyde, Glasgow, UK
+                                         2
+                                      NASA AMES Research Center, Moffett Field, CA
+            {a.murray, ashwin.arulselvan, michael.cashmore, marc.roper}@strath.ac.uk, jeremy.d.frank@nasa.gov
+
+
+                            Abstract                                       A PSTN can be reduced to a strongly controllable STNU
+  Probabilistic Simple Temporal Networks (PSTN) represent               through truncating the distributions over durations. How-
+  scheduling problems under temporal uncertainty. Strong con-           ever, this discards some of the probability mass of the dis-
+  trollability (SC) of PSTNs involves finding a schedule to a           tribution, thus reducing the robustness of the schedule. A
+  PSTN that maximises the probability that all constraints are          variety of approaches have been introduced for solving SC
+  satisfied (robustness). Previous approaches to this problem           of PSTNs while maximising robustness (Tsamardinos 2002;
+  assume independence of probabilistic durations, and approx-           Fang, Yu, and Williams 2014; Santana et al. 2016; Lund
+  imate the risk by bounding it above using Boole’s inequality.         et al. 2017). However, these approaches either bound above
+  This gives no guarantee of finding the schedule optimising            the risk using Boole’s inequality which offers no guarantee
+  robustness, and fails to consider correlations between prob-          on optimising robustness; or solve a generic non-linear opti-
+  abilistic durations that frequently arise in practical applica-
+                                                                        misation problem which can be computationally expensive.
+  tions. In this paper, we formally define the Correlated Simple
+  Temporal Network (Corr-STN) which generalises the PSTN                Furthermore, all prior approaches assume independence of
+  by removing the restriction of independence. We show that             uncontrollable outcomes, which does not always hold. As
+  the problem of Corr-STN SC is convex for a large class of             an example consider a network of drones to be used in the
+  multivariate (log-concave) distributions. We then introduce           delivery of medical supplies to rural communities (Filippi
+  an algorithm capable of finding optimal SC schedules to Corr-         et al. 2022). The drone must fly between locations, picking
+  STNs, using the column generation method. Finally, we val-            up and dropping off supplies before they expire. Each leg of
+  idate our approach on a number of Corr-STNs and find that             the journey is subject to correlated temporal uncertainty as
+  our method offers more robust solutions when compared with            a result of weather factors such as wind speed and direction.
+  prior approaches.                                                     In vehicle routing problems correlation has been shown to
+                                                                        exist in travel times (Bakach et al. 2021), with coefficients
+                     1    Introduction                                  as high as 0.75 (Park and Rilett 1999).
+Simple Temporal Networks with Uncertainty (STNU) (Vi-                      In this paper we introduce the Correlated Simple Tem-
+dal and Ghallab 1996) are graphs used to represent and rea-             poral Network (Corr-STN) which generalises the PSTN by
+son over scheduling problems involving uncertain durations.             removing the assumption of independence. We show that the
+A solution to an STNU is a schedule at which to execute a               problem of optimising robustness is convex for a wide range
+number of time-points, such that the temporal constraints are           of log-concave distributions. This allows us to solve Corr-
+satisfied. STNUs capture uncertainty in the problem through             STN SC using one of the many available convex optimisa-
+the inclusion of set-bounded contingent links, over which               tion algorithms. We introduce one such approach leveraging
+the operator has no control. Continuous probability distri-             the column generation method (Gondzio, González-Brevis,
+butions are a more accurate representation of duration un-              and Munari 2016), in which we iteratively refine and opti-
+certainty; Probabilistic Simple Temporal Networks (PSTNs)               mise on an approximation of the distributions. This approach
+model the uncertain duration with a probability density func-           provides the decision maker the choice to trade-off numeri-
+tion (Tsamardinos 2002; Fang, Yu, and Williams 2014).                   cal time spent with an acceptable optimality guarantee.
+   When dealing with uncertainty in temporal networks, it                  We test our approach on a number of drone delivery tem-
+is typical to classify the problem in terms of controllability          poral planning problems and compare results against a lin-
+(Vidal 1999), which states how sophisticated an execution               ear program (LP) using Boole’s inequality (Santana et al.
+strategy is allowed. Strong Controllability (SC) asks if there          2016) and our approach assuming independence. We then
+is a single schedule robust to all uncertain outcomes, i.e.             perform Monte-Carlo simulations, simulating the execution
+all constraints are satisfied no matter what happens. How-              of each schedule on the Corr-STN and compare the robust-
+ever, PSTNs are rarely strongly controllable as the continu-            ness (the total probability of success) and accuracy of solu-
+ous probability distributions are unbounded.                            tions. We show that considering the correlations offers more
+Copyright © 2023, Association for the Advancement of Artificial         robust schedules than using Boole’s or assuming indepen-
+Intelligence (www.aaai.org). All rights reserved.                       dence. Although the robustness benefit of considering corre-
+
+
+
+
+                                                                    1
+                           A column generation approach to correlated simple temporal networks
+
+
+lations varied substantially, we typically experienced greater                 SC is a highly desirable property, as it offers the advantage
+improvements when the optimal robustness was low. When                      that a fixed-time schedule can be computed offline which
+the optimal robustness was less than 0.5, considering corre-                will work regardless of how the contingent links are realised
+lation offered an average robustness improvement of 8.51%                   at execution.
+over using Boole’s, and 3.50% over assuming independence.                      Without loss of generality, the requirement constraints can
+We also highlight that while Boole’s is a bounding approx-                  be separated into the set of controllable constraints Cc in the
+imation of the true robustness, it can be grossly inaccurate,               form: c(bj , bi ) = bj − bi ∈ [lc,ij , uc,ij ] and uncontrollable
+whereas assuming independence can be more accurate but                      constraints Cu in the form: c(ej , bi ) = ej − bi ∈ [lc,ij , uc,ij ]
+is not guaranteed to give a conservative estimate of robust-                or c(bj , ei ) = bj − ei ∈ [lc,ij , uc,ij ], such that we can write
+ness. On the other hand, considering the correlation gives                  uncontrollable constraints as:
+an accurate approximation of the true robustness but is more
+computationally expensive versus the other two approaches.                               c(ej , bi ) = bj + ωj − bi ∈ [lc,ij , uc,ij ]          (1)
+   In Section 2 we introduce the definitions for PSTN SC. In                             c(bj , ei ) = bj − bi − ωi ∈ [lc,ij , uc,ij ]          (2)
+Section 3 we place the contribution of this paper in context
+with respect to related work. In Section 4 we motivate the                  To check whether an STNU S is strongly controllable, it is
+importance of considering correlations through reference to                 sufficient to check that the requirement constraints are satis-
+a toy example and formally define the Corr-STN. In Sec-                     fied for the worst possible projection of the contingent links.
+tion 5 we highlight how Corr-STN SC can be encoded as a                     For constraints of the form (1) we have:
+convex optimisation problem. In Section 6 we present one                                max             c(ej , bi ) := ug,j ≤ bi − bj + uc,ij   (3)
+possible solution approach utilising the column generation                         ωj ∈[lg,j ,ug,j ]
+method. In Section 7 we describe the setup and results of                                min            c(ej , bi ) := lg,j ≥ bi − bj + lc,ij   (4)
+our experimental evaluation. We conclude and address av-                            ωj ∈[lg,j ,ug,j ]
+enues for future research in Section 8.
+                                                                            And for constraints of the form (2):
+                      2    Background                                                    max            c(bj , ei ) := ug,i ≤ bj − bi − lc,ij   (5)
+                                                                                    ωi ∈[lg,i ,ug,i ]
+A Simple Temporal Network with Uncertainty (STNU) (Vi-
+dal and Ghallab 1996) is a graph in which the nodes cor-                                 min            c(bj , ei ) := lg,i ≥ bj − bi − uc,ij   (6)
+                                                                                    ωi ∈[lg,i ,ug,i ]
+respond to time-points and the edges (links) correspond to
+durations between the time-points. In STNU semantics, a                     For further details on solving STNU SC, we refer the reader
+distinction is made between contingent links, for which the                 to a relevant paper (Morris and Muscettola 2005; Cimatti,
+duration of the interval is uncertain, and requirement links                Micheli, and Roveri 2015).
+for which we can choose the duration.
+Definition 1 (STNU). A STNU is a tuple, S U =                               Probabilistic Simple Temporal Networks When suffi-
+⟨Tc , Tu , C, G⟩ where bi ∈ Tc is the set of controllable time-             cient data is available, it is more accurate to model the space
+points and ei ∈ Tu is the set of un-controllable time-points,               of projections of a contingent link by a probability density
+such that ti ∈ {Tc ∪ Tu }. The set C is the set of tempo-                   function. This allows the scheduling process to focus on the
+ral requirement constraints between two time-points, nor-                   durations most likely to be realised at execution. Probabilis-
+mally written in the form c(tj , ti ) = tj − ti ∈ [lc,ij , uc,ij ].         tic Simple Temporal Networks (PSTN) were introduced in
+The set G is the set of contingent links given in the form                  (Tsamardinos 2002; Fang, Yu, and Williams 2014).
+g(ei , bi ) = ei − bi ∈ [lg,i , ug,i ]. Here lc∨g , uc∨g is the upper       Definition 3 (PSTN). A PSTN is a tuple, S P =
+and lower limits for the constraint or contingent link respec-              ⟨Tc , Tu , C, D⟩, where Tc , Tu and C are as per the STNU.
+tively. Let s (b) ∈ R+ be the assignment of a value to the                  The set of probabilistic constraints D, are in the form
+controllable time-point b. Let o (e) ∈ R+ be the value ob-                  d(ei , bi ) = ei − bi = Xi , where Xi is a random variable
+served by an uncontrollable time-point e. A projection of a                 with a set of outcomes Ωi , probability density function f (ωi )
+contingent link gi is ωi := o(ei ) − s(bi ).                                and cumulative probability function F (z) = P (Xi ≤ z).
+   The key challenge is that the set of contingent links may
+                                                                            PSTN SC and Risk in Literature It is impossible to find
+take any random value within their bounds, and therefore an
+                                                                            a schedule that will work for all values in an unbounded dis-
+effective execution strategy must consider all possible pro-
+                                                                            tribution. As a result, it is typical to truncate the distribution
+jections for each contingent link.
+                                                                            by neglecting the extreme, unlikely outcomes in the tails,
+Strong Controllability Controllability of an STNU can be                    i.e: Ω∗i = [ld,i , ud,i ]. If we denote by d∗ (ei , bi ) the trans-
+separated into 3 categories (strong, dynamic, weak) and can                 formed probabilistic constraint with value defined by ran-
+be considered as a way of classifying how much control is                   dom variable X∗i and set of outcomes Ω∗i , then performing
+needed to satisfy all constraints (Vidal 1999).                             this transformation transforms the probabilistic constraint
+Definition 2 (Strong Controllability). Denote Ω, the space                  to a contingent link, i.e. d∗ (ei , bi ) = ei − bi = X∗i ∈
+of outcomes of the contingent links: Ω = ×g∈G [lg , ug ]. Let               [ld,i , ud,i ] ≡ g(ei , bi ). Applying this transformation to all
+the schedule s be the assignment: s(b), ∀b ∈ Tc . An STNU S                 d ∈ D is equivalent to transforming the PSTN, S P to an
+is said to be strongly controllable if: ∃s | ∀ω ∈ Ω, s satisfies            equivalent STNU, S ∗U . However the schedule is now only
+all constraints.                                                            robust to the outcomes considered in S ∗U (see Figure 1).
+
+
+
+
+                                                                        2
+                             A column generation approach to correlated simple temporal networks
+
+
+          ���
+                                                                        solver, combined with a conflict detection mechanism based
+                                                                        on identification of negative cycles in STNUs.
+          ���                                                              To the best of the authors’ knowledge, all previous ap-
+                                                                        proaches to PSTN SC assume independence (Lund et al.
+       � ���                                                            2017; Fang, Yu, and Williams 2014; Yu, Fang, and Williams
+       ���
+          ���                                                           2015; Santana et al. 2016; Tsamardinos 2002), and either
+                                                                        use Boole’s inequality to bound above the risk (Fang, Yu,
+          ���
+                                                                        and Williams 2014; Yu, Fang, and Williams 2015; Santana
+                                                                        et al. 2016), or solve a generic non-linear optimisation prob-
+                 �       �     �    �    �     ��   ��                  lem (Tsamardinos 2002; Wang and Williams 2015). Using
+                                                       �                Boole’s inequality permits the use of LPs, however it is not
+                                                                        guaranteed to return the optimal solution maximising ro-
+Figure 1: Figure showing risk associated with squeezing a               bustness (see Section 4); procedures used to solve generic
+probabilistic constraint to an equivalent contingent link.              non-linear optimisation problems offer no guarantee on ei-
+                                                                        ther optimality or computational efficiency.
+                                                                           The main contributions of this paper is that we show in
+The probability mass excluded by performing this transfor-              Section 5 that PSTN SC can be modelled as a convex opti-
+mation is the risk of S ∗U , while the probability mass con-            misation problem enabling globally optimal, robust sched-
+sidered is the robustness. We refer to Fang, Yu and Williams            ules to be found. We suggest one such approach to solve
+(2014) for a definition of robustness and risk, written in its          this problem in Section 6, that has been employed in convex
+equivalent form below.                                                  optimisation literature. Rather than using piecewise linear
+Definition 4 (Robustness and Risk). We denote ΩR ⊆ Ω                    approximations of the CDF which is not convex (see San-
+and c(ω) the value of each constraint c ∈ C given an out-               tana (2016)), we form inner approximations of the negative
+come ω. If ω ∈ Ω and for every c ∈ C, c(ω) ∈ [lc,ij , uc,ij ]:          log of the CDF which is convex. These inner approxima-
+then ω ∈ ΩR . The robustness Γ, is P (ΩR ), while the risk ∆,           tions are analogous to piecewise linear approximations in
+is P (Ω̄R ), where Ω̄R denotes the complement of the set ΩR .           one dimension, however generalise to polyhedral approxi-
+                                                                        mations at higher dimensions. This makes it possible to ap-
+   Since the joint probability functions, P (ΩR ) and P (Ω̄R )          proximate multivariate random variables and consequently
+may be non-trivial, it is typical to treat each probabilistic           consider correlations in the optimisation, which we motivate
+constraint independently,
+                   Q        such that the robustness can be             in the coming section.
+evaluated: ΓQ =      d∈D P (ld ≤ X ≤ ud ) and the risk:
+∆ = 1 − d∈D (P (ld ≤ X ≤ ud )). The values of ud                                       4    Motivating Example
+and ld are determined through the SC relationships, equa-
+tions (3) to (6), by substituting lg , ug for ld , ud . To permit       We motivate our approach by discussing the toy example
+a linear formulation, it is possible to bound above the risk            given in Figure 2. Consider a drone used in the transporta-
+using Boole’s inequality. The                                           tion of medical supplies. After being notified of a potential
+                             P robustness can then be ap-
+                                                                        delivery, the drone must fly from a depot to a location to pick
+proximated through:    Γ =      d∈D (F (ud ) − F (ld )), while
+               P
+the risk: ∆ = d∈D (1 − F (ud ) + F (ld )).                              it up. The travel time of this leg of the journey (e1 − b1 ) is
+                                                                        described by the random variable X1 ∼ N (60, 10). After it
+                     3       Related Work                               has collected the supplies it must fly to the drop off point and
+                                                                        deliver the supplies within the required time-frame (between
+Tsamardinos (2002) takes a risk minimisation approach to                0 and 160 minutes after setting out e2 − b1 ). This leg of the
+PSTN SC, and makes use of assumptions to leverage Se-                   journey (e2 − b2 ) can also be described by the random vari-
+quential Quadratic Programming. Santana et al. (2016) and               able X2 ∼ N (100, 25). We want to find the schedule that
+Lund et al. (2017) make varying assumptions to permit the               maximises robustness Γ. We have two uncontrollable con-
+use of LPs to allocate risk in PSTNs. Santana et al. pose and           straints c(b2 , e1 ) and c(e2 , b1 ). From (1) and (2) we have:
+solve an LP using Boole’s inequality and piecewise linear
+approximations of the cumulative density function (CDF);                             c(b2 , e1 ) ≡ 0 ≤ b2 − b1 − X1 ≤ ∞
+Lund et al. iteratively pose and solve an LP using non-                             c(e2 , b1 ) ≡ 0 ≤ b2 + X2 − b1 ≤ 160
+bounding approximations of the probability mass on the tails
+of the probability distributions.                                       The only decision variable is the difference between the time
+   Fang et al. (2014) introduced the CC-PSTN: by enforc-                assigned to b2 and b1 . W.l.o.g. we assume b1 = 0.
+ing an allowable tolerance on the risk as a constraint in the
+                                                                        Boole’s Inequality Using Boole’s inequality we can for-
+system. Some other objective function could then be opti-
+                                                                        mulate the objective as:
+mised, while ensuring that the schedule risk does not exceed
+the bound. In some instances, the risk required to enforce SC           max{P (b2 −∞ ≤ X1 ≤ b2 )+P (−b2 ≤ X2 ≤ −b2 +160)}
+can be deemed too high. Yu et al. (2015) extend the chance-              b2
+constrained framework to the Relaxable CC-PSTN by per-                  If we consider first that b2 = 75 then we have:
+mitting the use of soft constraints which can be relaxed. The
+relaxable CC-PSTN is solved by Yu et al. using a nonlinear              (FX1 (75) − FX1 (−∞)) + (FX2 (85) − FX2 (−75)) = 1.21
+
+
+
+
+                                                                    3
+                                 A column generation approach to correlated simple temporal networks
+
+                                      Deadline
+                                      [0, 160]                                    b2 five minutes earlier (b2 = 62) such that the robustness
+                                                                                  Γ = 0.44. Considering correlation in the scheduling process
+                                                                                  offers a 12.8% improvement in robustness.
+               b1                e1              b2                 e2
+                     Travel           Collect             Travel                     To explain this difference we refer to Figure 3, which
+                    N (60, 10)        [0, ∞]          N (100, 25)
+                                                                                  shows a contour plot of the joint probability density func-
+         �                                                                        tion of X = [X1 , X2 ]. With b2 = 67, the robustness is given
+
+                                      � ��
+                                         �
+                                                                                  by the volume beneath the contour plot within a rectangle
+         �
+                    �� ���� ��
+                                                                                  with dimensions −∞ ≤ X1 ≤ 67 and −67 ≤ X2 ≤ 93
+          �         � � ������                                                    (shown by the vertical and horizontal blue lines). The di-
+          �
+                    ����         ��                                               mensions of the box are fixed by the constant bounds, [lc , uc ]
+                    � � ���
+                                                                                  associated with each uncontrollable constraint. Finding the
+                    �� �� �� �
+         ��                                                                       schedule that optimises robustness, involves moving the box
+                    �� �� �� �
+          �
+                                                                                  (by changing the schedule), such that it covers as much of
+                                                                                  the probability mass as possible. This in turn is dependent
+          �                                                                       on the underlying distribution - for which correlation may
+               �         �            �               �            �     ��       have a significant effect. For the correlated case the opti-
+                                                                                  mal occurs at b2 = 62, such that the rectangle has bounds
+                                                                                  −∞ ≤ X1 ≤ 62 and −62 ≤ X2 ≤ 98 (shown by the
+Figure 2: Image showing toy example (above) and compar-
+                                                                                  vertical and horizontal red lines).
+ison of robustness using Boole’s versus actual robustness
+with varying correlation coefficient ρ (below).                                   Objective Accuracy It’s worth noting that if you assume
+                                                                                  independence, you are not guaranteed to have a conserva-
+                                                                                  tive estimate of the actual robustness. For example in Fig-
+Next we consider that b2 = 67 so we have:                                         ure 2, with ρ = 0, the robustness from the model would be
+                                                                                  Γ = 0.3. The decision maker would be expected to make
+(FX1 (67) − FX1 (−∞)) + (FX2 (93) − FX2 (−67)) = 1.14                             a decision based on this value, whereas in reality the ro-
+Using Boole’s, b2 = 75 is clearly the better schedule.                            bustness experienced could be much lower. If correlation
+                                                                                  ρ = −0.9 was experienced at execution time, the actual ro-
+Joint Outcome with Independence If we consider the                                bustness from the schedule b2 = 67 would be Γ = 0.16.
+joint outcome with independence then the objective is:                            Referring to Figure 3 can offer some insight into this ef-
+max{P (b2 − ∞ ≤ X1 ≤ b2 )P (−b2 ≤ X2 ≤ −b2 + 160)}                                fect. When we solve assuming independence, the solution is
+ b2                                                                               a conservative approximation of the probability mass under
+                                                                                  the blue contour plot, enclosed within the blue box. The ac-
+For b2 = 75:
+                                                                                  tual robustness is the probability mass under the red contour
+ (FX1 (75) − FX1 (−∞)) (FX2 (85) − FX2 (−75)) = 0.26                              plot (also within the blue box). This is not guaranteed to be
+                                                                                  strictly less than the equivalent probability mass under the
+And b2 = 67:                                                                      independent pdf. While the optimal schedule for Boole’s and
+ (FX1 (67) − FX1 (−∞)) (FX2 (93) − FX2 (−67)) = 0.30                              correlation ρ = −0.9 are similar, the objective of Boole’s,
+                                                                                  Γ = 1.2 offers nothing to a decision maker who has to rea-
+Considering the joint outcome, the optimal solutions are                          son over the risk of the schedule. Under such circumstances
+switched with the schedule b2 = 67 offering a 15% increase                        it becomes necessary to consider the correlation directly. We
+in robustness versus the solution returned using Boole’s in-                      now formally introduce the Corr-STN:
+equality. This effect is observed in greater detail in Figure 2.                  Definition 5 (Corr-STN). A Corr-STN is a tuple, S C =
+                                                                                  ⟨Tc , Tu , C, D, R⟩, where Tc , Tu and C are as per the PSTN.
+Joint Outcome with Correlation We will now show that,                             R is the set of correlations involving a number of probabilis-
+even considering the joint outcome with independence is not                       tic constraints with correlation matrix ϱ. Each r ∈ R defines
+necessarily guaranteed to return optimal solutions if the cor-                    an n dimensional multivariate normal vector X ∼ (µ, Σ)
+relation is experienced when the schedule is executed.                            with mean vector µ and covariance matrix Σ. The set D is
+   We return to the drone example and consider that the                           the set of independent probabilistic constraints. If there are
+travel times X1 and X2 are correlated due to uncertainty                          no correlations, then the set R = ∅ and the set D is the set
+in wind speed. We plotted the robustness for varying b2 and                       of all independent probabilistic constraints as per the PSTN.
+varying correlation coefficient ρ in Figure 2. Considering a
+fixed schedule of b2 = 67, with ρ = 0 we have indepen-                                         5    Corr-STN SC is Convex
+dence and consequently the robustness is as per the previous                      In this section we show how Corr-STN SC can be formulated
+section Γ = 0.30. On the other hand, if the two variables                         as a convex optimisation problem.
+have correlation ρ = 0.9 then the robustness Γ = 0.39. If we
+were to assume independence in the optimisation then this is                      Decision Variables The decision variables include the
+the best robustness we can hope for. It is clear from Figure                      vector of controllable time-points x, and the vector of lower
+2, that better robustness can be achieved through scheduling                      and upper bounds z (introduced below).
+
+
+
+
+                                                                              4
+                              A column generation approach to correlated simple temporal networks
+
+               ��
+                                                                                  ity function is also log-concave and so is any linear trans-
+                                                                                  formation of it (Prékopa 1971, 1973). The result is that the
+               ��                                  � ��
+                                                                                  functions Fr and Fd are log-concave. It should be noted
+                                                                                  that many interesting distributions contain this characteristic
+               ��                                                                 (Prékopa 2003), the multivariate normal distribution being
+                                                                                  one such family. Another important property of log-concave
+           � ��                                                                   functions is that the product of log-concave functions is also
+                                                                                  log-concave, and therefore:
+               �                                                                                            !
+                                                                                             Y        Y           X             X
+                                                                                        log       Fr      Fd =         log Fr +      log Fd
+               �                                   ��
+                                                                                             r∈R      d∈D          r∈R           d∈D
+                                                                                  is concave. As a result we can reformulate the optimisation
+               � �      �      �      �       �     ��     ��                     problem as a convex one:
+                                       �                                                   X         X
+                                                                                      min{     ϕr +       ϕd | z ≤ T x + q, Ax ≤ β}       (7)
+                                                                                      x,z
+Figure 3: Image showing bi-variate normal distribution                                      r∈R           d∈D
+probability density function with and without correlation.                        Where ϕr = − log Fr and ϕd = − log Fd .
+                                                                                  Running Example Consider the small Corr-STN from
+Controllable Constraints The controllable constraints                             Figure 2. In this example, we have no controllable con-
+can be written in the form of two less than inequalities:                         straints, no independent probabilistic constraints and only
+bj − bi ≤ uc,ij and bi − bj ≤ −lc,ij , such that they rep-                        one correlation defining a multivariate normal distribution
+resent a polyhedron: Ax ≤ β, where A is the coefficient                           X = [X1 , X2 ]. The uncontrollable constraints associated
+matrix of values, Aij ∈ {−1, 1, 0}, β is the vector of bounds                     with the correlation are c(b2 , e1 ) for X1 and c(e2 , b1 ) for
+βi ∈ {uc , −lc } and x is the decision variable vector.                           X2 respectively. We encode this as:
+                                                                                               " ur,1 # 
+                                                                                                           −1 1             0 
+Independent Probabilistic Constraints For each d ∈ D,                                            ur,2       1 −1       b1
+                                                                                                                          
+                                                                                                 −lr,1 ≤ 1 −1 b2 + 160         ∞
+we have a number of uncontrollable constraints preced-                                            −lr,2         −1 1             0
+ing/succeeding it. From (3) to (6), we can write the uncon-
+trollable constraints in the form: bi − bj + lc,ij ≤ Xj ≤                           The objective is to find the value of vectors x = [b1 , b2 ]T ,
+bi −bj +uc,ij and bj −bi −uc,ij ≤ Xi ≤ bj −bi −lc,ij . Conse-                     and z = [ur,1 , ur,2 , −lr,1 , −lr,2 ]T that minimises ϕr .
+quently we have the matrix inequality zd ≤ Td x + qd , where
+zd,i ∈ {ud , −ld }, Td,ij ∈ {−1, 1, 0} and qd,i ∈ {uc , −lc }.                                              6    Method
+The probability that the constraint is satisfied is given by the                  The key result of the previous section is that the problem
+probability function Fd = P (ld ≤ X ≤ ud ).                                       is convex, allowing use of a rich suite of existing solu-
+                                                                                  tion methods. For a recent survey, we refer to Van Ack-
+Correlations For each correlation r ∈ R, we write the                             ooij (2020). In the coming section, we introduce one such
+nr uncontrollable constraints involved in the correlation in                      method that forms an inner approximation of the convex
+the form: zr ≤ Tr x + qr . The difference here is that we                         functions ϕd and ϕr using a number of generated approxi-
+have more than one random variable involved in each cor-                          mation points (hereby referred to as columns) (Fábián et al.
+relation. The vector of upper and lower bounds are in the                         2018; Fábián 2021). The problem is then solved via the col-
+form ur = [ur,1 , . . . , ur,nr ]T and lr = [lr,1 , . . . , lr,nr ]T ,            umn generation procedure as outlined in Algorithm 1, in
+and therefore calculating the probability that the constraints                    which two optimisation phases are iteratively solved:
+are satisfied involves calculating the joint probability func-
+tion Fr = P (lr ≤ X ≤ ur ), for the multivariate distribution                     1. The Restricted Master Problem (RMP), which solves
+X ∼ N (µ, Σ) as per Definition 5.                                                     the probability maximisation problem using the columns
+                                                                                      generated so far (line 4).
+Objective Function For each d ∈ D and r ∈ R, we know                              2. A Column Generation Problem (CGP) for each func-
+that the lower and upper bounds ld , ud and lr , ur are directly                      tion ϕd and ϕr , which finds the best new column to in-
+encoded in the vectors zd and zr which represent rows of a                            clude in the RMP (line 7).
+vector z, such that z = [zd1 , . . . , zd|D| , zr1 , . . . , zr|R| ]T . The
+                                                                                     The results of the RMP and CGP are stored in modelR
+objective function is to maximise the robustness Γ giving the
+                                                                                  and modelC respectively. We extract the dual values (mod-
+following optimisation problem:
+                                                                                  elR.duals) from the solution to the RMP, and use them to
+                                                                                  model the reduced cost which we set as the objective to the
+             Y       Y
+       max{      Fr      Fd | z ≤ T x + q, Ax ≤ β}
+         x,z                                                                      CGP (modelC.objective). Since we are minimising reduced
+               r∈R      d∈D
+                                                                                  cost, any column whose reduced cost is negative is called
+On Convexity Following from above,Qthe only Q        non-linear                   an improving column. If an improving column can be found
+function here is the robustness Γ =          r∈R Fr    d∈D Fd ,                   (line 8), we set terminate to False (line 9), and add the new
+used in the objective. If the probability distribution of a ran-                  column (line 10). The process then repeats until no improv-
+dom vector X is log-concave, then the cumulative probabil-                        ing column can be found.
+
+
+
+
+                                                                              5
+                           A column generation approach to correlated simple temporal networks
+
+
+ Algorithm 1: Algorithm for SC of Corr-STN                                                             Kr
+                                                                                                      XX                     Kd
+                                                                                                                            XX
+   Input : A Corr-STN, S       C                                                               min              ϕir λir +             ϕid λid
+                                                                                                x,λ
+                                                                                                      r∈R i=1               d∈D i=1
+   Output: An optimisation model modelR containing
+             a schedule that optimises robustness.
+ 1 columns ← getInitialColumn(S );
+                                     C                                      s.t. Ax ≤ β
+ 2 terminate ← False;                                                           Kr
+                                                                                X
+ 3 while terminate ← False do                                                         λir zri ≤ Tr x + qr                               r ∈ R (dual : πr )
+ 4     modelR ← RMP(columns, S C );                                             i=1
+
+ 5     terminate ← True;                                                        Kd
+                                                                                X
+ 6     for function ∈ D ∪ R do                                                        λid zdi ≤ Td x + qd                               d ∈ D (dual : πd )
+ 7         modelC ← CGP(modelR.duals, f unction);                               i=1
+                                                                                Kr
+ 8         if modelC.objective < 0 then                                         X
+ 9              terminate ← False;                                                    λir = 1                                           r ∈ R (dual : νr )
+                                                                                i=1
+10              columns.add(modelC.solution)
+                                                                                Kd
+11         end                                                                  X
+                                                                                      λid = 1                                           d ∈ D (dual : νd )
+12     end
+                                                                                i=1
+13 end
+                                                                                xi , λ i ≥ 1
+   Return: modelR
+
+                                                                                                     Figure 5: Master Problem
+
+                                                      �                     ϕir refers to ϕr (li , ui ). The inner approximation would be:
+                                                      �                           1
+                                                                                    ur,1 ... uK
+                                                                                                     
+                                                                                              r,1         λ1r     −1 1          0 
+                                                                                     1        K
+                                                                                  ur,2 ... ur,2   .             1 −1
+                                                                                                                           b1 
+                                                                                  −l1 ... −lK  ..            ≤ 1 −1 b2 + 160     ∞
+                                                                                      r,1      r,1                                 0
+                                                                                     1         K           λK      −1 1
+                                                                                   −lr,2 ... −lr,2          r
+                                                      �                                            
+                                                                                                  1
+                                                                                                λr                                        K
+                                                     �
+                                                                                   [ 1...1 ]  ...  = 1,
+                                                                                                                                          X
+                                                                                                                  λir ≥ 0,       ϕr =            ϕir λir   (9)
+                                                                                                λK
+                                                                                                 r
+                                                                                                                                           i=1
+
+
+Figure 4: Inner approximation for a bivariate convex func-                  While the column: z i = [uir,1 , uir,2 , −lr,1
+                                                                                                                       i       i
+                                                                                                                           , −lr,2 ].
+tion ϕ(z). The red crosses are the approximation points                     Restricted Master Problem If we form an inner approx-
+(columns) z i at which the function has been evaluated and                  imation for each independent probabilistic constraint and
+the black dots are the function evaluations ϕi .                            correlation using (8), we can re-write (7) in its approximate
+                                                                            form as a linear program as shown in Figure 5. We refer
+                                                                            to this as the Master Problem (MP). Notice that we have
+Inner Approximation Note that ϕr and ϕd are the only                        replaced the z variables in (7) with λ variables. With each
+nonlinear functions in (7) and they are convex. For any con-                point, z i , in our base we can associate a column of coef-
+vex function ϕ, if we have enumerated sufficiently many fi-                 ficients in the constraint matrix corresponding to the vari-
+nite points, {z 1 , z 2 , ..., z K }, referred to as base (see (Geof-       able λi (as shown in (9)). The value of the lambda variables
+frion 1970)), in its domain, and let ϕi := ϕ(z i ), then we can             allow for the convex combination of the columns enumer-
+approximate min ϕ(z) with :                                                 ated so far. We refer Kr , Kd as the number of columns gen-
+                                                                            erated for each correlation r and independent probabilistic
+                 XK          K
+                             X                                              constraint d. Likewise we refer λr as the Kr dimensional
+             min{   ϕ i λi :   λi = 1, λi ≥ 0}                   (8)        vector of variables associated with the columns of a corre-
+                    i=1         i=1                                         lation r and λd as the Kd dimensional vector of variables
+                                                                            associated with the columns generated for an independent
+where K depends on the desired level of approximation (see                  probabilistic constraint d.
+Figure 4). Note that from henceforth the notation i refers to                  K can be prohibitively large when solving the MP in Fig-
+the ith column. Since the inner approximation is an over-                   ure 5 directly. In addition, we are only interested in the
+estimate of the convex functions ϕr and ϕd , it is a conserva-              columns from our base that are in the vicinity of the op-
+tive approximation of the robustness Fr and Fd .                            timal solution. The key idea is that we iteratively solve a
+                                                                            restricted version, that we refer to as the Restricted Mas-
+Running Example To highlight this we return to the run-                     ter Problem (RMP), where only a subset, {z 1 , . . . , z k } such
+ning example. Assume that we have evaluated the function                    that k << K, of our base is considered. Note that the opti-
+ϕr at a number of points: li , ui for i = 1, 2, .., K, such that            mal solution to the RMP is always feasible to the MP. For it
+
+
+
+
+                                                                        6
+                           A column generation approach to correlated simple temporal networks
+
+
+to be optimal, none of the unconsidered columns in our base               There exists efficient algorithms capable of calculating cu-
+would improve the objective when included in the RMP. If                  mulative probabilities of multivariate normal distributions
+no such column exists, then the optimal solution of the RMP               (e.g. (Genz 1992)). Prekopa (2013) proves it is possible to
+is also optimal to the MP.                                                analytically evaluate the gradient of the function F (z) for
+                                                                          multi-variate normal distributions using the same efficient
+Finding an Initial Feasible Point In order to initialise the
+                                                                          algorithm (Van Ackooij et al. 2010, 2011). For a formula for
+algorithm, we must find an initial column z 0 , for which the
+                                                                          the case, ∇F (l, u) which relies on the same result, we refer
+RMP has a feasible solution. Any previous PSTN SC algo-
+                                                                          the reader to (Van Ackooij et al. 2010).
+rithm can be used to generate a feasible point. To see this,
+consider that we obtain a schedule, i.e. an assignment of a               Stopping Criteria Using the objectives of the RMP and
+value to all the controllable time-points: x0 ∈ Rn , which                CGP’s, we can derive bounds on optimality and terminate
+satisfies all the constraints. The equivalent column can then             the algorithm when this bound falls below a certain thresh-
+be evaluated as z 0 = T x0 + q. Many efficient PSTN SC                    old. We denote M, the optimal objective to the RMP on
+algorithms exist capable of finding such a feasible point, for            iteration k, is a valid upper bound to the master problem. If
+details on how to implement such an algorithm, we refer the               Cr and Cd are the optimal solutions to the CGP associated
+reader to the relevant paper (Tsamardinos 2002; Fang, Yu,                 with correlation r and independent probabilistic
+                                                                                                                  P        constraint
+                                                                                                                             P        d
+and Williams 2014; Santana et al. 2016; Lund et al. 2017).                respectively on iteration k, then M + r∈R Cr + d∈D Cd
+                                                                          is a valid lower bound on the optimal solution. We define
+Column Generation A column is said to be an improv-
+                                                                          some allowable tolerance, ε. After each iteration, we check
+ing column if the reduced cost is negative (Dantzig 1963).
+                                                                          the following condition: (U B − LB)/LB ≤ ε, and termi-
+Given a linear program minx {cT x | Ax ≤ b, xi ≥ 0}, any
+                                                                          nate the algorithm when it is satisfied.
+variable xi that takes a zero value in the simplex procedure
+is known as a non-basic variable. The reduced cost of in-
+troducing a non-basic variable xi into the simplex basis is:                          7   Experimental Evaluation
+       T
+ci − Ai y, where Ai refers to column i of matrix A and y is               PDDL (Fox and Long 2003) problem instances were gen-
+the dual vector associated with the constraint Ax ≤ b.                    erated for a drone delivery domain. To generate Corr-STN
+                                                                          instances, each problem was solved using the temporal plan-
+Running Example Returning to the ongoing example, we                      ner OPTIC (Benton, Coles, and Coles 2012). The best plan
+show how to generate an improving column zrk+1 , for ϕr .                 found within 10 minutes was saved as an STN. For each
+The objective coefficient would be ck+1 = ϕk+1 r   . From (9),            STN, we then generate 10 separate PSTN instances by sam-
+the column of coefficients in the constraint matrix associated            pling mean and standard deviations to apply to actions. For
+with variable λk+1 is Ak+1 = [zrk+1 , 1]T and from Figure 5               each PSTN, we then create 3 separate Corr-STN instances
+the dual vector y = [πr , νr ]. We can therefore find the best            by sampling random correlation matrices of size 2, 3 and
+improving column by minimising reduced cost, i.e. solving                 4. Finally TIL deadlines were then varied to generate Corr-
+the following optimisation problem.                                       STN problems with a wide variety of robustness. The result
+                                                                          was a total of 5850 Corr-STN problem instances of which
+    min{ϕr (zr ) − zrT πr − νr } := min {− log F (lr , ur )
+      zr                                  lr ,ur                          4872 could be solved 1 .
+                                                                           Each Corr-STN was then solved using three methods: an
+                              πur
+              −[ur , −lr ]          − νr | ur > lr }           (10)       SC Linear Program with Boole’s inequality (implementa-
+                              πl r
+                                                                          tion of the PARIS algorithm from Santana et al. (2016)) (re-
+Such that πur,i =
+                        P                                                 ferred to as Boole’s); Column Generation method assuming
+                           {j:zr,j =ur,i } πr,j refers to element i
+in vector πur , where j = 1, 2, ..., m and m is the num-                  independence (referred to as Independent); Column Gen-
+                                                                          eration with correlation (referred to as Correlated). Python
+         P in constraint matrix zr ≤ Tr x + qr . Similarly
+ber of rows
+                                                                          was used for the implementation with Gurobi as the linear
+πlr,i = {j:zr,j =−lr,i } πj refers to element i in vector πlr .
+                                                                          programming optimiser, and the SLSQP solver within the
+To prevent domain errors with log(0), we constrain the up-                python package SciPy as the column generation solver.
+per bound to be greater than the lower bound, ur > lr .
+   We refer to this as the Column Generation Problem                      Robustness To assess the robustness we simulated each
+(CGP). We solve one CGP for all r ∈ R and d ∈ D. If                       schedule, for each Corr-STN, 20,000 times and calculated
+no improving column can be found for any function, at any                 the Monte-Carlo robustness. Boole’s and independent ro-
+iteration, then it is not possible to find another variable λk+1          bustness were then compared to correlated, and the percent-
+(and column z k+1 ) which will improve the objective when                 age difference plotted in Figure 6a.
+entered into the simplex basis. In other words, our inner ap-                The improvement in robustness when we consider cor-
+proximation already contains the optimal solution and so we               relation versus using Boole’s is substantial but has a wide
+can terminate the algorithm. The convergence of this proce-               variance. In general, we see a significant improvement on
+dure has been shown in (Dantzig 1963).                                    problems in which the optimal robustness is low with some
+   In order to solve (10) it is necessary to efficiently compute          cases offering up to 80% improvement. The intuition for this
+the gradient vector. This can be evaluated as:                            can be gained from Figure 3. As discussed in Section 4, the
+                                                          
+                                         ∇F (lr , ur )    π                   1
+                                                                                Source code and benchmark problems can be accessed online
+                     T
+                                                        − ur
+                                
+     ∇ ϕ(zr ) − zr πr − νr = −
+                                           F (lr , ur )    πlr            at: https://anonymous.4open.science/r/corr-stn/
+
+
+
+
+                                                                      7
+                               A column generation approach to correlated simple temporal networks
+
+Note: ΓM C and ΓT H refer to the Monte Carlo robustness, and theoretical robustness obtained from the optimisation model. The
+
+
+
+
+                                                                                                                                   ��
+                                                                                                                                    �
+notation b, i, c, c2, c3 and c4 refer to the results for Boole’s, independent, all correlated cases, and correlated cases of sizes 2, 3
+and 4 respectively. Figures 6a and 6c are plotted against the optimal probability, as obtained from the Monte Carlo simulations
+considering correlation.
+
+                                                        � �             �����
+     ��                                  ��
+                                                                                                 ���                         ��
+
+
+
+     ��
+          ��
+          �
+              �
+                                         ��
+
+                                         ��        ��
+                                                        ��
+
+                                                                                 �
+                                                                                     �
+                                                                                         �
+                                                                                             �
+
+
+                                                                                                                            ��
+                                                                                                                              �
+
+                                                                                                                                   �� �
+
+                                                                                                                                       �
+                                                   �                                                                                        �
+
+
+                                         ��        �� ��                     �
+                                                                                 �
+                                                                                                                                       ��
+ �                                                 �                                                                      ������
+                                                                                                                       �����
+�
+                                                   ��                        �
+�    ��                                            �
+
+                                                   �� ��              �
+                                                                       �
+                                                                        �                                    �
+                                                                                                                                                                 ���
+
+     ��
+                                                   �
+                                                   �                �
+                                                                     �
+                                                                                                             �
+                                                                                                                           ���                                   ��
+                                                        ��          �                                                      ���                                   ��
+                                                                                                             �
+                                                              ���                                                                                                ��
+     �                                                                                                       �             ���
+                                                         �
+          �       �   �        �     �     �                  � �       ��                   ��         ��                         �        �   �        �   �        �
+                          ��                                                 ���� ��                                                                ��
+(a) Plot showing % difference in Monte             (b) Plot showing % of cases solved versus                           (c) Plot showing % difference in Monte
+Carlo robustness for different solutions:          runtime for Boole’s, independent and cor-                           Carlo and theoretical robustness: αx,y =
+θx,y = (ΓM   x
+               C
+                  − ΓM y
+                          C
+                            )/ΓM
+                               x
+                                 C
+                                   × 100.          related.                                                            (ΓMx
+                                                                                                                            C
+                                                                                                                              − ΓTy H )/ΓMx
+                                                                                                                                            C
+                                                                                                                                              × 100. Theoretical
+Boole’s and independent are compared to                                                                                for independent and correlated are com-
+correlated of different sizes.                                                                                         pared to correlated Monte-Carlo.
+                               Figure 6: Experimental results for (a) robustness, (b) runtime and (c) accuracy.
+
+
+
+problem of Corr-STN SC involves moving a box (by varying                                         ness (see Section 4 and Figure 3). We do not plot the the-
+the schedule) of n dimensions over the n dimensional mul-                                        oretical versus experimental robustness using Boole’s since
+tivariate normal pdf. When the box is small and constrained                                      the objective is not representative of the actual probability.
+to the outer corners of the distribution, the optimal location
+of the box can be quite different. Of the 928 cases where the                                                         8      Conclusion
+correlated Monte Carlo robustness was less than 0.5, corre-
+lated offered a mean improvement of 8.51% over Boole’s                                           To summarise, we formally define the Corr-STN and show
+and 3.50% over independent.                                                                      that Corr-STN SC is convex for a wide range of multivari-
+                                                                                                 ate (log-concave) distributions. We introduce one solution
+Runtime Figure 6b plots the percentage of cases solved                                           method using column generation, in which we iteratively re-
+versus runtime for the Boole’s, independent and correlated                                       fine and optimise on an approximation of the distributions.
+of varying correlation sizes. As expected using the Boole’s.
+                                                                                                    In our experimental validation we solved a number of
+LP is substantially faster with all cases solved within 1 sec-
+                                                                                                 Corr-STNs using 1. Boole’s inequality, 2. column genera-
+ond. This is a result of the fact that the encoding is entirely
+                                                                                                 tion with independence and 3. column generation with cor-
+linear. On the other hand approximately 90% of the inde-
+                                                                                                 relations of varying sizes. We compared schedules in terms
+pendent cases and 80% of the correlated size 2 cases could
+                                                                                                 of robustness, runtime and accuracy. We find that for prob-
+be solved within 1 second. The runtime grows exponentially
+                                                                                                 lems in which the optimal probability is small, considering
+with the size of the distribution, some cases with correlation
+                                                                                                 correlation can offer a significant robustness improvement
+size 4 took up to 400 seconds. Nonetheless approximately
+                                                                                                 versus Boole’s inequality and column generation with in-
+80% of the correlated size 3 cases and 50% of the correlated
+                                                                                                 dependence. Additionally, to ensure an accurate, bounding
+size 4 cases could be solved within 10 seconds.
+                                                                                                 approximation of robustness, considering correlation is nec-
+   It’s worth mentioning that the stopping criteria allows for
+                                                                                                 essary, however it comes with additional computational ex-
+a trade-off between the solution quality and runtime. All of
+                                                                                                 pense which may be prohibitive for many applications.
+the problems were solved with a gap of 1% (i.e. ε = 0.01),
+however it is possible to terminate the algorithm earlier, and                                      While we have empirically shown that considering the
+return the best solution found so far.                                                           correlation in the scheduling process can be important and
+                                                                                                 have outlined a method for doing so, we note that the value
+Accuracy To measure accuracy, we compare the theoret-                                            of considering the correlation varies significantly. For some
+ical robustness obtained from the objective for independent                                      cases, the improvement is substantial, however for others
+and correlated, with the Monte-Carlo robustness considering                                      it is not worth the additional computational effort. There
+the correlation. The percentage difference is plotted in Fig-                                    are a vast number of problem specific factors which affect
+ure 6c. If we assume independence, we can obtain theoreti-                                       this: size/magnitude of correlation, tightness of constraints
+cal robustness values which are up to 3 times higher than the                                    as well as which constraints we consider correlated to name
+actual robustness observed through Monte-Carlo simulation.                                       a few. In future work we hope to define a metric which can
+This is because assuming independence is not guaranteed to                                       be used to determine the benefit of considering the correla-
+provide a bounding approximation of the correlated robust-                                       tion for particular networks.
+
+
+
+
+                                                                                 8
+                         A column generation approach to correlated simple temporal networks
+
+
+                        References                                    Prékopa, A. 1973. On logarithmic concave measures and
+Bakach, I.; Campbell, A. M.; Ehmke, J. F.; and Urban, T. L.           functions. Acta Scientiarum Mathematicarum, 34: 335–343.
+2021. Solving vehicle routing problems with stochastic and            Prékopa, A. 2003. Probabilistic programming. Handbooks
+correlated travel times and makespan objectives. EURO                 in Operations Research and Management Science, 10: 267–
+Journal on Transportation and Logistics, 10: 100029.                  351.
+Benton, J.; Coles, A.; and Coles, A. 2012. Temporal plan-             Prékopa, A. 2013. Stochastic programming, volume 324.
+ning with preferences and time-dependent continuous costs.            Springer Science & Business Media.
+In Proceedings of the International Conference on Auto-               Santana, P.; Vaquero, T.; Toledo, C.; Wang, A.; Fang, C.; and
+mated Planning and Scheduling, volume 22.                             Williams, B. 2016. Paris: A polynomial-time, risk-sensitive
+Cimatti, A.; Micheli, A.; and Roveri, M. 2015. Solving                scheduling algorithm for probabilistic simple temporal net-
+strong controllability of temporal problems with uncertainty          works with uncertainty. In Proceedings of the International
+using SMT. Constraints, 20: 1–29.                                     Conference on Automated Planning and Scheduling, vol-
+Dantzig, G. B. 1963. Linear programming and extensions.               ume 26.
+Princeton: Princeton University Press.                                Tsamardinos, I. 2002. A probabilistic approach to robust
+Fábián, C. I. 2021. Gaining traction: on the convergence of         execution of temporal plans with uncertainty. In Proceed-
+an inner approximation scheme for probability maximiza-               ings of the Hellenic Conference on Artificial Intelligence,
+tion. Central European Journal of Operations Research,                volume 2.
+29(2): 491–519.                                                       Van Ackooij, W. 2020. A discussion of probability functions
+Fábián, C. I.; Csizmás, E.; Drenyovszki, R.; van Ackooij,          and constraints from a variational perspective. Set-Valued
+W.; Vajnai, T.; Kovács, L.; and Szántai, T. 2018. Probability       and Variational Analysis, 28(4): 585–609.
+maximization by inner approximation. Acta Polytechnica                Van Ackooij, W.; Henrion, R.; Möller, A.; and Zorgati, R.
+Hungarica, 15(1): 105–125.                                            2010. On probabilistic constraints induced by rectangular
+Fang, C.; Yu, P.; and Williams, B. 2014. Chance-constrained           sets and multivariate normal distributions. Mathematical
+probabilistic simple temporal problems. In Proceedings of             Methods of Operations Research, 71(3): 535–549.
+the AAAI Conference on Artificial Intelligence, volume 28.            Van Ackooij, W.; Zorgati, R.; Henrion, R.; and Möller, A.
+Filippi, G.; Vasile, M.; Patelli, E.; and Fossati, M. 2022.           2011. Chance constrained programming and its applications
+Generative optimisation of resilient drone logistic networks.         to energy management. Stochastic Optimization-Seeing the
+In Proceedings of the 2022 IEEE Congress on Evolutionary              Optimal for the Uncertain, 291–320.
+Computation (CEC).                                                    Vidal, T. 1999. Handling contingency in temporal constraint
+Fox, M.; and Long, D. 2003. PDDL2. 1: An extension to                 networks: from consistency to controllabilities. Journal of
+PDDL for expressing temporal planning domains. Journal                Experimental & Theoretical Artificial Intelligence, 11(1):
+of Artificial Intelligence Research, 20: 61–124.                      23–45.
+Genz, A. 1992. Numerical computation of multivariate nor-             Vidal, T.; and Ghallab, M. 1996. Dealing with Uncertain Du-
+mal probabilities. Journal of Computational and Graphical             rations In Temporal Constraint Networks dedicated to Plan-
+Statistics, 1(2): 141–149.                                            ning. In Proceedings of the European Conference on Artifi-
+Geoffrion, A. M. 1970. Elements of large-scale mathemat-              cial Intelligence, volume 12.
+ical programming Part I: concepts. Management Science,                Wang, A.; and Williams, B. 2015. Chance-constrained
+16(11): 652–675.                                                      scheduling via conflict-directed risk allocation. In Proceed-
+Gondzio, J.; González-Brevis, P.; and Munari, P. 2016.               ings of the AAAI Conference on Artificial Intelligence, vol-
+Large-scale optimization with the primal-dual column gen-             ume 29.
+eration method. Mathematical Programming Computation,                 Yu, P.; Fang, C.; and Williams, B. 2015. Resolving over-
+8(1): 47–82.                                                          constrained probabilistic temporal problems through chance
+Lund, K.; Dietrich, S.; Chow, S.; and Boerkoel, J. 2017. Ro-          constraint relaxation. In Proceedings of the AAAI Confer-
+bust execution of probabilistic temporal plans. In Proceed-           ence on Artificial Intelligence, volume 29.
+ings of the AAAI Conference on Artificial Intelligence, vol-
+ume 31.
+Morris, P. H.; and Muscettola, N. 2005. Temporal dynamic
+controllability revisited. In Proceedings of the 20th National
+Conference on Artificial Intelligence, volume 3.
+Park, D.; and Rilett, L. R. 1999. Forecasting freeway
+link travel times with a multilayer feedforward neural net-
+work. Computer-Aided Civil and Infrastructure Engineer-
+ing, 14(5): 357–367.
+Prékopa, A. 1971. Logarithmic concave measures with ap-
+plications to stochastic programming. Acta Scientiarum
+Mathematicarum, 32: 301–316.
+
+
+
+
+                                                                  9
+
