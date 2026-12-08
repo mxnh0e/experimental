@@ -1,0 +1,51 @@
+             SciFest@School               Computer Programming Project                      @SciFest CLG – www.scifest.ie
+
+Project        Project Title
+Number
+
+
+
+Name/s of student/s
+ Student 1                                Student 2                                 Student 3
+
+
+
+
+Circle the score for each of the sections below. No in-between scores
+Section 1: Problem, design and solution                             Poor     Fair    Good       V Good    100%
+
+Programming need/problem clearly stated                              2         4       6          8        10
+
+Background Research                                                  2         4       6          8        10
+
+Preliminary designs/brainstorming                                    2         4       6          8        10
+Evidence of minimum requirements of a project, i.e. 2
+sprites, 1 background, 1 variable, 1 block from “Events” on
+“Scripts” tab, 1 block from “Control” on “Scripts” tab;
+                                                                     4         8      12          16       20
+comments explaining your code; references to any remixes.
+
+Well-constructed prototype                                           2         4       6          8        10
+
+Retesting and redesign                                               2         4       6          8        10
+Creativity and Innovation
+Originality of work, use of unique methods and designs, potential    2         4       6          8        10
+for development
+
+Section 2: Presentation skills, visual display and report book
+Presentation Skills
+Speaks clearly, demonstrates enthusiasm, confidently discusses        2        4       6           8        10
+content & answers questions, work as a team (group projects)
+Visual display: Visually appealing, appropriate level of content,
+well-organised, good spelling & grammar
+                                                                      2        4       6           8        10
+Report book: Well-documented, organised entries, clear
+illustrations, adequate & accurate references
+
+                                                                                                 Total Score
+
+
+
+
+Judge’s Signature _______________________________________                  Date_____________________
+
