@@ -1,0 +1,712 @@
+                                              On the monochromatic Schur Triples type
+                                                             problem
+                                                             Thotsaporn “Aek” Thanatipanonda
+arXiv:0801.0798v2 [math.CO] 28 Sep 2016
+
+
+
+
+                                                          Department of Mathematics and Computer science
+                                                                         Dickinson College
+                                                                     Carlisle, PA 17013, USA
+                                                                        thanatit@dickinson.edu
+
+                                          Submitted: Feb 2, 2008; Accepted: Jan 17, 2009; Published: XXJan 23, 2009
+                                                            Mathematics Subject Classification: 05D10
+
+
+
+                                                                                 Abstract
+                                                    We discuss a problem posed by Ronald Graham about the mini-
+                                                mum number, over all 2-colorings of [1, n], of monochromatic {x, y, x+
+                                                ay} triples for a ≥ 1. We give a new proof of the original case of
+                                                a = 1. We show that the minimum number of such triples is at most
+                                                      n2
+                                                2a(a2 +2a+3)
+                                                             + O(n) when a ≥ 2. We also find a new upper bound for
+                                                the minimum number, over all r-colorings of [1, n], of monochromatic
+                                                Schur triples, for r ≥ 3.
+
+
+                                          1     Introduction
+                                          The Schur numbers, s(r), denote the maximal integer n such that there exists
+                                          an r-coloring of [1, n − 1] that avoids a monochromatic solution to x + y = z.
+                                          For example s(2) = 5 and s(3) = 14. s(5) is unknown but is conjectured to
+                                          be 161.
+                                              The original question about the minimum number, over all 2-colorings
+                                          of [1, n], of monochromatic Schur triples was asked by Ronald Graham in
+                                          1997. It can be thought of as a bigger scale version of Schur numbers. It was
+                                                                            2
+                                          solved in 1998. The answer is n22 + O(n) that is realized by coloring the first
+
+
+                                          the electronic journal of combinatorics 16 (2009), #R14                        1
+4n
+11
+   integers red, the next 6n
+                          11
+                                                          n
+                             integers blue, and the final 11 integers red. The
+first two solutions were given by Robertson and Zeilberger [4] and Schoen
+[5]. Later Datskovsky [1] found another proof.
+    Ronald Graham asked another question generalizing the original one. The
+question was about the minimum number of monochromatic (x, y, x + ay)
+triples, a ≥ 2 on [1, n]. We discuss this problem in this paper.
+    In Section 2, we give a new simple proof of the original problem of finding
+the minimum number, over all 2-colorings of [1, n], of monochromatic Schur
+triples. In Section 3, we talk about the generalized problem asked by Graham.
+For this problem, we wrote a computer program to find an optimal coloring
+for small n to see some patterns. Then we used a newly found “greedy
+calculus” to obtain a “good” upper bound. The final step was to try to
+match the lower bound and upper bound of the problem. In Section 4, we
+also apply the greedy calculus to the original question on Schur triples with
+r ≥ 3, to obtain a new upper bound.
+
+
+2       The minimum number, over all 2-colorings
+        of [1, n], of monochromatic Schur triples
+2.1 A Greedy Algorithm for The Upper bound
+
+    It is natural to find examples of good colorings first. This example will
+give us an upper bound. Then we try to show that this upper bound is also
+a lower bound.
+    We will show how to find an upper bound for the minimum number,
+over all 2-colorings of [1, n], of monochromatic triples that are solutions of
+x + y = z. We will obtain this upper bound by using the Greedy Algorithm.
+We denote the colors red and blue.
+    The general idea is to keep adding more new intervals with different colors
+so that, each time, the overall coloring has the least number of monochro-
+matic triples. For other proofs of this original problem see [4], [1], [5].
+
+First
+                                                             2
+We paint the first interval of length k red. We will have k4 monochromatic
+triple solutions of x + y = z (we are assuming x ≤ y).
+
+
+the electronic journal of combinatorics 16 (2009), #R14                      2
+Note: O(k) terms are suppressed in this exposition.
+
+Second
+
+We paint the second interval blue. We want to find the length of the interval
+(with this color) so that the overall number of the monochromatic triples is
+minimized.
+
+Let the length of this interval be (1 + j)k (here j is the number we want to
+find).
+
+The total number of monochromatic triples on the whole interval is now
+      2 2        2 2
+k2
+4
+   + j 4k = (1+j4 )k . The total length is n = k + (1 + j)k = (2 + j)k.
+                                                                             n 2
+                                                                  (1+j 2 )( 2+j )
+So the total number of monochromatic triples in terms of n is           4
+                                                                                    =
+(1+j 2 ) n2
+(2+j)2 4
+            .
+
+To find the minimum, we use calculus to get j = 12 . The total number of
+                                      2
+monochromatic Schur triples is then n20 + O(n).
+
+So far so good. We have a coloring that paints the first k integers red, fol-
+lowed by painting the next (1 + 12 )k integers blue.
+
+Third
+
+Now we try to stick red at the end of the interval, and try to lower the overall
+number of triples. Say the length of this interval is jk, where j is the number
+we want to find.The total length is n = k + (1 + 12 )k + jk = ( 25 + j)k.
+
+Case 1: j ≤ 1
+The total number of monochromatic Schur triples on the whole interval is
+                 2 2            2
+k2       2
+ 4
+     + k16 + j 2k = ( 16 5
+                           + j2 )k 2 .
+So the total number of monochromatic Schur triples in terms of n is
+          2       2      5+8j 2 n2
+   5
+( 16 + j2 ) ( 5 n+j)2 = (5+2j) 2 4 .
+           2
+To find the minimum, we again use calculus and get j = 41 . The total number
+                                           2
+of monochromatic triples in this case is n22 + O(n).
+
+
+the electronic journal of combinatorics 16 (2009), #R14                             3
+Case 2: 1 ≤ j ≤ 25
+The total number of monochromatic Schur triples on the whole interval is
+k2       2
+ 4
+    + k16 + (j − 12 )k 2 = (j − 16
+                                3
+                                   )k 2 .
+So the total number of monochromatic Schur triples in terms of n is (j −
+ 3       2
+   ) n .
+16 ( 52 +j)2
+We again use calculus to find the minimum. We get j = 1. The total number
+                                          13 2
+of monochromatic triples in this case is 196 n + O(n).
+
+Case 3: 25 ≤ j
+The total number of monochromatic Schur triples on the whole interval is
+k2     k2          1    2   (j− 25 )2 k 2
+ 4
+   +   16
+           +  (j − 2
+                     )k   +      4
+                                          .
+The total number of monochromatic Schur triples in terms of n is (2j 2 − 2j +
+         2
+11) 8( 5n+j)2 .
+      2
+We again use calculus to find the minimum. We get j = 25 . The total number
+                                         37 2
+of monochromatic triples in this case is 400 n + O(n).
+                                               2
+In conclusion, the total minimum is n22 + O(n). The coloring for the whole
+interval is a red interval of length equal to k, a blue interval of length equal
+to (1 + 21 )k and another red interval of length equal to 41 k. k is such that the
+sum of these intervals is n, i.e. k = ( 5 +n 1 ) = 4n
+                                                   11
+                                                      .
+                                           2       4
+
+
+Fourth
+
+We try to lower the bound further by having a blue interval of length, say,
+jk at the end of the previous interval. But now we get that the minimizing
+j is negative. So we stop.
+
+As a conclusion, the optimal coloring with respect to the greedy algorithm is
+proportional to [1, 23 , 14 ], with colors [R, B, R] yielding that indeed the mini-
+                2
+mal number is n22 + O(n).
+
+2.2 The Lower Bound
+
+   Finding a lower bound is, in general, the difficult part. However, in this
+case, it is possible since we can turn the problem into a calculus problem. A
+similar technique was used in [3].
+
+the electronic journal of combinatorics 16 (2009), #R14                          4
+Definition
+Let Mχ (n) be the number of monochromatic Schur triples for a 2-coloring χ
+of [1, n].
+Let Q be twice the number of non-monochromatic Schur triples for a 2-
+coloring of [1, n].
+
+Divide the interval [1, n] into k consecutive intervals.
+Let ri be the number of red points in the interval Ii .
+Let bi be the number of blue points in the interval Ii .
+Let Si,j be the number of non-monochromatic pairs in the square of Ii × Ij .
+Let Ti,j be the number of non-monochromatic pairs in the triangle of Ii × Ij .
+Note: ri + bi = nk .
+                            2
+Lemma 1) Mχ (n) = n4 − Q2 + O(n).
+
+Proof:       The total number of triples is
+
+   |monochromatic triples| + |non-monochromatic triples| = Mχ (n) + 21 Q.
+                                            2                            2
+Since the total number of triples is n4 + O(n), we have Mχ (n) = n4 − Q2 +
+O(n). 
+
+The plan is to find an upper bound of Q that will give a lower bound for
+Mχ (n).
+                                      k                          k
+                      1 X            X                          X
+Lemma 2) Q = |R| |B| + (      Si,j +     Ti,k−i+1), where |R| =     ri and
+                      2 i+j<k        i=1                        i=1
+         k
+         X
+|B| =          bi .
+         i=1
+
+Proof:
+
+ Q       =       |{(R, B), (B, R)| y − x ≥ 0}| + |{(R, B), (B, R)| x + y ≤ n, x ≥ y}|
+         =       |{(R, B), (B, R)| y − x ≥ 0}| + 12 |{(R, B), (B, R)| x + y ≤ n}| .
+
+Note that each non-monochromatic triple contributes two non-monochromatic
+pairs: for example, (x, y, z) = (R, B, R) gives (x, y) = (R, B) and (y, z) =
+
+the electronic journal of combinatorics 16 (2009), #R14                         5
+(B, R). The statement of the lemma follows. 
+
+Now we find an upper bound for Q. For each Ti,j we have two ways to bound
+it:
+1) Ti,j ≤ area of the triangle = 21 ( nk )2 .
+2) Ti,j ≤ Si,j .
+
+Example 1: k = 2, with the upper bound of T1,2 , T2,1 using the areas of the
+triangles. We have
+                Q = |R| |B| + 21 (S1,1 + T1,2 + T2,1 ).
+                                                     2
+                  ≤ (r1 + r2 )(b1 + b2 ) + r1 b1 + n8 .
+                                                                  2
+                  = (r1 + r2 )(n − r1 − r2 ) + r1 ( n2 − r1 ) + n8 .
+We use calculus to find a maximum of Q where 0 ≤ r1 , r2 ≤ n2 . The optimal
+solutions is r1 = n4 and r2 = n4 .
+                                     2                          2
+We then get the maximum Q as 7n    16
+                                       . This yields Mχ (n) ≥ n32 + O(n). 
+
+Example 2: k = 3, with the upper bound of T1,3 , T3,1 using the areas of the
+triangles and the upper bound of T2,2 using S2,2 . We have
+
+     Q = |R| |B| + 12 (S1,1 + S1,2 + S2,1 + T1,3 + T2,2 + T3,1 ).
+                                                                            2
+       ≤ (r1 + r2 + r3 )(b1 + b2 + b3 ) + r1 b1 + r1 b2 + r2 b1 + r2 b2 + n18 .
+We use calculus to find a maximum of Q where 0 ≤ r1 , r2 , r3 ≤ n3 . One of
+the optimal solution is r1 = 0, r2 = n3 and r3 = n6 .
+                                   2                           2
+This yields the maximum Q is 5n  12
+                                     which leads to Mχ (n) ≥ n24 + O(n). 
+
+This is pretty nice. We can use calculus to get a decent lower bound of the
+problem. The calculation can even be done by hand. The hope to match the
+upper bound and lower bound is to try 11 intervals. This time we need a
+computer to help doing the calculation.
+
+Example 3: k = 11,
+We bound T2,10 , T3,9 , T4,8 , T8,4 , T9,3 and T10,2 by the area of each triangle which
+   n2
+is 242 .
+We bound Ti,12−i by Si,12−i , where i = 1, 5, 6, 7, 11.
+
+
+the electronic journal of combinatorics 16 (2009), #R14                              6
+We get eight optimal solutions to the maximum of Q. One of them is
+                             n n n n                               n
+[r1 , r2 , · · · , r11 ] = [ 11 , 11 , 11 , 11 , 0, 0, 0, 0, 0, 0, 11 ].
+                                                     9n 2                2
+This yields the maximum of Q as 22 which gives Mχ (n) ≥ n22 + O(n). 
+
+Since the lower bound matches the upper bound, the problem is solved.
+
+
+3       Generalized problem, x + ay = z, a ≥ 2
+3.1 A Greedy Algorithm for Upper bounds
+
+    We will show how to find an upper bound for the minimum number,
+over all 2-colorings of [1, n], of monochromatic triples that are solutions of
+x + ay = z, for a fixed integer a ≥ 2 (we are no longer stipulate x ≤ y). We
+will obtain this upper bound by using the Greedy Algorithm. The general
+idea is the same as in the previous section. We again call the colors red and
+blue.
+
+First
+                                                            2
+We paint the first interval of length k red. We will have k2a monochromatic
+triples as solutions of x + ay = z.
+
+Second
+We paint the second interval blue. We want to find the length of the inter-
+val (with this color) so that the overall number of monochromatic triples is
+minimum.
+
+Let the length of this interval be (a + j)k (here j is the number we want to
+find).
+
+The total number of monochromatic triples on the whole interval is now
+       2 2        2 2
+k2
+2a
+   + j 2ak = (1+j2a )k .
+The total length n is k + (a + j)k = (1 + a + j)k.
+                                                                            n
+                                                                (1+j 2 )( 1+a+j )2
+So the total number of monochromatic triples in terms of n is          2a
+                                                                                     =
+  (1+j 2 ) n2
+(1+a+j)2 2a
+              .
+
+
+
+the electronic journal of combinatorics 16 (2009), #R14                              7
+                                                 1
+To find the minimum, we use calculus to get j = a+1 . The total number of
+                                      2
+monochromatic triples is then 2a(a2 n+2a+2) .
+
+So far so good. We have a coloring that paints the first k integers red, fol-
+                                 1
+lowed by painting the next (a + a+1 )k integers blue.
+
+Third
+Now we try to stick red at the end of the interval, and try to lower the overall
+number of triples. Say the length of this interval is jk, where j is the number
+                                                 1                      1
+we want to find. The total length n is k + (a+ a+1  )k + jk = (1 + a+ a+1 + j)k.
+
+Case 1: j ≤ a
+The total number of monochromatic Schur triples on the whole interval is
+k2        k2      j 2 k2
+2a
+     + 2a(a+1)2 + 2a .
+
+So the total number of monochromatic Schur triples in terms of n is
+   1        1       j2        n       2
+( 2a  + 2a(a+1)2 + 2a )( (1+a+ 1 +j) ) .
+                              a+1
+
+                                                       1
+To find the minimum, we again use calculus to get j = a+1 . The total num-
+                                      n2
+ber of monochromatic triples is 2a(a2 +2a+3) .
+
+Case 2: j ≥ a
+The total number of monochromatic Schur triples on the whole interval is at
+        k2       k2       k2           2
+least 2a   + 2a(a+1) 2 + 2a + (j − a)k .
+
+The total number of monochromatic Schur triples in terms of n is
+       1        1        1                 n
+    ( 2a  + 2a(a+1) 2 + 2a + (j − a))(
+                                       1+a+ 1 +j
+                                                 )2 .
+                                            a+1
+                                                                 4   3   2
+To find the minimum, we again use calculus to get j = 3a +7aa(a+1)
+                                                              +4a −2a−3
+                                                                  2     . The
+                                                           2 2
+total number of monochromatic triples is 2(4a4a(a+1) n
+                                              +10a3 +8a2 −3)
+                                                             .
+
+The total number of triples in case 2 is always bigger than the one in case
+1 for a ≥ 2. In conclusion, the minimum total number of monochromatic
+                                           2
+triples relative to this method is 2a(a2 n+2a+3) . The coloring for the whole in-
+terval is a red interval of length equal to k, a blue interval of length equal to
+       1                                                      1
+(a + a+1  )k and another red interval of length equal to a+1    k. k is such that
+                                                 n
+the sum of these intervals is n, i.e. k = (1+a+ 2 ) .
+                                                     a+1
+
+
+Fourth
+
+the electronic journal of combinatorics 16 (2009), #R14                        8
+We try to lower the bound even further by having a blue interval of length,
+say, jk at the end of the previous interval. But now we get that the mini-
+mizing j is negative. So we stop.
+
+                                                                   1     1
+As a conclusion, the optimal coloring is proportional to [1, a + a+1  , a+1 ], with
+                                                                  n 2
+colors [R, B, R] yielding that indeed the minimal number is 2a(a2 +2a+3) +O(n).
+
+3.2 Lower bounds
+
+We will use a similar technique for the lower bound of the original problem.
+We find an upper bound for non-monochromatic triples in [1, n]. This gives
+a lower bound for the number of monochromatic triples.
+
+We use the notation (R, B) and (B, R) for the non-monochromatic pair (x, y).
+
+Definition:
+Let |R| be the number of red points in [1, n].
+Let |B| be the number of blue points in [1, n].
+
+Lemma 3) |{(R, B), (B, R)| y > x, y − x is divisible by a}| ≤ |R||B|
+                                                                a
+                                                                     .
+
+Proof: Let |ri | = number of red points in the congruence class i (mod a).
+Let |bi | = number of blue points in the congruence class i (mod a).
+We remark that ri + bi = na , 1 ≤ i ≤ a and ai=1 ri = |R|.
+                                            P
+
+                                                                  |R| |B|
+           {(R, B), (B, R)| y > x, y − x is divisible by a} −
+                                                                    a
+                                  a
+                                  X               |R| |B|
+                              =         ri bi −
+                                  i=1
+                                                    a
+                                   a                  a         a
+                                  X     n         1  X      X      
+                              =     ri ( − ri ) −       ri n −     ri
+                                i=1
+                                        a         a i=1        i=1
+                                    a                 a
+                                    X        1 X 2
+                              =−        ri2 + (     ri )
+                                    i=1
+                                             a  i=1
+                              ≤ 0, by the Cauchy-Schwarz inequality.
+Moreover, equality holds when r1 = r2 = · · · = ra .        
+
+
+the electronic journal of combinatorics 16 (2009), #R14                          9
+Let Qa be two times the number of non-monochromatic triples of solutions
+of x + ay = z in a 2-coloring of [1, n].
+
+Lemma 4) Qa ≤ |R||B|
+                a
+                     + {(R, B), (B, R)| y−ax ≥ 0} + {(R, B), (B, R)| y+
+ax ≤ n} .
+Proof:
+ Qa =      {the non-monochromatic pair (x, y)| y > x and y − x is divisible by a}
+           + {the non-monochromatic pair (x, y)| y − ax ≥ 0}
+           + {the non-monochromatic pair (x, y)| y + ax ≤ n}
+           |R||B|
+      ≤      a
+                  + |{(R, B), (B, R)|    y − ax ≥ 0}| + {(R, B), (B, R)| y + ax ≤ n}
+           by Lemma 3. 
+
+
+When the points on the x-axis and the y-axis are painted with either color red
+or blue, |{(R, B), (B, R)| y + ax ≤ n}| is the number of non-monochromatic
+coordinate pairs inside the triangle 1 below.
+Similarly |{(R, B), (B, R)| y − ax ≥ 0}| is the number of non-monochromatic
+coordinate pairs inside the triangle 2.
+
+
+            y                                         y
+
+
+
+
+                 y = n − ax                                 y = ax
+
+
+
+
+                                 x                                     x
+                Triangle 1                                Triangle 2
+
+
+Divide the interval [1, n] into k consecutive intervals.
+Let ri be the number of red points in the interval Ii .
+
+the electronic journal of combinatorics 16 (2009), #R14                      10
+Let bi be the number of blue points in the interval Ii .
+Let Si,j be the number of non-monochromatic pairs in the square Ii × Ij .
+Let Ti,j be the number of non-monochromatic pairs in the intersection of
+each of the triangle we consider and the square Ii × Ij .
+
+Note: ri + bi = nk .
+                              2
+Theorem 1) Q2 ≤ 57n
+                 121
+                     + O(n).
+
+We find an upper bound on Q2 by using calculus on the equation from the
+previous lemma.
+
+   The main part of calculating Q2 is to compute the maximum number of
+non-monochromatic pairs in triangle 1 and triangle 2 in the pictures above.
+However there are Ii × Ij for some i, j that intersect the triangle only partly.
+We denote them Ti,j .
+
+For each Ti,j , in the triangle we consider, we have two ways to bound it,
+1) Ti,j ≤ area of the intersection of triangle and the square Ii × Ij .
+2) Ti,j ≤ Si,j = ri bj + rj bi .
+
+In this case, we use 11 intervals, k = 11.
+
+In triangle 1, we bound T1,10 , T2,9 , T2,8 , T3,7 , T3,6 , T5,3 , T5,2 and T6,1 by the
+area of each intersecting triangle. We bound T1,11 , T4,5 and T4,4 by Si,j .
+In triangle 2, we bound T2,4 , T3,5 , T3,6 and T6,11 by the area of each intersect-
+ing triangle. We bound T1,1 , T1,2 , T2,3 , T4,7 , T4,8 , T5,9 and T5,10 by Si,j .
+We then run the Maple program. We get four optimal solutions to the max-
+                                                                n n        n                   n
+imum of Q2 . Two of them are [r1 , r2 , . . . , r11 ] = [ 11     , 11 , 0, 11 , 0, 0, 0, 0, 0, 11 , 0]
+and
+  n n                         n n n
+[ 11 , 11 , 0, 0, 0, 0, 0, 0, 11 , 11 , 11 ]. The other two are the switching colors of the
+first two.
+                                                        2
+This yields an upper bound on Q2 of 57n              121
+                                                          + O(n). 
+
+Definition:
+Let Mχ,a (n) be the number of monochromatic triples of solutions of x+ay = z
+for a 2-coloring χ of [1, n].
+
+
+the electronic journal of combinatorics 16 (2009), #R14                                            11
+                             2
+Corollary Mχ,2 (n) ≥ 7n
+                     484
+                         + O(n).
+
+Proof:    The total number of triples is
+                                                                          Qa
+  |monochromatic triples| + |non-monochromatic triples| = Mχ,a (n) +         .
+                                                                          2
+                                           2                          2
+Since the total number of triples is n2a + O(n), we have Mχ,a (n) ≥ n2a − Q2a +
+O(n). The lower bound on Mχ,2 (n) follows from the upper bound on Q2 from
+Theorem 1. 
+
+Note:
+
+                                    n      2
+1) For a = 3, we found, Mχ,3 (n) ≥ 2268 + O(n). We ran the calculus program
+on 9 intervals with a particular upper bound of Ti,j .
+
+2) For case a ≥ 4, we could not find a positive lower bound for Mχ,a (n) yet.
+One of the reasons is that the upper bound of Mχ,a (n) is very small.
+
+
+
+4     The minimum number, over all r-coloring
+      of [1, n], of monochromatic Schur triples
+4.1 A Greedy Algorithm for The Upper bounds
+
+    The method to obtain the upper bounds in this section is similar to the
+one used in sections 2 and 3. In general we start with the first interval having
+color 1. Then we add interval 2 with color 2 in the optimal way. Then we
+add the third interval starting with color 1. If we get a positive solution, we
+move to the fourth interval. Otherwise we try with color 3. We keep going
+on in this fashion until there is no color that gives a positive solution.
+    Since there are many intervals involved in the computation, it is too much
+computation to do by hand. We wrote a computer program to help us com-
+pute the solutions for each r-coloring. We list the colorings up to r = 5, as
+examples, below. The program is available for download from the author’s
+web site.
+
+
+the electronic journal of combinatorics 16 (2009), #R14                      12
+Definitions:
+C = list of the coloring in order.
+L = length of each interval (proportional to each other) corresponding to
+each color in C.
+N = number of monochromatic Schur triple according to C and L.
+
+                                                                            2
+ r = 1, C = [1],                   L = [1],                               N = n4 + O(n).
+                                                                                2
+ r = 2, C = [1, 2, 1],             L = [1, 32 , 41 ],                     N = n22 + O(n).
+                                                                                  2
+ r = 3, C = [1, 2, 1, 3, 1, 2, 1], L = [1, 32 , 41 , 3, 18 , 440
+                                                             487 47
+                                                                 , 440 ], N = 47n
+                                                                               6238
+                                                                                    + O(n)
+                                                                                  n2
+                                                                            ∼ 132.7234 + O(n).
+
+For r ≥ 4, the lengths of the intervals are fractions with huge numerators
+and denominators. So we omit C and L here.
+
+           69631222699293042329481527n   2           n     2
+r = 4, N = 67076984091396704809405315398 + O(n) ∼ 963.3176 + O(n).
+              n2
+r = 5, N ∼ 7610.0730 + O(n).
+
+For r = 6, the lengths of the intervals are even larger fractions. This caused
+Maple to slow down. We waited for about 8 hours and we stopped. We
+did not get an answer. However we were not really disappointed about this
+failure. The algorithm is more important.
+
+4.2 Lower bounds
+
+   The method used to find a lower bound in the previous two sections could
+not be adapted for r-colorings, r ≥ 3. We did not make any progress for a
+lower bound of r-coloring cases.
+
+
+5     Conclusion
+We have new upper bounds for triples x + ay = z, a ≥ 2, in the 2-coloring
+case. We also have new upper bounds for Schur triples x + y = z, for r-
+colorings, r ≥ 3 that considerably improve those of [2]. But we failed to
+match the lower and upper bounds for these two problems. There is a possi-
+bility that other arguments in other papers [1], [4] and [5] for the lower bound
+used in the original problem can be adapted for the r-coloring problem. But
+
+
+the electronic journal of combinatorics 16 (2009), #R14                                13
+the details of such an argument seem complicated. We believe these upper
+bounds are actually optimal. There might even be a beautiful simple way to
+solve it, but we failed to find one (if it exists). We leave them as conjectures.
+
+Conjectures:
+
+1) The (asymptotic) number of minimum monochromatic triples of the form
+                                                            2
+{x, y, x + ay}, a ≥ 2 of 2-colorings of [1, n], are 2a(a2 n+2a+3) + O(n).
+
+2) The (asymptotic) number of minimum Schur triples of r-colorings of [1, n],
+r ≥ 3, are the same as the upper bounds obtained from the Greedy Algo-
+rithm.
+
+Acknowledgement
+I want to thank Bruce M. Landman and Aaron Robertson for their beautiful
+book that revealed Ramsey theory to all of us. I really enjoyed reading this
+book. I want to thank my advisor, Doron Zeilberger, for teaching me to
+do symbolic programming and making the graduate study years so much
+fun. I also want to thanks Yoni Berkowitz for helpful discussions. Also
+thanks to my twin brother, Thotsaphon Thanatipanonda, for helping with
+the programming at the beginning phase of solving these problems.
+
+
+Appendix
+A      About the program
+LowerBound(k, C)
+input: the number of intervals k, list of types of upper bound C of Ti,k−i+1 .
+output: lower bound of Mχ (n), the upper bound of Q and the optimal so-
+lution of Q.
+
+LowerBound2(k, C1, C2, a)
+input: the number of intervals k, list of types of upper bound C1 and C2
+of Ti,k−i+1 and number a in equation x + ay = z.
+output: lower bound of Mχ,a (n), the upper bound of Qa and the optimal
+
+
+the electronic journal of combinatorics 16 (2009), #R14                       14
+solution of Qa .
+
+minAllST (n, r)
+input: length of intervals n, number of colors r.
+output: the r-coloring of all the interval of length n that has the least number
+of monochromatic Schur triples.
+
+Ord(C, L, n)
+input: the list of coloring, the list of length corresponding to each color in
+C, symbol n.
+output: the number of the monochromatic Schur triples of order n2 .
+
+Zeil(r)
+input: number of color r.
+output: the coloring with length of each coloring and also the total number
+of triples of order n2 obtained from the Greedy Algorithm.
+
+
+References
+[1] Boris Datskovsky, On the number of monochromatic Schur triples, Ad-
+    vances in Applied Math. 31 (2003), 193–198.
+[2] Bruce M. Landman and Aaron Robertson, Ramsey Theory on the Inte-
+    gers, AMS, 2004.
+[3] Aaron Robertson, Pablo Parrilo and Dan Saracino, On the Asymptotic
+    Minimum Number of Monochromatic 3-Term Arithmetic Progressions ,
+    J. Combin. Theory Ser. A 115 (2008), 185–192.
+[4] Aaron Robertson and Doron Zeilberger, A 2-coloring of [1, n] can have
+    n2
+    22
+       +O(n) monochromatic Schur triples, but not less!, Electron. J. Combin.
+    5, (1998) R19.
+[5] Tomasz Schoen, The number of monochromatic Schur triples, Euro. J.
+    Combin. 20 (1999), 855–866.
+
+
+
+
+the electronic journal of combinatorics 16 (2009), #R14                       15
+
