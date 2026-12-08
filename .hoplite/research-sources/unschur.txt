@@ -1,0 +1,762 @@
+                                                    ON MONOCHROMATIC SOLUTIONS TO LINEAR EQUATIONS
+                                                                 OVER THE INTEGERS
+
+                                                         DINGDING DONG, NITYA MANI, HUY TUAN PHAM, AND JONATHAN TIDOR
+arXiv:2410.13758v2 [math.CO] 27 Oct 2024
+
+
+
+
+                                                   Abstract. We study the number of monochromatic solutions to linear equations in a 2-coloring
+                                                   of {1, . . . , n}. We show that any nontrivial linear equation has a constant fraction of solutions that
+                                                   are monochromatic in any 2-coloring of {1, . . . , n}. We further study commonness of four-term
+                                                   equations and disprove a conjecture of Costello and Elvin by showing that, unlike over Fp , the
+                                                   four-term equation x1 + 2x2 − x3 − 2x4 = 0 is uncommon over {1, . . . , n}.
+
+
+
+
+                                                                                           1. Introduction
+                                              In the 1990s, Graham, Rödl and Ruciński [6] asked the following basic arithmetic question:
+                                           suppose we 2-color the elements of [n] := {1, . . . , n} and count the number of monochromatic
+                                           Schur triples, i.e., the number of triples (x, y, z) ∈ [n]3 such that x + y = z and x, y, z receive the
+                                           same color. How many such triples must be there? This question was solved by Robertson and
+                                           Zeilberger [12] (see also [3, 13]), who showed that the minimum number of monochromatic Schur
+                                           triples in a 2-coloring of [n] is asymptotically n2 /11 + O(n).
+                                              More generally, given a k-term linear equation a1 x1 + · · · + ak xk = 0 on variables x1 , . . . , xk
+                                           with integer coefficients a1 , . . . , ak ∈ Z \ {0}, we can ask for the minimum number of monochro-
+                                           matic solutions to the equation in a 2-coloring of [n]. This problem has been studied for several
+                                           linear equations (and systems of linear equations) including generalized Schur triples, k-term arith-
+                                           metic progressions, and constellations [1, 7, 9, 10, 14]. While the answers to such questions are
+                                           fairly well-understood when we consider 2-colorings over Fnq , determining the minimum number of
+                                           monochromatic solutions in 2-colorings of [n] is far less understood.
+                                              In fact, the following basic question is still open: for which linear equations does a uniformly
+                                           random 2-coloring asymptotically minimize the number of monochromatic solutions? Informally,
+                                           we say that a k-term linear equation is common over the integers if any 2-coloring of [n] has at least
+                                           as many monochromatic solutions asymptotically (as n → ∞) as a uniformly random coloring. (We
+                                           will give a formal definition in Section 2.) In 2006, Parrilo, Robertson, and Saracino [10] disproved
+                                           a folklore conjecture by showing that three-term arithmetic progressions are not common, i.e., a
+                                           random coloring does not minimize the number of monochromatic solutions to x − 2y + z = 0.
+                                           The expected number of monochromatic solutions to this equation in a random 2-coloring of [n]
+                                           is (1/8 + o(1))n2 . However, Parrilo, Robertson, and Saracino showed that the true minimum (call
+                                           this number T (n)) satisfies
+                                                                                                                  
+                                                                         1675               2             117
+                                                                                   + o(1) n ≤ T (n) ≤          + o(1) n2 .
+                                                                        16384                             1096
+                                           In particular, T (n) < (1/8+o(1))n2 . The true value of T (n) is still not known, even asymptotically.
+                                              More recently, Costello and Elvin [2] extended this result by proving that all 3-term equations
+                                           are uncommon over the integers. In their paper, they posed two conjectures related to this question
+                                           of commonness of linear equations, both of which we resolve in this work.
+
+                                              Mani was supported by the NSF Graduate Research Fellowship Program and the Hertz Graduate Fellowship.
+                                           Pham was supported by a Clay Research Fellowship and a Stanford Science Fellowship. Tidor was supported by a
+                                           Stanford Science Fellowship.
+                                                                                                      1
+2                                   DONG, MANI, PHAM, AND TIDOR
+
+    Over Fnp , common equations are quite well-understood. Fox, Pham, Zhao [4] completely charac-
+terized the common linear equations in finite field vector spaces. They proved that for any equation
+with non-zero coefficients, if the equation has odd length then it is common, and if the equation has
+even length then it is common if and only if its coefficients can be partitioned into pairs summing
+up to zero.
+    It is not hard to show that every uncommon equation over Fnp is uncommon over the integers as
+well (see also [2, Lemma 2.1]). Fox, Pham, and Zhao showed that if an equation is uncommon over
+Fnp , then there exists a 2-coloring of Fp with too few monochromatic solutions. Then for m large,
+set n = mp and 2-color [n] by m repeated copies of the given 2-coloring of Fp . For m sufficiently
+large, this coloring will also have too few monochromatic solutions. Thus the work of Fox–Pham–
+Zhao implies that every even length equation whose coefficients cannot be partitioned into pairs
+summing up to zero is uncommon over the integers.
+    Note however that the work of Costello and Elvin shows that the integer setting and the finite
+field setting can have significantly different behaviors: all 3-term equations are common over Fnp but
+uncommon over the integers. Despite this, Costello and Elvin conjectured that the linear equation
+a1 x1 + · · · + ak xk = 0 is common over the integers if and only if k is even and a1 , . . . , ak can be
+partitioned into pairs summing up to zero [2, Conjecture 4.1]. As evidence for their conjecture,
+they proved that x1 + x2 − x3 − x4 = 0 is common. We show that this conjecture does not hold by
+exhibiting the following counterexample.
+Theorem 1.1. The linear equation x1 + 2x2 − x3 − 2x4 = 0 is uncommon over the integers.
+   In the course of proving Theorem 1.1, we will show that ax1 +bx2 −ax3 −bx4 = 0 is common over
+the integers if and only if it is locally common over the integers (defined precisely in Section 2). We
+further show that these notions are equivalent to a certain sequence of n × n matrices eventually
+being positive semidefinite. While falling short of a characterization of common 4-term linear
+equations, the proof of Theorem 1.1 provides a recipe for checking if ax1 + bx2 − ax3 − bx4 = 0 is
+common over the integers for any particular choice of a and b.
+   In [2], in addition to the upper bound implied by uncommonness, the authors additionally showed
+that for all a, b ∈ N, every 2-coloring of [n] has Ω(n2 ) monochromatic solutions to the equation
+ax1 + ax2 − bx3 = 0.
+   The authors conjectured that a similar result should hold for all linear equations; namely, for
+any linear equation a1 x1 + · · · + ak xk = 0 with at least one positive and one negative coefficient,
+every 2-coloring of [n] should have at least Ω(nk−1 ) monochromatic solutions to the equation [2,
+Conjecture 3.1]. (The reason for the hypothesis on the signs of the coefficients is to guarantee that
+the equation has at least one solution in N.) We verify that this conjecture is true.
+Theorem 1.2. For k ≥ 3 and a1 , . . . , ak ∈ Z \ {0}, at least one of which is positive and one of
+which is negative, there exists δ > 0 such that for n sufficiently large, every 2-coloring of [n] has at
+least δnk−1 monochromatic solutions to the equation a1 x1 + · · · + ak xk = 0.
+    Theorem 1.2 can also be generalized to larger systems of linear equations.
+Theorem 1.3. Let B ∈ Zw×k be an integer matrix of rank w. Let r ≥ 2 be such that for n
+sufficiently large, in every r-coloring of [n] there is a monochromatic solution to the system of w
+equations Bx = 0. Then there exists δ = δ(r, B) > 0 such that for n sufficiently large, every
+r-coloring of [n] has at least δnk−w monochromatic solutions to the system Bx = 0.
+   Theorem 1.2 follows from Theorem 1.3, since a result of Rado [11] shows that the linear equation
+a1 x1 + · · · + ak xk = 0 has a monochromatic solution in every 2-coloring of [n], for n sufficiently
+large. Theorem 1.3 strengthens an earlier result of Frankl, Graham, and Rödl [5, Theorem 1].
+They showed that if Bx = 0 has a monochromatic solution in every coloring of N with finitely
+many colors, then it has ΩB,r (nk−w ) monochromatic solutions in any r-coloring of [n]. In other
+words, they get the same conclusion as Theorem 1.3 under a stronger hypothesis.
+                           MONOCHROMATIC SOLUTIONS OVER THE INTEGERS                                    3
+
+Paper organization. We set up some notation and definitions in Section 2. We prove Theo-
+rems 1.2 and 1.3 in Section 3 and Theorem 1.1 in Section 4. The first results follow from the
+arithmetic removal lemma combined with a short supersaturation argument. The second result is
+proved by first showing that the commonness of this equation is equivalent to the eventual positive
+semidefiniteness of a sequence of matrices. We then provide an explicit counterexample to this
+positive semidefiniteness.
+
+Acknowledgements. The authors thank Shengtong Zhang for corrections on this manuscript.
+
+                                            2. Preliminaries
+Notation. Throughout, for n ∈ N, we let [n] = {1, 2, . . . , n}. We sometimes write (x)+ for
+max(x, 0) for x ∈ R.
+   let L(x1 , . . . , xk ) = a1 x1 + · · · + ak xk denote a k-variable linear form. We will always assume
+that the coefficients are non-zero and at least one is positive and one is negative. For a function
+f : [n] → [0, 1], define
+                                                     X
+                                     TL (f ) =                f (x1 ) · · · f (xk ).
+                                              x1 ,...,xk ∈[n]:
+                                           a1 x1 +···+ak xk =0
+
+This is the weighted count of solutions to L = 0 in f . Also define
+                                                          TL (f )
+                                              tL (f ) =           ,
+                                                          TL (1)
+the weighted density of solutions to L = 0 in f .
+   Throughout, we will assume that n is sufficiently large. Together with the assumption on the
+signs of the coefficients of L, this implies that TL (1) > 0.
+
+Common and locally common linear equations. We first give precise definitions of common-
+ness and local commonness of a linear equation. We make this definition for 2-colorings, though
+one could study the analogous notion of r-commonness for any r.
+Definition 2.1. Let L(x1 , . . . , xk ) = a1 x1 + · · · + ak xk be a linear form.
+    (1) We say that L = 0 is common over the integers if for all sufficiently large n and all functions
+        f : [n] → [0, 1], we have tL (f ) + tL (1 − f ) ≥ 21−k .
+    (2) We say that L = 0 is locally common over the integers if for all sufficiently large n, there
+        exists ǫ > 0 such that for all functions f : [n] → [−1, 1] we have tL (1/2+ǫf )+tL (1/2−ǫf ) ≥
+        21−k .
+    (3) We say that L = 0 is weakly locally common over the integers if for all sufficiently large n
+        and all functions f : [n] → R there exists ǫ0 (f ) > 0 such that for all ǫ ∈ (0, ǫ0 ), we have
+        tL (1/2 + ǫf ) + tL (1/2 − ǫf ) ≥ 21−k .
+  Note that if A is a uniformly random 2-coloring of [n], then E[tL (1A ) + tL (1 − 1A )] = 21−k +
+on→∞ (1). Thus L = 0 is common if and only if the uniformly random 2-coloring asymptotically
+minimizes the number of monochromatic solutions.
+
+Fourier transform on cyclic groups. The proof of Theorem 1.1 utilizes basic Fourier analysis
+                                                                                   \Z denote
+over Z/N Z, which we outline here. For every N ∈ N and the cyclic group Z/N Z, let Z/N
+the group of characters of Z/N Z, i.e., homomorphisms χ : Z/N Z → C. The Fourier transform of a
+function f : Z/N Z → C is defined by
+                                        fb(χ) = Ex∈Z/N Z f (x)χ(x),
+4                                   DONG, MANI, PHAM, AND TIDOR
+
+with the inverse Fourier transform
+                                                  X
+                                       f (x) =           fb(χ)χ(x).
+                                                   \Z
+                                                 χ∈Z/N
+
+We will also use the simple fact that for all x ∈ Z/N Z, we have
+                                                  (
+                                   X                N     if x = 0,
+                                         χ(x) =
+                                                    0     if x 6= 0.
+                                     \Z
+                                   χ∈Z/N
+
+                          3. Finding many monochromatic solutions
+   In this section we show Theorem 1.3 (which implies Theorem 1.2 by the discussion after the
+statement of Theorem 1.3). This result follows from a type of supersaturation result when combined
+with the arithmetic removal lemma.
+Proposition 3.1. For B ∈ Zw×k and r ≥ 2, suppose that for n sufficiently large, in every r-
+coloring of [n] there is a monochromatic solution to the system Bx = 0. Then there exists ǫ > 0
+such that in every r-coloring of [n] with n sufficiently large, there exists a monochromatic solution
+to Bx = 0 in every subset A ⊆ [n] of size |A| ≥ (1 − ǫ)n.
+Proof. By hypothesis, there exists N0 ≥ 1 so that every 2-coloring of [N0 ] contains a monochromatic
+solution to Bx = 0. Observe that [n] contains the subsets Sr := {r, 2r, . . . , N0 r} for 1 ≤ r ≤ ⌊n/N0 ⌋
+and each Sr contains some monochromatic solution xr := (xr,1 , . . . , xr,k ) to the equation Bx = 0.
+   Note that every i ∈ [n] lies in at most N0 different Sr ’s. Thus, any A ⊆ [n] of size |A| >
+n − N0−1 ⌊n/N0 ⌋ contains an entire set Sr for some r and thus contains the monochromatic solution
+xr . This implies the desired result with ǫ = N0−2 /2.                                                
+Proof of Theorem 1.3. Consider a matrix B ∈ Zw×k and r ≥ 2 as in the theorem statement. Take
+ǫ > 0 given by Proposition 3.1. By the arithmetic removal lemma [8, Theorem 2], there exists
+δ = δ(B, ǫ/r) > 0 such that the following holds. For any n and X ⊆ [n] such that Bx = 0 has
+fewer than δnk−w solutions in X k , there exists a set R ⊆ [n] of size at most (ǫ/r)n such that X \ R
+has no solutions to Bx = 0.
+   For contradiction, suppose for sufficiently large n there exists an r-coloring [n] = X1 ⊔ · · · ⊔ Xr
+that contains fewer than δnk−w monochromatic solutions to Bx = 0. Then by the arithmetic
+removal lemma, we can remove at most ǫn elements from [n] to destroy all the monochromatic
+solutions. This violates Proposition 3.1.                                                             
+
+                        4. Uncommon symmetric 4-variable equations
+   In this section we study commonness of 4-term linear equations of the form ax1 +bx2 −ax3 −bx4 =
+0. We show that this family of equations has some particularly nice properties. In particular, we
+show that this equation is common if and only if it is locally common. (Clearly any common
+linear equation is locally common, but the converse does not need to hold.) We also show that the
+equation ax1 + bx2 − ax3 − bx4 = 0 is locally common (and thus common) if and only if a certain
+sequence of n × n matrices is eventually positive semidefinite.
+Proposition 4.1. For 1 ≤ a < b coprime, define L(x1 , x2 , x3 , x4 ) = ax1 + bx2 − ax3 − bx4 . There
+exist a quadratic form ξa,b and a quartic form ζa,b such that
+                        tL (1/2 + f ) + tL (1/2 − f ) = 21−k + ξa,b (f ) + ζa,b (f )
+for all f : [n] → R. Furthermore, for all f : [n] → R
+                                               ζa,b (f ) ≥ 0.
+                               MONOCHROMATIC SOLUTIONS OVER THE INTEGERS                                              5
+
+Proof. Let N = (a + b)n. Then if x1 , x2 , x3 , x4 ∈ [n] satisfy ax1 + bx2 − ax3 − bx4 ≡ 0 (mod N ),
+we see that ax1 + bx2 − ax3 − bx4 = 0. For any function f : [n] → R, extend f to a function
+f : Z/N Z → R taking value 0 outside [n]. Then a standard calculation in Fourier analysis gives
+                   X
+     TL (f ) =               f (x1 )f (x2 )f (x3 )f (x4 )
+                x1 ,x2 ,x3 ,x4 ∈Z/N Z:
+               ax1 +bx2 −ax3 −bx4 =0
+               1           X                                               X
+           =                               f (x1 )f (x2 )f (x3 )f (x4 )           χ(ax1 + bx2 − ax3 − bx4 )
+               N
+                   x1 ,x2 ,x3 ,x4 ∈Z/N Z                                    \Z
+                                                                          χ∈Z/N
+                      X
+           = N3               Ex1 [f (x1 )χ(ax1 )]Ex2 [f (x2 )χ(bx2 )]Ex3 [f (x3 )χ(−ax3 )]Ex4 [f (x4 )χ(−bx4 )]
+                     \Z
+                   χ∈Z/N
+                      X
+           = N3               |fb(aχ)|2 |fb(bχ)|2 .
+                     \Z
+                   χ∈Z/N
+
+Let I : Z/N Z → {0, 1} be the indicator function of [n]. Then,
+   TL (1/2 + f )+TL (1/2 − f ) − 2TL (1/2)
+                         X 1                      2                  2
+                      3            b       b        1b        b
+                 =N                I(aχ) + f (aχ)     I(bχ) + f (bχ)
+                                 2                  2
+                                \Z
+                              χ∈Z/N
+                                                           2                 2          2         2
+                                          1b                 1b                  1b       1b
+                                            I(aχ) − fb(aχ)
+                                            +                  I(bχ) − fb(bχ) − 2 I(aχ)     I(bχ)
+                                          2                  2                   2        2
+                      = Ξa,b (f ) + Za,b (f ),
+where
+                        N3      X
+          Ξa,b (f ) =                      fb(bχ)fb(−bχ)I(aχ)
+                                                        b     b
+                                                             I(−aχ) + fb(−aχ)fb(−bχ)I(aχ)
+                                                                                    b     b
+                                                                                         I(bχ)
+                        2
+                               \Z
+                             χ∈Z/N
+
+                           + fb(aχ)fb(−bχ)I(−aχ)
+                                          b      b
+                                                I(bχ) + fb(−aχ)fb(bχ)I(aχ)
+                                                                     b     b
+                                                                          I(−bχ)
+                       + fb(aχ)fb(bχ)I(−aχ)
+                                     b      b
+                                            I(−bχ)  + fb(aχ)fb(−aχ)I(bχ)
+                                                                   b     b
+                                                                        I(−bχ),
+                            X                                       X
+          Za,b (f ) = 2N 3       fb(aχ)fb(−aχ)fb(bχ)fb(−bχ) = 2N 3        |fb(aχ)|2 |fb(bχ)|2 .
+                                \Z
+                              χ∈Z/N                                                     \Z
+                                                                                      χ∈Z/N
+
+From this formula, we see that
+        tL (1/2 + f ) + tL (1/2 − f ) = 2tL (1/2) + ξa,b (f ) + ζa,b (f ) = 21−k + ξa,b (f ) + ζa,b (f ),
+where ξa,b (f ) = Ξa,b (f )/TL (1) and ζa,b (f ) = Za,b (f )/TL (1). In particular, ξa,b is a quadratic form
+and ζa,b is a quartic form. Furthermore, since Za,b (f ) can be written as a sum of squares, we see
+that ζa,b (f ) ≥ 0 for all f .                                                                             
+                                                                                                                   (a,b)
+   Since ξa,b (f ) is a quadratic form, there exists a unique symmetric n × n matrix m(a,b) = mn
+                           (a,b)
+such that ξa,b (f ) = f ⊺ mn f for all f : [n] → R (where we alternatively view such a function as a
+column vector f ∈ Rn ).
+Corollary 4.2. For 1 ≤ a < b coprime, consider L(x1 , x2 , x3 , x4 ) = ax1 + bx2 − ax3 − bx4 . The
+following are equivalent:
+    (1) L = 0 is common over the integers;
+    (2) L = 0 is locally common over the integers;
+    (3) L = 0 is weakly locally common over the integers;
+6                                        DONG, MANI, PHAM, AND TIDOR
+
+                         (a,b)
+    (4) The matrices mn          are positive semidefinite for all sufficiently large n.
+Proof. Clearly (1) implies (2) implies (3). Furthermore, (3) implies (4), since (3) implies that for
+                                                              (a,b)
+all sufficiently large n and all f : [n] → R, we have ǫ2 f ⊺ mn f + ǫ4 ζa,b (f ) ≥ 0 for all sufficiently
+                                      (a,b)
+small ǫ > 0. This implies that f ⊺ mn f ≥ 0 for all sufficiently large n, as desired. Finally, to show
+that (4) implies (1), let f : [n] → [−1/2, 1/2] be any function. Then
+                  tL (1/2 + f ) + tL (1/2 − f ) = 21−k + f ⊺ mn(a,b) f + ζa,b (f ) ≥ 21−k ,
+                                                              (a,b)
+by assumption on the positive semidefiniteness of mn                  and since Proposition 4.1 implies that ζa,b
+is non-negative.                                                                                               
+                             (a,b)
+   To study the sequence mn of n×n matrices, we define a symmetric kernel Ha,b : [0, 1]2 → R and
+then show that, informally, Ha,b is a rescaled and “smoothed” version of the limit of this sequence
+                                                      (a,b)
+of matrices. (We will see that the (x, y) entry of mn depends on the value of x − y (mod ab); in
+the definition of Ha,b , we will average over these contributions.)
+   Define the symmetric kernel Ha,b : [0, 1]2 → R by
+       Ha,b (u, v) = αa,b (au + bv) + αa,b (av + bu) + αa,b (a(1 − v) + bu) + αa,b (a(1 − u) + bv)
+                  + b−1 β(a(u − v)/b) + a−1 β(b(u − v)/a),
+where the auxiliary functions αa,b , β : R → R≥0 are defined by
+                                           u
+                                           
+                                            ab     if 0 ≤ u ≤ a,
+                                           
+                                           1
+                                             b      if a ≤ u ≤ b,
+                               αa,b (u) = a+b−u                                                                         (1)
+                                           
+                                                   if b ≤ u ≤ a + b,
+                                           
+                                            ab
+                                             0      otherwise,
+and                                         
+                                            
+                                            u + 1           if − 1 ≤ u ≤ 0,
+                                      β(u) = 1 − u           if 0 ≤ u ≤ 1,                                              (2)
+                                            
+                                            
+                                              0              otherwise.
+                                                                                                                       (a,b)
+Proposition 4.3. For 1 ≤ a < b relatively prime, if Ha,b is not positive semidefinite, then mn
+is not positive semidefinite for infinitely many n.
+                                                                 (a,b)
+Proof. In the proof of Proposition 4.1, we computed mn in frequency space. To prove this result,
+we will compute these matrices in physical space. For f : [n] → R we can write
+                                       X                                                
+                                                1           1           1       ′    1       ′
+  TL (1/2 + f ) + TL (1/2 − f ) =                 + f (x)     + f (y)     + f (x )     + f (y )
+                                     ′  ′
+                                                2           2           2            2
+                                       x,x ,y,y ∈[n]:
+                                      ax+by=ax′ +by ′
+                                                                                           
+                                           1             1           1        ′      1         ′
+                                        +     − f (x)      − f (y)     − f (x )        − f (y )
+                                           2             2           2               2
+                                           X       1 1
+                                  =                   + f (x)f (y) + f (x)f (x′ ) + f (x)f (y ′ )
+                                         ′  ′
+                                                   8   2
+                                       x,x ,y,y ∈[n]:
+                                      ax+by=ax′ +by ′
+                                                                                       
+                                        + f (y)f (x ) + f (y)f (y ′ ) + f (x′ )f (y ′ ) + 2f (x)f (y)f (x′ )f (y ′ )
+                                                      ′
+
+                                   1
+                                  = TL (1) + TL (1)ξa,b (f ) + TL (1)ζa,b (f ),
+                                   8
+                            MONOCHROMATIC SOLUTIONS OVER THE INTEGERS                                             7
+
+where ξa,b (f ) and ζa,b (f ) are the quadratic form and quartic form given in Proposition 4.1. The
+quadratic form corresponds to the middle six terms in the summation. Expanding, we write
+                                    X
+             2TL (1)ξa,b (f ) =             f (x)f (y) + f (x)f (x′ ) + f (x)f (y ′ )
+                                 x,x′ ,y,y ′ ∈[n]:
+                                ax+by=ax′ +by ′
+                               + f (y)f (x ) + f (y)f (y ′ ) + f (x′ )f (y ′ )
+                                                   ′
+                               X
+                             =     f (x)f (y)|{(x′ , y ′ ) ∈ [n]2 : ax + by = ax′ + by ′ }|
+                                x,y∈[n]
+                                          X
+                                   +                f (x)f (x′ )|{(y, y ′ ) ∈ [n]2 : ax + by = ax′ + by ′ }|
+                                       x,x′ ∈[n]
+                                          X
+                                   +                f (x)f (y ′ )|{(x′ , y) ∈ [n]2 : ax + by = ax′ + by ′ }|
+                                       x,y ′ ∈[n]
+                                          X
+                                   +                f (y)f (x′ )|{(x, y ′ ) ∈ [n]2 : ax + by = ax′ + by ′ }|
+                                       y,x′ ∈[n]
+                                          X
+                                   +                f (y)f (y ′ )|{(x, x′ ) ∈ [n]2 : ax + by = ax′ + by ′ }|
+                                       y,y ′ ∈[n]
+                                          X
+                                   +                  f (x′ )f (y ′ )|{(x, y) ∈ [n]2 : ax + by = ax′ + by ′ }|.
+                                       x′ ,y ′ ∈[n]
+
+Each of the expressions is easy to explicitly compute up to an error of O(1). Recall that (x)+ =
+max(x, 0). The computation gives
+                       X                                                                                  
+                                            1              ax + by − a               ax + by − an
+2TL (1)ξa,b (f ) =           f (x)f (y)          min n,                    − max                   ,1      + O(1)
+                                            a                     b                        b             +
+                     x,y∈[n]
+            X                                                  
+                               ′                 ax − ax′ + bn
+      +             f (x)f (x )        min n,
+                                                         b
+         x,x ∈[n]
+             ′
+                                                                     
+                                       ax − ax′ + b
+                           − max                       ,1        + O(1) · 1(x ≡ x′ (mod b))
+                                              b               +
+            X                                      ′                      ′                          
+                                     1             by − ax + an                 by − ax + a
+      +             f (x)f (y ′ )        min n,                        − max                 ,1       + O(1)
+                                     a                     b                          b            +
+         x,y ′ ∈[n]
+            X                                                                                        
+                              ′      1             by − ax′ + an                by − ax′ + a
+      +             f (y)f (x )          min n,                        − max                 ,1       + O(1)
+                                     a                     b                          b            +
+         y,x′ ∈[n]
+           X                                                   
+                              ′                  by − by ′ + an
+      +             f (y)f (y )        min n,
+                                                        a
+         y,y ′ ∈[n]
+                                                                    
+                                       by − by ′ + a
+                           − max                      ,1        + O(1) · 1(y ≡ y ′ (mod a))
+                                             a               +
+            X                                        ′ + by ′ − a          ′                           
+                         ′       ′    1              ax                         ax + by ′ − an
+      +              f (x )f (y )         min n,                       − max                    ,1      + O(1)
+                                      a                     b                           b             +
+         x ,y ∈[n]
+          ′    ′
+
+      X                                                                             
+                            1               ax + by − a                 ax + by − an
+ =          f (x)f (y)             min n,                     − max                   ,1
+                            a                      b                          b             +
+     x,y∈[n]
+8                                  DONG, MANI, PHAM, AND TIDOR
+                                                      
+                    ax − ay + bn           ax − ay + b
+      + min n,                     − max               ,1        · 1(x ≡ y (mod b))
+                          b                     b             +
+                                                        
+        1             bx − ay + an           bx − ay + a
+      +      min n,                  − max                ,1
+        a                    b                     b             +
+                                                        
+        1             bx − ay + an           bx − ay + a
+      +      min n,                  − max                ,1
+        a                    b                     b             +
+                                                     
+                    bx − by + an           bx − by + a
+      + min n,                     − max               ,1       · 1(x ≡ y (mod a))
+                          a                     a            +
+                                                                    
+        1             ax + by − a           ax + by − an
+      +      min n,                 − max                 ,1        + O(1)
+        a                   b                     b               +
+      X
+    =     f (x)f (y)A(x, y),
+      x,y∈[n]
+
+
+where we define A(x, y) to be the expression in parentheses above.
+  Observe that the first and sixth terms are identical and the third and fourth terms are identical.
+Recalling that ξa,b (f ) = f ⊺ m(a,b) f where m is a symmetric n × n matrix, the above expansion
+                                                                 (a,b)
+implies that the entries of m(a,b) satisfy the equation 4TL (1)mx,y = A(x, y) + A(y, x). Let us
+expand this and also round the expression by O(1) to simplify it slightly.
+
+                                                           
+             (a,b)   2          ax + by        ax + by − an
+     4TL (1)mx,y   =   min n,              −
+                    a              b                 b          + +
+                                                                
+                        2            ay + bx       ay + bx − an
+                      +     min n,             −
+                        a               b                  b        + +
+                                                              
+                                  ax − ay + bn         ax − ay
+                      + min n,                    −                    · 1(x ≡ y (mod b))
+                                         b                  b     + +
+                                                              
+                                  ay − ax + bn         ay − ax
+                      + min n,                    −                    · 1(x ≡ y (mod b))
+                                         b                  b     + +
+                                                                
+                        2            bx − ay + an         bx − ay
+                      +     min n,                   −
+                        a                  b                  b     +
+                                                                +
+                        2            by − ax + an         by − ax
+                      +     min n,                   −
+                        a                  b                  b     + +
+                                                             
+                                  bx − by + an         bx − by
+                      + min n,                    −                   · 1(x ≡ y (mod a))
+                                         a                 a      + +
+                                                             
+                                  by − bx + an         by − bx
+                      + min n,                    −                   · 1(x ≡ y (mod a)) + O(1)
+                                         a                 a      + +
+                                                           
+                    2n           ax + by        ax + by
+                  =      min b,             −            −a
+                    ab              n              n            + +
+                                                               
+                        2n            ay + bx       ay + bx
+                      +      min b,             −              −a
+                        ab               n              n           + +
+                                                              
+                                    ax − ay             ax − ay
+                      + n min 1,             +1 −                       · 1(x ≡ y (mod b))
+                                       bn                  bn      + +
+                              MONOCHROMATIC SOLUTIONS OVER THE INTEGERS                                 9
+                                                           
+                                      ay − ax        ay − ax
+                          + n min 1,           +1 −                  · 1(x ≡ y (mod b))
+                                         bn              bn     + +
+                                                            
+                            2n          bx − ay        bx − ay
+                          +      min b,         +a −
+                            ab             n               n     + +
+                                                            
+                            2n          by − ax        by − ax
+                          +      min b,         +a −
+                            ab             n               n     +
+                                                           +
+                                      bx − by        bx − by
+                          + n min 1,          +1 −                 · 1(x ≡ y (mod a))
+                                         an             an     + +
+                                                          
+                                      by − bx        by − bx
+                          + n min 1,          +1 −                 · 1(x ≡ y (mod a)) + O(1)
+                                         an             an     + +
+                     := B(x, y).
+   Note that the auxiliary functions that we defined earlier in (1) and (2) satisfy
+                                            1
+                                αa,b (u) =    (min(b, u) − (u − a)+ )+
+                                           ab
+and
+                              β(u) = β(−u) = (min(1, u + 1) − u+ )+ .
+Now we can simplify the formula for B. For u, v ∈ [0, 1] such that un, vn ∈ [n], we see that
+   1
+     B(un, vn) = αa,b (au + bv) + αa,b (av + bu) + β(a(x − y)/b)1(un ≡ vn (mod b))
+  2n
+     + αa,b (a(1 − v) + bu) + αa,b (a(1 − u) + bv) + β(b(x − y)/a)1(un ≡ vn (mod a)) + O(1/n).
+One should think of the indicator 1(un ≡ vn (mod b)) having average value 1/b and 1(un ≡ vn
+(mod a)) having average value 1/a. Thus one can see that Ha,b (u, v) is a “smoothed” approximation
+of B(un, vn)/2n. We use this intuition to prove the desired result.
+   Now if Ha,b is not positive semidefinite, there exists some φ ∈ L2 ([0, 1]) such that
+                             ZZ
+                                    Ha,b (u, v)φ(u)φ(v) dudv = −δ < 0.
+                                       [0,1]2
+
+Let n be a sufficiently large multiple of ab. Define fn : [n] → R by
+                                                   Z ab(i+1)/n
+                                                1
+                                fn (abi + j) =                 φ(u) du
+                                               ab abi/n
+for j ∈ [ab] and 0 ≤ i < n/ab.
+                        (a,b)                      (a,b)
+   We claim that fn⊺ mn fn < 0. Since 2TLn(1) mn = 2n       1
+                                                              B, it suffices to show that fn⊺ 2n
+                                                                                               1
+                                                                                                 Bfn < 0.
+                                  ′
+Now note that for fixed 0 ≤ i, i < n/ab,
+          X                                 1
+               fn (abi + j)fn (abi′ + j ′ ) B(abi + j, abi′ + j ′ )
+                                           2n
+        j,j ∈[ab]
+           ′
+
+                                                        X            1
+                    = fn (ab(i + 1))fn (ab(i′ + 1))                    B(abi + j, abi′ + j ′ )
+                                                                    2n
+                                                      j,j ′ ∈[ab]
+                                                                                                   
+                    = a2 b2 fn (ab(i + 1))fn (ab(i′ + 1)) Ha,b (ab(i + 1)/n, ab(i′ + 1)/n) + O(1/n)
+                      ZZ
+                    =                               (Ha,b (u, v) + O(1/n))φ(u)φ(v) dudv
+                          (abi/n,abi′ /n)+[0,ab/n]2
+                      ZZ
+                    =                               Ha,b (u, v)φ(u)φ(v) dudv
+                         (abi/n,abi′ /n)+[0,ab/n]2
+10                                        DONG, MANI, PHAM, AND TIDOR
+
+                                 Z ab(i+1)/n               Z ab(i′ +1)/n           !
+                             1
+                      +O                       |φ(u)| du                   |φ(v)| dv .
+                             n    abi/n                     abi′ /n
+
+The third line follows since αa,b , β are 1-Lipshitz. The fourth line follows since H is O(1)-Lipshitz.
+Then summing over i, i′ , we conclude that
+                       ZZ                                                              
+             ⊺ B                                                kφk21               kφk21
+           fn fn =               Ha,b (u, v)φ(u)φ(v) dudv + O           = −δ + O            .
+               2n         [0,1]2                                 n                   n
+For every n that is a multiple of ab and that is sufficiently large in terms of kφk1 ≤ 1 + kφk22 < ∞,
+this expression is negative. This proves the desired result.                                       
+   We are now ready to prove Theorem 1.1. We do so by exhibiting a specific test function that
+demonstrates that H1,2 is not positive semidefinite. This function was found with computer assis-
+tance. We discretized H1,2 into a large matrix, computed the eigenvector corresponding to its least
+eigenvalue, and then rounded that to produce the test function φ defined below.
+Proof of Theorem 1.1. We show that x1 + 2x2 − x3 − 2x4 = 0 is uncommon over the integers. By
+Corollary 4.2 and Proposition 4.3, it suffices to show that H1,2 is not positive semidefinite. Consider
+the following explicit test function φ : [0, 1] → R:
+                                          
+                                                        0          7
+                                          
+                                           −2       if 200 ≤ x < 200  ,
+                                          
+                                                        7          16
+                                          10
+                                                    if 200 ≤ x < 200 ,
+                                          
+                                          
+                                          
+                                          −18           16
+                                                     if 200         33
+                                                            ≤ x < 200  ,
+                                          
+                                          
+                                          
+                                                        33         67
+                                          
+                                           15       if 200 ≤ x <  200 ,
+                                          
+                                                        67         84
+                                          
+                                           −19      if 200 ≤ x < 200  ,
+                                          
+                                          
+                                          
+                                                        84         93
+                                          9         if 200 ≤ x < 200 ,
+                                                         93
+                                 φ(x) = −4           if 200 ≤ x < 107
+                                                                   200 ,
+                                          
+                                          
+                                          
+                                           9           107        116
+                                                     if 200 ≤ x < 200 ,
+                                          
+                                          
+                                          
+                                          −19       if 116        133
+                                          
+                                                       200 ≤ x < 200 ,
+                                          
+                                          
+                                          15
+                                                    if 133        167
+                                                        200 ≤ x < 200 ,
+                                          
+                                          
+                                                    if 167        184
+                                          −18
+                                          
+                                                       200 ≤ x < 200 ,
+                                          
+                                          
+                                          10
+                                                    if 200 ≤ x < 193
+                                                        184
+                                                                   200 ,
+                                          
+                                          −2        if 193
+                                                        200 ≤ x ≤  200
+                                                                   200 .
+
+By explicit computation,
+                       ZZ
+                                                                            120959
+                                        H1,2 (x, y)φ(x)φ(y) dxdy = −                < 0.                     
+                               [0,1]2                                       1600000
+
+                                             5. Further remarks
+   Let us now summarize the state of affairs on the commonness of a single equation. Consider the
+linear form L(x1 , . . . , xk ) = a1 x1 + · · · + ak xk with non-zero coefficients. If k is odd, it is plausible
+that L = 0 is uncommon for every such L.
+Conjecture 5.1. For k ≥ 3 odd and a1 , . . . , ak ∈ Z \ {0}, the equation a1 x1 + · · · + ak xk = 0 is
+uncommon over the integers.
+  The k = 3 case was proved by Costello and Elvin. For most equations of odd length, their
+uncommonness follows from the work of Fox–Pham–Zhao [4] over Fp via the reduction given in
+the introduction. However, there are still many equations of odd length whose uncommonness
+                             MONOCHROMATIC SOLUTIONS OVER THE INTEGERS                                            11
+
+is hard to resolve via this technique. One particularly difficult case seems to be the equation
+x1 + · · · + xℓ+1 − xℓ2 − · · · − x2ℓ+1 = 0.
+   If k is even, then L = 0 is uncommon over the integers unless the coefficients can be partitioned
+into pairs summing to zero. This also follows from the reduction from Fp and the work of Fox–
+Pham–Zhao. However, if k is even and the coefficients can be partitioned into pairs summing to zero,
+we do not know if L = 0 is common over the integers and we do not even have a plausible conjecture.
+We showed that the specific equation x1 + 2x2 − x3 − 2x4 = 0 is not common over the integers. On
+the other hand, Costello and Elvin showed that the equation x1 + · · · + xk/2 − xk/2+1 − · · · − xk = 0
+is common over the integers for each even k [2, Appendix A]. To date, these are the only equations
+known to be common over the integers.
+Question 5.2. For which k even and a1 , . . . , ak/2 ∈ Z \ {0}, is the equation a1 x1 + · · · + ak/2 xk/2 −
+a1 xk/2+1 − · · · − ak/2 xk = 0 common over the integers?
+  Even the k = 4 case remains elusive.
+Question 5.3. For which pairs (a, b), is the equation ax1 + bx2 − ax3 − bx4 = 0 common over the
+integers?
+   In Section 4, we showed that every equation ax1 + bx2 − ax3 − bx4 = 0 is uncommon over the
+integers if the operator Ha,b is not positive semidefinite. We are able to show that x1 + 2x2 −
+x3 − 2x4 = 0 is uncommon by explicitly demonstrating that the operator H1,2 is not positive
+semidefinite. Limited computational evidence suggests that for 1 ≤ a < b, the operator Ha,b is
+not positive semidefinite when b/a is small, but is positive semidefinite (but not positive definite)
+for b/a large. For any single (a, b) with b/a small, one should be able to explicitly demonstrate
+a negative eigenvalue of Ha,b as in the proof of Theorem 1.1. Proving this result uniformly for
+all (a, b) with b/a small seems to be more demanding. When Ha,b is positive semidefinite, our
+argument does not yield a conclusion about commonness of the corresponding equation.
+   We believe that one particularly interesting regime is when b is much larger than a, where
+computational evidence suggests that Ha,b is positive semidefinite, but not positive definite.
+
+                                                  References
+ [1] Steve Butler, Kevin P. Costello, and Ron Graham. Finding patterns avoiding many monochromatic constellations.
+     Experiment. Math., 19(4):399–411, 2010.
+ [2] Kevin P. Costello and Gabriel Elvin. Avoiding monochromatic solutions to 3-term equations. J. Comb.,
+     14(3):281–304, 2023.
+ [3] Boris A. Datskovsky. On the number of monochromatic Schur triples. Adv. in Appl. Math., 31(1):193–198, 2003.
+ [4] Jacob Fox, Huy Tuan Pham, and Yufei Zhao. Common and Sidorenko linear equations. Q. J. Math., 72(4):1223–
+     1234, 2021.
+ [5] P. Frankl, R. L. Graham, and V. Rödl. On the distribution of monochromatic configurations. In Irregularities
+     of partitions (Fertőd, 1986), volume 8 of Algorithms Combin. Study Res. Texts, pages 71–87. Springer, Berlin,
+     1989.
+ [6] Ronald Graham, Vojtech Rödl, and Andrzej Ruciński. On Schur properties of random subsets of integers. J.
+     Number Theory, 61(2):388–408, 1996.
+ [7] Torin Greenwood, Jonathan Kariv, and Noah Williams. From discrete to continuous: monochromatic 3-term
+     arithmetic progressions. Math. Comp., 93(350):2959–2983, 2024.
+ [8] Daniel Král’, Oriol Serra, and Lluı́s Vena. A removal lemma for systems of linear equations over finite fields.
+     Israel Journal of Mathematics, 187:193–207, 2012.
+ [9] Linyuan Lu and Xing Peng. Monochromatic 4-term arithmetic progressions in 2-colorings of Zn . J. Combin.
+     Theory Ser. A, 119(5):1048–1065, 2012.
+[10] Pablo A. Parrilo, Aaron Robertson, and Dan Saracino. On the asymptotic minimum number of monochromatic
+     3-term arithmetic progressions. J. Combin. Theory Ser. A, 115(1):185–192, 2008.
+[11] Richard Rado. Studien zur Kombinatorik. Math. Z., 36(1):424–470, 1933.
+[12] Aaron Robertson and Doron Zeilberger. A 2-coloring of [1, n] can have (1/22)n2 + O(n) monochromatic Schur
+     triples, but not less! Electron. J. Combin., 5:Research Paper 19, 4, 1998.
+12                                  DONG, MANI, PHAM, AND TIDOR
+
+[13] Tomasz Schoen. The number of monochromatic Schur triples. European J. Combin., 20(8):855–866, 1999.
+[14] Thotsaporn Thanatipanonda and Elaine Wong. On the minimum number of monochromatic generalized Schur
+     triples. Electron. J. Combin., 24(2):Paper No. 2.20, 20, 2017.
+
+
+
+     Department of Mathematics, Harvard University, Cambridge, MA 02138, USA
+     Email address: ddong@math.harvard.edu
+
+     Department of Mathematics, Massachusetts Institute of Technology, Cambridge, MA 02139, USA
+     Email address: nmani@mit.edu
+
+     School of Mathematics, Institute for Advanced Study, Princeton, NJ 08540, USA
+     Email address: htpham@caltech.edu
+
+     Department of Mathematics, Stanford University, Stanford, CA 94305, USA
+     Email address: jtidor@stanford.edu
+
