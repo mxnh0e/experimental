@@ -1,0 +1,8 @@
+target (Thanatipanonda r=4): 0.0010380792  1/target=963.3176
+blocks=15 trial=0: 0.0011547351 1/d=865.9995
+blocks=15 trial=1: 0.0010869584 1/d=919.9984
+blocks=17 trial=0: 0.0039222310 1/d=254.9569
+blocks=17 trial=1: 0.0011547367 1/d=865.9983
+blocks=19 trial=0: 0.0033319344 1/d=300.1260
+blocks=19 trial=1: 0.0010329290 1/d=968.1208  <-- BELOW CONJECTURE
+blocks=21 trial=0: 0.0010893248 1/d=917.9998

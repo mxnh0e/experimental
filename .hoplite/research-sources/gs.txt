@@ -1,0 +1,1541 @@
+Journal of Combinatorics
+Volume 0, Number 0, 1–29, 2024
+
+
+
+
+         Gallai-Schur Triples and Related Problems
+        Yaping Mao, Aaron Robertson∗ , Jian Wang, Chenxu
+                     Yang, and Gang Yang
+
+
+          Schur’s Theorem states that, for any r ∈ Z+ , there exists a min-
+          imum integer S(r) such that every r-coloring of {1, 2, . . . , S(r)}
+          admits a monochromatic solution to x + y = z. Recently, Budden
+          determined the related Gallai-Schur numbers; that is, he deter-
+          mined the minimum integer GS(r) such that every r-coloring of
+          {1, 2, . . . , GS(r)} admits either a rainbow or monochromatic solu-
+          tion to x + y = z. In this article we consider problems that have
+          been solved in the monochromatic setting under a monochromatic-
+          rainbow paradigm. In particular, we investigate Gallai-Schur num-
+          bers when x ̸= y, we consider x + y + b = z and x + y < z, and
+          we investigate the asymptotic minimum number of rainbow and
+          monochromatic solutions to x + y = z and x + y < z.
+          Keywords and phrases: Ramsey Theory, Rainbow Solution, Strict
+          Schur Number, Gallai-Schur.
+
+
+
+                                 1. Introduction
+
+A classical result in Ramsey theory is Schur’s Theorem, which states that
+for any r ∈ Z+ , there exists a minimum integer n such that every r-coloring
+of [1, n] = {1, 2, . . . , n} admits a monochromatic solution to x + y = z. Such
+numbers are called Schur numbers and are denoted by S(r). Only a handful
+of exact values are known: S(2) = 5, S(3) = 14, S(4) = 45, and S(5) = 161.
+The largest of these was determined in 2018 by Heule [16]. For more details
+on Schur numbers, we refer the reader to [1, 24, 25, 27, 31].
+     Another classical result in Ramsey theory is the famous Ramsey Theo-
+rem [26]. From this theorem, it follows that every coloring of the edges of
+a sufficiently large complete graph admits a complete subgraph of a given
+size with the colors on all edges either the same or pairwise distinct. In the
+latter situation we say that the coloring is a rainbow coloring.
+     The numbers associated with monochromatic or rainbow substructures
+have been tagged with the monicker Gallai since, in 1967, Gallai [12] first
+  ∗
+      Corresponding author.
+
+                                           1
+2                              Yaping Mao et al.
+
+
+examined this structure under the guise of transitive orientations. Gallai’s
+result was reproven in [15].
+     Applying this guarantee of either a monochromatic or rainbow substruc-
+ture to other Ramsey-type theorems, it is natural to investigate, in partic-
+ular, how this alters Schur’s Theorem. Since we can easily avoid rainbow
+structures by not using enough colors, it is natural to require that every
+possible color be used. We call such a coloring exact.
+     By Schur’s Theorem, we may define the Gallai-Schur numbers: For r ≥
+3, let GS(r) be the minimum integer such that every exact r-coloring of
+[1, GS(r)] admits either a monochromatic or rainbow solution to x + y =
+z. Recently, Budden [6] obtained the following formula, using results from
+[2, 8, 14].
+                                                   ( r
+                                                     52       for r even;
+Theorem 1.1 ([6]). For r ≥ 3, we have GS(r) =            r−1
+                                                     2·5 2    for r odd.
+                                                    1    √
+Remark 1.2. It is known [1] that limr→∞ (S(r)) r ≥ 5 380 ≈ 3.280626,
+                                             1   √
+while Theorem 1.1 gives us limr→∞ (GS(r)) r = 5 ≈ 2.236.
+     One of the main results used in [6] concerns the Canonical Ramsey The-
+orem and was first proven (in a different context) by Chung and Graham
+[8]. It is stated below as Theorem 1.4. This result was also examined in more
+depth in both [2] and [14]. Included in [2] is a complete characterization of
+all extremal graphs for this result.
+     We make the following definition for use not just in Theorem 1.4 but
+later in this article as well.
+Definition 1.3. Let k, ℓ, r ∈ Z+ with r ≥ 3. Let G(k, ℓ; r) be the mini-
+mum integer such that every r-coloring of edges of the complete graph on
+G(k, ℓ; r) vertices admits either a rainbow complete subgraph on k vertices
+or a monochromatic complete subgraph on ℓ vertices.
+    We now state Chung and Graham’s result.
+Theorem 1.4 ([2, 8, 14]). For r ≥ 3, we have
+                             ( r
+                              52 + 1       for r even;
+                G(3, 3; r) =       r−1
+                              2 · 5 2 + 1 for r odd.
+
+    Moving back to the topic of this article, we start by noting that a triple
+(x, y, z) with x ≤ y that satisfies x + y = z is called a Schur triple. Further-
+more, if x < y, it is called a strict Schur triple. The astute reader will notice
+                 Gallai-Schur Triples and Related Problems                       3
+
+
+that Schur triples have no condition of monotonicity even though Schur’s
+name (and, hence, theorem) is attached to them. This is how the literature
+has come to reference them. However, we will attach coloring attributes in
+the following definition.
+Definition 1.5. Let r, n ∈ Z+ . Let χ be an r-coloring of [1, n]. If x, y, z ∈
+[1, n] with x ≤ y satisfy x + y = z with either χ(x) = χ(y) = χ(z) or
+χ(x), χ(y), and χ(z) all distinct, then we say (x, y, z) is a Gallai-Schur triple.
+If x < y, we call it a strict Gallai-Schur triple.
+    The remainder of the paper is structured as follows: in Section 2 we
+give upper and lower bounds on strict Gallai-Schur numbers; in Section 3
+we prove that for a fixed constant b ≥ 2, letting n(b) equal 4b + 10 if b is
+even, and 4b + 5 if b is odd, we have that every 3-coloring of [1, n(b)] admits
+either a monochromatic or rainbow solution to x + y + b = z; in Section 4
+we give asymptotic bounds on the minimum number of Gallai-Schur triples
+over all r-colorings of [1, n]; in Section 5 we give the minimum number of
+monochromatic solutions to x + y < z over all 3-colorings of [1, n] and
+investigate the minimum number of rainbow and monochromatic solutions
+to x + y < z over all 3-colorings of [1, n] as well as the maximal number of
+rainbow solutions; we present some open problems in Section 6.
+
+                    2. Strict Gallai-Schur Numbers
+
+Definition 2.1. Let r be a positive integer. The least positive integer GS(r)
+                                                                        d
+such that every exact r-coloring of [1, GS(r)]
+                                         d     admits a strict Gallai-Schur
+triple is called a strict Gallai-Schur number.
+    In this section, we establish some bounds on GS(r).
+                                                   d       The typical ap-
+proach for finding lower bounds on Ramsey-type numbers is to find a par-
+ticular coloring that avoids the monochromatic structure. We use this same
+approach in the Gallai-Schur setting and make the following definition for
+the particular type of colorings we will focus on.
+Definition 2.2. Let χ be an r-coloring of [1, n]. If there is no Gallai-Schur
+triple under χ, we call χ a Gallai-Schur coloring of [1, n]. If, in addition,
+χ(i) = χ(n + 1 − i) for i = 1, 2, . . . , n, we call χ a palindromic Gallai-Schur
+coloring.
+    For an r-coloring χ of [1, n], we shall write χ as a string χ(1)χ(2) . . . χ(n)
+of length n. Letting a = a1 a2 . . . am and b = b1 b2 . . . bm , we use ⟨a, b⟩ to
+denote the concatenation of strings a1 a2 . . . am b1 b2 . . . bm .
+4                                Yaping Mao et al.
+
+
+    The main result in this section is Theorem 2.8. Our approach is to use a
+sequence of results that build up the length of palindromic Gallai-Schur col-
+orings. Theorem 2.6 then makes the connection between palindromic Gallai-
+Schur colorings and colorings that avoid strict Gallai-Schur triples.
+    The first lemma we present shows that we can more than double the
+length of a palindromic Gallai-Schur coloring by increasing the number of
+colors by 1.
+Lemma 2.3. Let n, r ∈ Z+ with r ≥ 2. If χ is a palindromic Gallai-Schur
+r-coloring of [1, n], then χ∗ = ⟨χ, r + 1, χ⟩ is a palindromic Gallai-Schur
+(r + 1)-coloring of [1, 2n + 1].
+Proof. Clearly, χ∗ is a palindromic coloring. Suppose to the contrary that
+there is a Gallai-Schur triple (x, y, z) with x ≤ y < z under χ∗ . Since χ is
+a Gallai-Schur coloring, we have z ≥ n + 1. If z = n + 1, since n + 1 is
+the only integer of color r + 1, then (x, y, z) has to be rainbow. Note that
+x ≤ y ≤ n and y = n + 1 − x. Since χ is a palindromic coloring, it follows
+that χ∗ (x) = χ(x) = χ(n + 1 − x) = χ∗ (n + 1 − x) = χ∗ (y) ̸= χ∗ (z), a
+contradiction. Thus z ≥ n + 2. If x ≥ n + 1, then z = x + y ≥ 2n + 2, a
+contradiction. Thus x ≤ n.
+    We finish the proof by considering 3 cases that exhaust all possibilities.
+Case 1. y ≥ n+2. Let y ′ = y−n−1 and z ′ = z−n−1. From Remark 6.2, we
+have χ∗ (i) = χ∗ (i + n + 1) for i ∈ [1, n], so that χ∗ (y ′ ) = χ∗ (y) and χ∗ (z ′ ) =
+χ∗ (z). Then (x, y ′ , z ′ ) or (y ′ , x, z ′ ) forms a rainbow or monochromatic Schur
+triple under χ, which contradicts the fact that χ is a Gallai-Schur r-coloring
+of [1, n].
+Case 2. y = n + 1. Since χ∗ (i) = χ∗ (i + n + 1) for i ∈ [1, n], it follows that
+χ∗ (x) = χ∗ (x + y) = χ∗ (z). However, y is the only integer of color r + 1.
+Hence, χ∗ (x) = χ∗ (z) ̸= χ∗ (y), a contradiction.
+Case 3. y ≤ n. Let x′ = n + 1 − x and z ′ = z − n − 1, so that x′ , z ′ ∈ [1, n].
+Since χ is a palindromic coloring, it follows that χ∗ (x′ ) = χ∗ (x). Since
+χ∗ (i) = χ∗ (i + n + 1) for i = 1, 2, . . . , n, it follows that χ∗ (z ′ ) = χ∗ (z).
+Moreover, we have x′ + z ′ = z − x = y. Thus (x′ , z ′ , y) or (z ′ , x′ , y) forms
+a Gallai-Schur triple under χ, which contradicts the fact that χ is a Gallai-
+Schur r-coloring of [1, n].
+
+
+   The next lemma is used only in furtherance of this section’s main result.
+As such, we state the lemma but place the proof (which is similar to the
+proof of Lemma 2.3) in the Appendix.
+                  Gallai-Schur Triples and Related Problems                           5
+
+
+Lemma 2.4. Let n, r ∈ Z+ with r ≥ 2. If χ is a palindromic Gallai-Schur
+r-coloring of [1, n], then χ∗∗ = ⟨χ, r + 1, χ, r + 2, χ, r + 2, χ, r + 1, χ⟩ is a
+palindromic Gallai-Schur (r + 2)-coloring of [1, 5n + 4].
+    Using Lemma 2.4, the next result easily follows.
+Theorem 2.5. For every k, there is a palindromic Gallai-Schur 2k-coloring
+of [1, 5k −1] and a palindromic Gallai-Schur (2k +1)-coloring of [1, 2·5k −1].
+Proof. We prove the theorem by induction on k. For k = 1, it is easy to see
+that 1221 is a palindromic Gallai-Schur 2-coloring of [1, 4] and 122131221 is
+a palindromic Gallai-Schur 3-coloring of [1, 9]. Assume χ is a palindromic
+Gallai-Schur (2k−2)-coloring of [1, 5k−1 −1]. We will prove that there exists a
+palindromic Gallai-Schur 2k-coloring of [1, 5k − 1] and a palindromic Gallai-
+Schur (2k + 1)-coloring of [1, 2 · 5k − 1]. By Lemma 2.4, χ∗∗ is a Gallai-Schur
+palindromic 2k-coloring of [1, 5k − 1]. Then it follows from Lemma 2.3 that
+(χ∗∗ )∗ is a palindromic Gallai-Schur (2k + 1)-coloring of [1, 2 · 5k − 1]. Thus
+the theorem follows.
+    Although Budden’s result in Theorem 1.1 provides us with the exact
+values of the Gallai-Schur numbers, Theorem 2.5 allows us to provide a
+useful (weaker) lower bound for the Gallai-Schur numbers. The usefulness is
+with the relationship between palindromic colorings and strict Gallai-Schur
+numbers. We will refer to a coloring with no strict Gallai-Schur triple as a
+strict Gallai-Schur coloring.
+Theorem 2.6. Let n, r ∈ Z+ with r ≥ 3. If χ is a palindromic Gallai-Schur
+r-coloring of [1, n], then
+
+χ+ = ⟨χ, r + 1, χ, r + 1, χ, r + 2, χ, r + 1, χ, r + 2, χ, r + 2, χ, r + 2, χ, r + 1, χ⟩
+
+is a strict Gallai-Schur (r + 2)-coloring of [1, 9n + 8]. Hence,
+Proof. Suppose, for a contradiction, that there is a Gallai-Schur triple (x, y, z)
+with x < y < z under χ+ . Consider such a triple (x, y, z) with minimal z. Let
+A = {n + 1, 2n + 2, 3n + 3, 4n + 4, 5n + 5, 6n + 6, 7n + 7, 8n + 8}. The coloring
+string of A under χ+ is r +1, r +1, r +2, r +1, r +2, r +2, r +2, r +1. It is easy
+to see that there is no monochromatic strict Schur triple in A under χ+ . Note
+that if two of x, y, z are in A then all of them must be in A, but then (x, y, z)
+is not a strict Gallai-Schur triple. Thus at least two of x, y, z are not in A. If
+z ∈ A, that is z = in+i for some i ∈ [1, 8], then χ+ (z) ≥ r+1. From x, y ∈    /A
+we infer that χ+ (x) = χ+ (in + i − x)= χ+ (n + 1 − x) = χ+ (y) < r + 1,
+which contradicts the assumption that (x, y, z) is a Gallai-Schur triple with
+6                                Yaping Mao et al.
+
+
+x < y < z. Hence, z ̸∈ A. If x ∈ A; that is, x = in + i for some i ∈ [1, 8], then
+χ+ (x) ≥ r +1 and (by construction) χ+ (y) = χ+ (y +in+i) = χ+ (z) < r +1,
+a contradiction. Hence, x ̸∈ A. By an identical argument we obtain y ̸∈ A.
+Hence we may assume that none of x, y, z is in A.
+S8 Let Ii = [in + i + 1, (i + 1)n + i] for i = 0, 1, 2, . . . , 8.′ Clearly, x, y, z ∈
+   i=0 Ii . First we show that x ∈ I0 . Otherwise, setting x = x − n − 1 and
+z = z −n−1, it is easy to see that χ+ (x′ ) = χ+ (x), χ+ (z ′ ) = χ+ (z), x′ < z ′ ,
+ ′
+
+and x′ + y = z ′ so that (x′ , y, z ′ ) is a Gallai-Schur triple with x′ < y < z ′
+under χ+ , which contradicts the minimality of z. Thus, x ∈ I0 .
+     Next we show that y and z must be in the different Ii ’s. Suppose, for a
+contradiction, that there exists i such that y, z ∈ Ii . Since χ is a Gallai-Schur
+coloring, it follows that i ≥ 1. Let y ′ = y − i(n + 1) and z ′ = z − i(n + 1).
+Then χ+ (y ′ ) = χ+ (y), χ+ (z ′ ) = χ+ (z) and x + y ′ = z ′ so that (x, y ′ , z ′ ) is
+a Gallai-Schur triple under χ, again a contradiction to the minimality of z.
+Thus, y and z are in the different intervals.
+     If both x and y are in I0 , then z ∈ I1 . Let x′ = n + 1 − x and z ′ =
+z − n − 1. Since χ is a palindromic coloring, we have χ+ (x′ ) = χ+ (x).
+Moreover, χ+ (z ′ ) = χ+ (z) and x′ + z ′ = z − x = y. Hence, (x′ , z ′ , y) is a
+Gallai-Schur triple under χ, contradicting the fact that χ is a Gallai-Schur
+coloring. Thus y ̸∈ I0 . We are left with the case x ∈ I0 , y ∈ Ii with i ≥ 1
+and z ∈ Ii+1 . Let x′ = n + 1 − x, y ′ = y − i(n + 1) and z ′ = z − (i + 1)(n + 1).
+Similarly, χ+ (x′ ) = χ+ (x), χ+ (y ′ ) = χ+ (y), χ+ (z ′ ) = χ+ (z) and x′ + z ′ =
+z − x − i(n + 1) = y ′ implying that (x′ , z ′ , y ′ ) is a Gallai-Schur triple under
+χ, which contradicts the fact that χ is a Gallai-Schur coloring.
+     We may now conclude that χ+ is a strict Gallai-Schur (r + 2)-coloring
+of [1, 9n + 8].
+   Theorem 2.6, together with Theorem 1.1, will provide us with a lower
+bound for GS(r),
+          d      while the next lemma will give us an upper bound.
+Lemma 2.7. Let {ai }ni=1 be an increasing sequence of non-negative inte-
+gers with no 3-term arithmetic progression with n ≥ GS(r). Then every
+r-coloring of [1, an ] contains a strict Gallai-Schur triple.
+Proof. We will show that there exist ai < aj < ak such that (ak − aj , aj −
+ai , ak − ai ) with ak − aj ̸= aj − ai is a strict Gallai-Schur triple under any
+r-coloring χ of [1, an ]. To this end, label the vertices of the complete graph
+Kn by a1 , a2 , . . . , an . For any r-coloring χ of [1, an ], we color each edge ai aj
+of Kn by the color χ(|aj − ai |).
+      Since n ≥ GS(r), recalling Definition 1.3, it follows from Theorems
+1.4 and 1.1 that n ≥ G(3, 3; r) = GS(r) so that Kn contains a rainbow or
+                  Gallai-Schur Triples and Related Problems                         7
+
+
+monochromatic triangle. Let (ai , aj , ak ) be such a triangle with ai < aj < ak .
+Since ak − ai = (ak − aj ) + (aj − ai ) and ak − aj ̸= aj − ai (because ai , aj , ak
+does not form a 3-term arithmetic progression), by setting x = ak − aj ,
+y = aj − ai and z = ak − ai , we see that (x, y, z) is the desired triple under
+χ, an arbitrary r-coloring of [1, an ].
+                                                                     √ r
+Theorem 2.8. For r ≥ 5, we have f (r) ≤ GS(r)   d      < 434 ·  3 log2 5   , where
+                                      (        r
+                                          9
+                                          5 ·5         for r even;
+                                               2
+                            f (r) =       18     r−1
+
+                                          5 ·5         for r odd.
+                                                  2
+
+
+
+
+                                                 d − 1 ≥ 9(GS(r − 2) −
+Proof. By Theorems 1.1, 2.5, and 2.6, we obtain GS(r)
+1) + 8 so that
+                                      (      r
+                                        9
+                                        5 · 52    for r even;
+               GS(r) ≥ 9GS(r − 2) = 18 r−1
+               d
+                                        5 ·5      for r odd.
+                                               2
+
+
+
+
+Thus, we are left to prove the upper bound for GS(r).  d
+                                  n
+    Let n = GS(r) and let {ai }i=1 be the following increasing sequence of
+positive integers with no 3-term arithmetic progression (which is well-known
+as a Stanley sequence): a1 < · · · < an are the first n non-negative integers
+whose ternary representations have only the digits 0 and 1. Clearly, we have
+an ≤ 3log2 n+1 . By Lemma 2.7 we have
+                                      (            r/2
+                        log GS(r)+1    3log2 (2·5 +1)+1          for r even;
+       GS(r)
+       d      ≤ an ≤ 3 2            =    log   (4·5(r−1)/2
+                                                           +1)+1
+                                       3     2                   for r odd.
+
+                    r/2
+                                                            √ r+1              √ r
+Moreover, 3log2 (2·5      +1)+1 ≤ 3log2 5(r+1)/2 +1 = 3·      53log2< 43 ·  3 log2 5
+                                                                      4
+              (r−1)/2                    (r+1)/2
+                                                           √ r
+                                                   43
+and 3log2 (4·5        +1)+1 ≤ 3 · 3log2 5        < 4 · 3log2 5 , proving the theo-
+rem.
+                               √    √
+Remark 2.9. Noting that 3log2 5 < 5 380 and comparing the upper bound
+in Theorem 2.8 with the lower bound for the growth rate of the Schur num-
+bers found in Remark 1.2, we find that the growth rate of GS(r)
+                                                          d      is strictly
+smaller than that of S(r).
+
+                       3. The Equation x + y + b = z
+
+In this section, we give exact values for some numbers closely linked with
+Gallai-Schur numbers. In particular, we consider monochromatic and rain-
+8                             Yaping Mao et al.
+
+
+bow solutions to x + y + b = z with b ∈ Z+ a fixed constant. We start by
+stating the result obtained by Schaal for the monochromatic situation with
+2 and 3 colors. The 2-color case of the following theorem is found in [28],
+while the 3-color case is in [29].
+Theorem 3.1 ([28], [29]). Let b be a positive integer. The minimum integer
+m(b) such that every 2-coloring of [1, m(b)] admits a monochromatic solution
+to x+y +b = z is m(b) = 4b+5. The minimum integer m′ (b) such that every
+3-coloring of [1, m′ (b)] admits a monochromatic solution to x + y + b = z is
+m′ (b) = 13b + 4.
+Remark 3.2. In the equation x + y + b = z, the color of b is not considered
+when talking about a monochromatic solution, and, below, when talking
+about rainbow solutions.
+    Investigating the monochromatic-rainbow paradigm for this new equa-
+tion, we will use the following notation.
+Notation. Let b ∈ Z+ . Let n(b) be the minimum integer such that every ex-
+act 3-coloring of [1, n(b)] admits either a monochromatic or rainbow solution
+to x + y + b = z.
+    We start with a lower bound for n(b).
+Lemma 3.3. For k ∈ Z+ , we have n(2k) ≥ 8k + 10 and n(2k + 1) ≥ 8k + 9.
+Proof. We start by showing that n(2k) ≥ 8k + 10. For i ∈ [8k + 9], define
+                    
+                    1
+                           if i is odd;
+              χ(i) = 3      if i is even and i ∈ [2k + 4, 6k + 6];
+                    
+                     2      otherwise.
+                    
+
+We shall show that χ is a 3-coloring of [1, 8k + 9] with neither a monochro-
+matic nor rainbow solution to x + y + 2k = z. For a contradiction, suppose
+not, and let (x, y, z) be such a solution with x ≤ y < z. If x and y are both
+odd, then z is even. Since χ(i) = 1 for odd i and χ(i) ̸= 1 for even i, it
+follows that (x, y, z) cannot be rainbow or monochromatic, a contradiction.
+For the same reason, it cannot happen that exactly one of x and y is odd.
+Thus, all of x, y, z are even.
+     Let I1 = [2, 2k + 2], I2 = [2k + 4, 6k + 6] and I3 = [6k + 8, 8k + 8]. It
+is easy to see that even integers in I1 ∪ I3 are colored 2 under χ and even
+integers in I2 are colored 3 under χ. If x, y ∈ I1 , then z = x + y + 2k ∈ I2 .
+It follows that χ(x) = χ(y) = 2 and χ(z) = 3, a contradiction. If x, y ∈ I2 ,
+                 Gallai-Schur Triples and Related Problems                       9
+
+
+then z = x + y + 2k ∈ I3 . It follows that χ(x) = χ(y) = 3 and χ(z) = 2, a
+contradiction. If x, y ∈ I3 , then z = x+y+2k > 8k+8, a contradiction. Thus
+x, y cannot fall in the same interval. If y ∈ I3 , then z = x + y + 2k > 8k + 8,
+a contradiction. It follows that x ∈ I1 and y ∈ I2 . But then (x, y, z) has
+to be a rainbow solution, which contradicts the fact that χ(i) = 2 or 3 for
+even i. Therefore, χ is a 3-coloring of [1, 8k +9] avoiding monochromatic and
+rainbow solutions to x + y + 2k = z , thereby showing that n(2k) ≥ 8k + 10.
+    We next show that n(2k + 1) ≥ 8k + 9. For i ∈ [1, 8k + 8], define
+                     
+                     2
+                            if i is even,
+               χ(i) = 3      if i is odd and i ∈ [2k + 3, 6k + 5],
+                     
+                      1      otherwise.
+                     
+
+We shall show that χ is a 3-coloring of [1, 8k + 8] without monochromatic
+and rainbow solutions to x + y + 2k + 1 = z. Suppose otherwise and let
+(x, y, z) be such a solution with x ≤ y < z. If x and y are both even, then
+z is odd. Since χ(i) = 2 for even i and χ(i) ̸= 2 for odd i, it follows that
+(x, y, z) cannot be rainbow and monochromatic, a contradiction. For the
+same reason, it cannot happen that one of x and y is even. Thus, we have
+that all of x, y, z are odd.
+     Let I1 = [1, 2k + 1], I2 = [2k + 3, 6k + 5] and I3 = [6k + 7, 8k + 7]. It
+is easy to see that odd integers in I1 ∪ I3 are colored 1 under χ and odd
+integers in I2 are colored 3 under χ. If x, y ∈ I1 , then z = x + y + 2k + 1 ∈ I2 .
+It follows that χ(x) = χ(y) = 1 and χ(z) = 3, a contradiction. If x, y ∈
+I2 , then z = x + y + 2k + 1 ∈ I3 . It follows that χ(x) = χ(y) = 3 and
+χ(z) = 1, a contradiction. If x, y ∈ I3 , then z = x + y + 2k + 1 > 8k + 7, a
+contradiction. Thus x and y cannot fall in the same interval. If y ∈ I3 , then
+z = x + y + 2k + 1 > 8k + 7, a contradiction. It follows that x ∈ I1 and
+y ∈ I2 . But then (x, y, z) must be a rainbow solution, which contradicts the
+fact that χ(i) = 1 or 3 for odd i. Therefore, χ is a 3-coloring of [1, 8k + 8]
+that admits no monochromatic nor rainbow solution to x + y + 2k + 1 = z.
+Hence, n(2k + 1) ≥ 8k + 9.
+Theorem 3.4. For k ∈ Z+ , we have n(2k) = 8k+10 and n(2k+1) = 8k+9.
+Furthermore, n(1) = 11.
+Proof. It is easy to check by hand that n(1) = 11 (note that {1, 4, 7, 10}, {2, 9},
+{3, 5, 6, 8} gives a 3-coloring with neither a monochromatic nor rainbow so-
+lution to x + y + 1 = z). We now consider n(2k) and n(2k + 1) for k ∈ Z+ .
+By Lemma 3.3, it suffices to show that every (exact) 3-coloring of [1, 8k +10]
+admits either a monochromatic or rainbow solution to x + y + 2k = z and
+10                                    Yaping Mao et al.
+
+
+that every (exact) 3-coloring of [1, 8k + 9] admits either a monochromatic
+or rainbow solution to x + y + 2k + 1 = z. To do so, we turn to the Maple
+program GALRAD, written by the second author1 .
+     GALRAD automates the coloring of integers (within either [1, 8k + 10] or
+[1, 8k + 9]) by considering forced colors when avoiding both monochromatic
+and rainbow solutions. Letting A, B, and C be the color classes, we may
+assume that 1 ∈ A and, consequently, we may assume that b + 2 ∈ B, where
+b = 2k or 2k + 1. From this, we must have either 2b + 3, 4b + 5 ∈ A and
+3b + 4 ∈ C or 2b + 3 ∈ B, 3b + 4 ∈ A, and 4b + 5 ∈ C. This is the starting
+point of GALRAD. We then may input additional integers of assumed colors.
+We either obtain a contradiction (e.g., x must be both in A and not in A) or
+we obtain a (typically, larger) list of integers with forced colors and continue
+with assumptions.
+
+            A          B         C        Contra-      A           B           C        Contra-
+                                          diction                                       diction
+          3                                No        2k + 1                              No
+          3                       k        Yes      2, 2k + 1                            Yes
+          3            k                   Yes       2k + 1        2                     Yes
+        3, k                               No        2k + 1                    2         Yes
+        3, k           2                   Yes                   2k + 1                  No
+        3, k                      2        Yes                  2, 2k + 1                Yes
+       2, 3, k                             No                    2k + 1        2         Yes
+  2, 3, k, 2k + 1                          Yes         2         2k + 1                  No
+       2, 3, k       2k + 1                Yes        2, k       2k + 1                  Yes
+       2, 3, k                 2k + 1      Yes         2        k, 2k + 1                Yes
+                        3                  No          2         2k + 1         k        Yes
+            2           3                  Yes                               2k + 1      No
+                       2, 3        2       Yes                     2         2k + 1      Yes
+                        3          2       No                               2, 2k + 1    Yes
+          2k − 1        3          2       Yes         2                     2k + 1      No
+                    3, 2k − 1      2       Yes        2, k                   2k + 1      Yes
+                        3     2, 2k − 1    Yes         2           k         2k + 1      Yes
+                                   3       No          2                    2, 2k + 1    Yes
+            2                      3       Yes
+                                  2,3      Yes      (b) Forcing with b = 2k and
+                        2          3       No       1, 2b+3, 4b+5 ∈ A and 3b+4 ∈ C
+          2k + 1        2          3       Yes
+                    2, 2k + 1      3       Yes
+                        2     3, 2k + 1    Yes
+
+ (a) Forcing with b = 2k + 1 and
+ 1, 2b+3, 4b+5 ∈ A and 3b+4 ∈ C
+Table 1: Forced colors using GALRAD
+     1
+         available at http://math.colgate.edu/∼aaron
+                    Gallai-Schur Triples and Related Problems                             11
+
+
+    A          B             C         Contra-      A             B           C       Contra-
+                                       diction                                        diction
+  2k + 1                                No        2k + 1                               No
+ 3, 2k + 1                   k          Yes      2, 2k + 1                             Yes
+  2k + 1        3                       Yes       2k + 1          2                    Yes
+  2k + 1                     3          Yes       2k + 1                      2        Yes
+                          2k + 1        No                                 2k + 1      No
+    3                     2k + 1        Yes         2                      2k + 1      Yes
+                3         2k + 1        Yes                       2        2k + 1      Yes
+                         3, 2k + 1      Yes                               2, 2k + 1    Yes
+             2k + 1                     No                      2k + 1                 No
+            3, 2k + 1                   Yes       k+1           2k + 1                 Yes
+             2k + 1          3          Yes                  k + 1, 2k + 1             Yes
+     3       2k + 1                     No                      2k + 1      k+1        No
+ 3, k − 1    2k + 1                     Yes                    3, 2k + 1    k+1        Yes
+     3    k − 1, 2k + 1                 Yes                     2k + 1     3, k + 1    Yes
+     3       2k + 1        k−1          No          3           2k + 1      k+1        No
+ 3, k + 2    2k + 1        k−1          Yes
+     3    k + 2, 2k + 1    k−1          Yes      (d) Forced colors with b = 2k and
+     3       2k + 1     k − 1, k + 2    No       1, 3b + 4 ∈ A, 2b + 3 ∈ B, and
+                                                 4b + 5 ∈ C
+ (c) Forced colors with b = 2k + 1
+ and 1, 3b + 4 ∈ A, 2b + 3 ∈ B, and
+ 4b + 5 ∈ C
+
+Table 1 Continued: Forced colors using GALRAD
+
+
+     In Table 1, underneath the color classes (A, B, and C) we place integers
+that we assume are in that color class. The last column informs us of whether
+or not we obtain a contradiction. Parts (a) and (b) each exhibit a complete
+list of possibilities, thereby proving the upper bounds. We see that both
+(c) and (d) of Table 1 end without a final contradiction. To finish both of
+these cases some additional work is needed. For the situation in (c), we use
+the flexibility offered in GALRAD to further assume that k ≥ k0 , where k0 is
+a given integer. This allows us to consider k − 1, k − 2, . . . , k − k0 + 1 as
+positive integers in the computer algorithm. By iteratively increasing k0 by
+1 it becomes clear (but is tedious to show by hand) that when we are in
+the final situation of part (c) we have [1, 4k0 + 5] ⊆ A. Taking k = k0 , we
+obtain [1, 4k + 5] ⊆ A, which contradicts the deduction that k − 1 ∈ C. For
+situation (d), we argue in the same way noting that [1, 4k + 8] ⊆ A while
+k + 1 ∈ C.
+12                            Yaping Mao et al.
+
+
+            4. On the Number of Gallai-Schur Triples
+
+In 1995, Graham, Rödl, and Ruciński [13] proposed the following multi-
+plicity problem: Find (asymptotically) the least number of monochromatic
+solutions to x + y = z that must occur in a 2-coloring of the set [1, n]. This
+problem was solved by Robertson and Zeilberger [25], and independently by
+Schoen [31], with a nice proof given later by Datskovsky [10]. The answer
+                   2
+was found to be n22 (1 + o(1)).
+    Here we investigate this problem for Gallai-Schur triples. We start with
+the following lemma that uses notation from Definition 1.3.
+Lemma 4.1. Let k, ℓ, r ∈ Z+ and let n ≥ G(k, ℓ; r). Define s = s(k, ℓ; r) to
+be the minimum number of rainbow Kk and monochromatic Kℓ copies over
+all r-colorings of the edges of the complete graph on G(k, ℓ; r) vertices. Then
+any r-coloring of the edges of Kn contains at least
+                                        n
+                                          
+                                      m
+                                  s G(k,ℓ;r)
+                                       m
+
+rainbow Kk copies and monochromatic Kℓ copies, where m = min(k, ℓ).
+Proof. Denote the vertex set of a graph H by V (H), and let K(W ) be
+the complete graph on vertex set W . Let g = G(k, ℓ; r), and let χ be an
+r-coloring of the edges of Kn .
+    Call T ⊆ V (Kn ) good if either |T | = k and K(T ) is rainbow or |T | = ℓ
+and K(T ) is monochromatic. Define
+
+            Ω = {(S, T ) : T ⊆ S ⊆ V (Kn ), |S| = g, T is good} .
+
+    We shall derive a lower bound for the number of rainbow and monochro-
+matic triangles under χ by a double counting technique. On one hand, for
+any S ⊆ V (Kn ) with |S| = g, it is clear that K(S) contains at least srainbow
+Kk and monochromatic Kℓ copies under χ. It follows that |Ω| ≥ s ng . On the
+other hand, every rainbow Kk is contained in n−k
+                                                   
+                                                g−k different subgraphs Kg of
+Kn , and every monochromatic Kℓ is contained in n−ℓ
+                                                         
+                                                      g−ℓ different subgraphs
+Kg of Kn . Let tχ be the total number of rainbow Kk and monochromatic
+Kℓ copies under χ. Then we have
+                                                     
+                  n                          n−k      n−ℓ
+               s       ≤ |Ω| ≤ tχ · max            ,
+                  g                          g−k       g−ℓ
+                  Gallai-Schur Triples and Related Problems                        13
+
+
+and hence
+                                     n
+                                       
+                                               n
+                                                 
+                                     g        m
+                           tχ ≥ s   n−m = s G(k,ℓ;r) ,
+                                        
+                                    g−m       m
+
+where m = min(k, ℓ).
+
+     We will use the k = ℓ = 3 instance of Lemma 4.1 as stated in the
+following corollary.
+Corollary 4.2. For r ≥ 2 and n ≥ G(3, 3; r), every r-coloring of the edges
+                                3
+                           n
+of Kn contains at least G(3,3;r)    triangles that are rainbow or monochro-
+matic.
+Proof. Let g = G(3, 3; r). From Lemma 4.1, using the trivial bound s ≥ 1, all
+                              (n)    3
+that remains to prove is that g3 ≥ ng3 , which holds since 1 − n1 1 − n2 ≥
+                                                                       
+                          (3)
+      1       2
+  1− g    1 − g holds for n ≥ g.
+
+Theorem 4.3. Let r ≥ 3 and define M (n; r) to be the minimum number of
+Gallai-Schur triples over all r-colorings of [1, n]. We have
+
+                   n2                         4n2
+                      (1 + o(1)) ≤ M (n; r) ≤     (1 + o(1)),
+                  2m3                         121
+for n ≥ m, where
+                           ( r
+                            52 + 1              if r is even;
+                        m=      r−1
+                            2·5 2 +1            otherwise.
+
+Moreover, for r = 3 we have
+
+                   n2                          4n2
+                       (1 + o(1)) < M (n; 3) ≤     (1 + o(1)).
+                   276                         121
+
+ Proof. The upper bound on M (n; r) comes from the following 3-coloring,
+ and is based on the coloring found in [25] that produces the minimum
+number  of10nmonochomatic      Schur triples over all 2-colorings: color every i ∈
+  1, 4n           n
+                                       i ∈ 4n    10n                            n
+                    
+     22  ∪      ,
+             22 2     red; color every      22 , 22 blue; and color every i ∈ 2 , n
+                                                    2
+                                                  n
+ green. From [25], we know  n that there are 88 (1 + o(1)) monochromatic Schur
+ triples that occur in 1, 2 and no monochromatic Schur triples that occur
+                                                                 2
+ in the n2 , n . It is easy to determine that there are 21n
+               
+                                                              968 (1 + o(1)) rainbow
+14                                  Yaping Mao et al.
+                          y
+                        n
+                            @
+                             @
+                              @
+                                    @
+                                @
+                      10n
+                       22 @,,,,,,
+                             ,,,,  ,,,,
+                                   @
+                          @,  ,,,  ,,,, @
+                                   ,,,,
+                           @       ,,,, @
+                      4n      @    ,,        @
+                      22
+                                @              @
+                        0         @              @ x
+                           4n    10nn
+                                        @          n@
+                           22     22 2
+                                         x + y = n2 x + y = n
+
+             Figure 1: Rainbow solutions (shaded) to x + y = z
+
+
+                                                                      2
+triples in the set [1, n]; see Figure 1. Hence, in total there are 4n
+                                                                    121 (1 + o(1))
+Gallai-Schur triples in our 3-coloring.
+     If we require the r-coloring to be exact, from this 3-coloring replace r − 3
+of the integers’ colors with r − 3 distinct colors. We now have an exact r-
+                            2
+                                         4n2
+coloring of [1, n] with 4n
+                         121 − O(rn) = 121 (1 + or (1)) Gallai-Schur triples. (Of
+course, this is unsatisfying and we address this issue later in the article.)
+     For the lower bound, we turn to Theorem 1.4, where we see that m =
+G(3, 3; r). Let V (Kn+1 ) = [1, n + 1] and let χ be an r-coloring of [1, n]. We
+define an r-coloring χ′ of the edges of Kn+1 by χ′ (ij) = χ(|i − j|) for any
+i, j ∈ [1, n + 1]. Since n + 1 ≥ m, by Corollary 4.2, we see that the number
+                                                        n3
+of monochromatic and rainbow triangles is at least m      3 (1 + o(1)). Moreover,
+
+every Gallai-Schur triple (x, y, z) under χ creates at most 2(n+1−z) rainbow
+or monochromatic triangles in Kn+1 under χ′ . Using 2(n + 1 − z) ≤ 2n gives
+              n2
+the bound 2m    3 (1 + o(1)).
+
+     However, for specific values of r, we  can improve this bound slightly.
+Let r be given. Noting that there are 2i solutions to x + y = i, then at
+most 2i rainbow and monochromatic solutions to x + y = i exist, each
+corresponding to at most 2(n + 1 − i) rainbow and monochromatic triangles.
+Letting k = cn, where 0 < c < 1, we deduce that there are at least
+
+ k                            k/2                       2
+                                                                k3
+                                                                   
+ X  i                           X                         k
+           · 2(n + 1 − i) ≤ 4         i(n − 2i) + O(n) =     n−      (1 + o(1))
+       2                                                   2    3
+ i=2                            i=1
+
+                                2
+triangles corresponding to k4 (1+o(1)) monochromatic and rainbow solutions
+                 Gallai-Schur Triples and Related Problems                    15
+
+
+to x + y = z. Solving
+                    2
+                          k3               n3
+                             
+                    k
+                       n−      (1 + o(1)) = 3 (1 + o(1))
+                     2    3                m
+                                        2
+for k (given m) will give a bound of k4 (1 + o(1)) that is slightly better than
+ n2
+2m3 (1 + o(1)).
+    For r = 3, we can drastically improve the lower bound (by about a factor
+of 10) by appealing to a result in [9], where we find that any 3-coloring of the
+                               n3
+edges of Kn admits at least 150   (1 + o(1)) monochromatic triangles. Hence,
+we may instead solve
+                   2
+                         k3                n3
+                            
+                   k
+                      n−      (1 + o(1)) =     (1 + o(1))
+                    2    3                 150
+
+for k to obtain (using Maple) that k ≈ 0.1204034549n so that we have at
+least
+
+        k2                                            n2
+           (1 + o(1)) ≈ 0.003624247988n2 (1 + o(1)) >     (1 + o(1))
+        4                                             276
+Gallai-Schur triples in any 3-coloring of [1, n] (actually, we have at least this
+many monochromatic Schur triples).
+     As mentioned in the above proof, we obtained a lower bound for the
+minimum number of monochromatic Schur triples over all 3-colorings of
+[1, n]. An upper bound found in [32] allows us to state the following.
+Corollary 4.4. Let T (n) be the minimum number of monochromatic Schur
+triples over all 3-colorings of [1, n]. Then
+
+                 1 2                       2.08 2
+                    n (1 + o(1)) < T (n) <     n (1 + o(1)).
+                276                        276
+
+                     5. The Inequality x + y < z
+
+In 2010, Kosek, Robertson, Sabo, and Schaal [17] modified the multiplicity
+of Schur triples problem of Graham, Rödl, and Ruciński [13] by changing
+x + y = z to the system of inequalities x + y < z and x ≤ y, and determined
+the minimum number of monochromatic solution over all 2-colorings of [1, n].
+In this section we approach this problem in the rainbow-monochromatic
+setting.
+16                                  Yaping Mao et al.
+
+
+     5.1. Minimizing the Number of Monochromatic Solutions to
+                              x+y <z
+
+We start this subsection by generalizing the structural result in [17] from
+two colors to an arbitrary number of colors by showing that in order to
+minimize the number of monochromatic solutions to x + y < z and x ≤ y,
+we need only consider colorings where each color class consists of a single
+interval.
+    To state this structural result, we will use the following notation.
+                      +
+    Pr−1 Let n, r ∈ Z and let 0 ≤ a0 ≤ a1 ≤ · · · ≤ ar−1 be integers such
+Notation.
+that i=0 ai = n. For k ≥ 0 an integer, let
+                                            
+      D[k+1,k+n] (a0 , a1 , . . . , ar−1 ) = χ : [k + 1, k + n] → {0, 1, . . . , r − 1}
+
+                                                       : |χ−1 (i)| = ai , 0 ≤ i ≤ r − 1 ;
+
+that is, D[k+1,k+n] (a0 , a1 , . . . , ar−1 ) is the set of all r-colorings of [k +1, k +n]
+where the color i is used exactly ai times for 0 ≤ i ≤ r − 1. In particular,
+denote by χ[k+1,k+n] (a0 , a1 , . . . , ar−1 ) ∈ D[k+1,k+n] (a0 , a1 , . . . , ar−1 ) the r-
+coloring χ[k+1,k+n] (a0 , a1 , . . . , ar−1 )(j) = c where c ∈ {0, 1, . . . , r − 1} is the
+unique integer such that j ∈ k + 1 + c−1
+                                                 P              Pc       
+                                                    i=0 ai , k +    i=0 ai , where we take
+the empty sum to equal 0.
+    In Theorem 5.1 below, we find that the r-coloring that minimizes the
+number of monochromatic solutions to x+y < z with x ≤ y is the one where
+each color class is a single interval and the interval lengths are ordered in
+non-decreasing lengths.
+Notation. We will let M (χ) represent the number of monochromatic solu-
+tions to x + y < z with x ≤ y under the coloring χ.
+Theorem 5.1. Let integer k ≥ 0 be fixed and let n ∈ Z+ . For non-negative
+integers 0 ≤ a0 ≤ a1 ≤ · · · ≤ ar−1 (so that a0 ≤ nr ) and n = r−1
+                                                                  P
+                                                                   i=0 ai , we
+have
+                                                                
+                 M (χ) ≥ M χ[k+1,k+n] (a0 , a1 , . . . , ar−1 )
+for any χ ∈ D[k+1,k+n] (a0 , a1 , . . . , ar−1 ).
+Proof of Theorem 5.1. We use induction on r, with r = 2 being the result
+in [17]. We assume the result for all (r − 1)-colorings of [k + 1, k + n] for
+all non-negative integers k and all positive integers n. Consider an arbitrary
+r-coloring of [k + 1, k + n] with color class sizes 0 ≤ a0 ≤ a1 ≤ · · · ≤ ar−1 .
+                  Gallai-Schur Triples and Related Problems                        17
+
+
+Identify all integers of colors r − 2 or r − 1 with a new color, call it blue,
+and let b = ar−2 + ar−1 . We now view the r-coloring as an (r − 1)-coloring
+with color class sizes 0 ≤ a0 ≤ a1 ≤ · · · ≤ ar−3 ≤ b. By the induction
+hypothesis, χ[k+1,k+n] (a0 , a1 , . . . , ar−3 , b) achieves the minimum number of
+monochromatic solutions, with the understanding that the b “blue” integers
+may not produce monochromatic solutions under the original r-coloring.
+    We claim that the b “blue” integers in [k + n − b + 1, k + n] when reverted
+to their original color may be minimized among themselves (i.e., within the
+interval [k +n−b+1, k +n]) in order to provide the overall minimum number
+of solutions in our original r-coloring. Assuming otherwise, we must have a
+“blue” integer interchanged with an integer of color j ∈ {0, 1, . . . , r − 3}.
+As argued in [17], this cannot decrease the total number of monochromatic
+solutions (letting z ∈ [k + n − b + 1, k + n] have color j and letting x <
+k + n − b + 1 be “blue” means potentially more solutions to x + y < z of
+color j and potentially more “blue” solutions as well).
+    Hence, in order to minimize the total number of monochromatic so-
+lutions, we should minimize the number of monochromatic solutions in
+[k + n − b + 1, k + n] when the “blue” integers are reverted to their original
+colors. Performing this reversion, we now have a 2-coloring of the interval
+[k + n − b + 1, k + n], and our base case informs us that the first ar−2 integers
+should be one color and the last ar−1 integers should be the other color. As a
+result, we obtain the r-coloring χ[k+1,k+n] (a0 , a1 , . . . , ar−1 ), which completes
+the induction argument.
+    Having the structural result of Theorem 5.1, for any given number of
+colors, determining the minimum number of solutions to x + y < z with
+x ≤ y reduces to a straightforward (but potentially very long) calculus
+problem. We present the solution for r = 3 and leave any other number of
+colors to the interested reader. The main counting lemma we will use is from
+[17] and is stated next.
+Lemma 5.2 ([17]). Let I(s, t) be the number of solutions to x + y < z with
+                                            1
+x ≤ y that reside in [s, t]. Then I(s, t) = 12 (t − 2s)3 + O((t − 2s)2 )for t > 2s
+and is otherwise 0.
+    We now present the r = 3 optimization result.
+Theorem 5.3. For any fixed integer k ≥ 0, the minimum number of monochro-
+matic solutions to x + y < z, x ≤ y < z that can occur in any 3-coloring of
+[k + 1, k + n] is Mk (n) = Cn3 + Ok (n2 ), where
+                                  √
+                           89 − 36 2
+                       C=             ≈ 0.0005956138.
+                             63948
+18                              Yaping Mao et al.
+
+
+Proof. Let I be the number of monochromatic solutions to x + y < z, x ≤ y
+that can occur in any 3-coloring of [k + 1, k + n]. By Theorem 5.1 we need
+only consider χ[k+1,k+n] (a, b, n−a−b) with a ≤ b ≤ n−a−b. We may assume
+that a ≥ k + 2; otherwise, [2k + 2, k + n] is 2-colored and the solution is
+    n3√
+12(1+2 2)2
+           + Ok (n2 ) as given in [17]. From Lemma 5.2, we need only consider
+
+           (a−k−2)3 +(b−a−k−2)3 +(n−2a−2b−k−2)3
+          
+                            12                        if a < b − k − 2 and
+          
+                                                          a < (n − 2b − k − 2)/2;
+          
+          
+          
+          
+            (a−k−2)3 +(b−a−k−2)3
+          
+                                                       if a < b − k − 2 and
+          
+          
+                      12
+          
+          
+          
+                                                          a ≥ (n − 2b − k − 2)/2;
+          
+          
+     I=            3
+            (a−k−2) +(n−2a−2b−k−2) 3
+          
+          
+                      12                              if a ≥ b − k − 2 and
+          
+                                                          a < (n − 2b − k − 2)/2;
+          
+          
+          
+          
+            (a−k−2)3
+          
+                                                       if a ≥ b − k − 2 and
+          
+          
+           12
+          
+          
+          
+                                                          a ≥ (n − 2b − k − 2)/2,
+
+where the expressions are given up to Ok (n2 ).
+    We use Mathematica to obtain the minimum values over each region.
+The result follows by taking the minimum over these regional minimum
+values.
+                                                                    √
+     For a < b − k − 2, a < (n − 2b − k − 2)/2, we obtain 89−36  2 3       2
+                                                            63948 n + Ok (n ).
+                                                                    √
+     For a < b − k − 2, a ≥ (n − 2b − k − 2)/2, we obtain 9−4  2 3       2
+                                                           4704 n + Ok (n ).
+                                                           1
+     For a ≥ b − k − 2, a < (n − 2b − k − 2)/2, we obtain 972 n3 + Ok (n2 ).
+                                                           1
+     For a ≥ b − k − 2, a ≥ (n − 2b − k − 2)/2, we obtain 768 n3 + Ok (n2 ).
+                                                   √
+    The minimum of the above values is 89−36  2 3      2
+                                         63948 n +Ok (n ), which completes
+the proof.
+
+  5.2. Minimizing the Number of Monochromatic and Rainbow
+                       Solutions to x + y < z
+
+It is natural to consider the rainbow and monochromatic version of this
+problem as was done in Theorem 4.3.
+Definition 5.4. Let n, r ∈ Z+ . For a system of linear inequalities I and
+an r-coloring χ of [1, n], let Gχ (I; r) represent the number of rainbow and
+monochromatic solutions to I under χ. Let GM (I; r) = minχ (Gχ (I; r)),
+where the minimum is over all r-colorings of [1, n].
+                  Gallai-Schur Triples and Related Problems                     19
+
+
+    Below, we determine an upper bound on GM (J ; 3), where J is the
+system x + y < z and x ≤ y. Our approach will be to limit the colorings
+investigated, as evidenced by the following notation.
+Notation. Let D be the set of 3-colorings of [1, n] where each color consists
+of a single interval. Let χ(a, b) ∈ D be the 3-coloring given by coloring [1, an]
+red, (an, (a + b)n] blue, and ((a + b)n, n] green, where we have a, b ≥ 0 and
+a + b ≤ 1. Let GMD (J ; r) = minχ (Gχ (J ; r)), where the minimum is over
+all 3-colorings in D.
+    Clearly GM (J ; 3) ≤ GMD (J ; 3), so we continue by determining
+                                                          3
+GMD (J ; 3). From Lemma 5.2, we see that there are (d−2c)    3       2
+                                                       12 n + O(n ) so-
+lutions to J in [cn, dn] provided d > 2c (and no solution otherwise). This
+allows us to the state the following result.
+Lemma 5.5. Let χ(a, b) ∈ D and let M (χ) be the number of monochromatic
+triples (x, y, z) such that x + y < z and x ≤ y < z, under χ. Then, up to
+O(n2 ), we have
+                                1    3          3 3   if a < b and a + b > 12
+          
+          
+                               12 (a + (b − a) )n
+          
+              1    3          3                 3 3
+              12 (a + (b − a) + (1 − 2(a + b)) )n     if a < b and a + b ≤ 12
+          
+          
+M (χ) =                                      1 3 3
+          
+          
+                                            12 a n   if a ≥ b and a + b > 21
+          
+                         1    3                 3 3
+                         12 (a + (1 − 2(a + b)) )n    if a ≥ b and a + b ≤ 12 .
+          
+
+    We next enumerate the number of rainbow solutions in a given χ(a, b).
+We start by noting that when x ∈ [1, an] and y ∈ (an, (a+b)n] with (a+b)n ≤
+x + y ≤ n we require several distinguishing cases depending on the sizes of
+a and b; see Figure 2.
+    For each given type in Figure 2, the enumeration of rainbow solutions
+to x + y < z up to O(n2 ) is easy to produce. We do so in Table 2.
+20                                         Yaping Mao et al.
+
+            y                                                     y
+        n                                                     n
+          @                                                   @
+                @               Type I                             @                    Type II
+                                                               ,,,,,,,,,,,,
+                                                     (a + b)n ,,,,
+                                                                ,,,,,,,,,,,,,
+                                                                  ,,,,,,,,,,,,
+(a + b)n ,,,,,,,,,,,,,
+          ,,,,,,,,,,,,,
+                ,,,,,,, @                                      ,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,
+                                                                        @
+          @,,,,,,
+          ,,,,,
+          ,,,,,,
+          ,,,,,,,
+                  ,,,,,
+                   ,,,,
+                    ,,,,,, @
+                                                              @  @,,,,,,,,,,,,
+                                                               ,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,,
+                                                                         ,,,,,,,,
+          ,,,,,,,,
+          ,,,,,,,,,                                            ,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,
+                                                                              @
+                                                                           ,,,,,,
+                                                                            ,,,,,
+          ,,,,,,,,,,
+          ,,,,,,,,,,
+                  @                                            ,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,
+                                                                       @      ,,,,,, @
+          ,,,,,,,,,,
+                            @                                  ,,,,,,,,,,,,,,,,
+                                                               ,,,,,,,,,,,,,,,,,
+          ,,,,,,,,,,
+          ,,,,,,,,,,
+                          @    @                           an ,,,,,,,,,,,,,,,,,
+                                                                             @ @
+          ,,,,,,,,,, @
+      an ,,,,,,,,,,              @                                                  @ @
+                             @     @x + y = n                                         @ @x + y = n
+       1                       @     @ x                    1                           @ @ x
+         1 an                    @ n                          1                 an        @ n
+                             x + y = (a + b)n                                        x + y = (a + b)n
+                                       y
+                                   n
+                                   @
+                                        @                 Type III
+                          (a + b)n ,,,,,,,,,,,,,,,
+                                   ,,,,,,,,,,,,,,,,,,
+                                        ,,,,,,,,,,,,,,
+                                              @
+                                an @,,,,,,,,,,,,,,  @
+                                          @            @
+                                                @        @
+                                                     @     @
+                                                       @     @x + y = n
+                                 1                       @     @ x
+                                   1                     an@ n
+                                                       x + y = (a + b)n
+
+            y                                                      y
+         n                                                     n
+             @                                                 @
+              @           Type IV                                    @                     Type V
+                     @                                (a + b)n ,,,,,,,,,,,,,,,,,,
+                                                                    ,,,,,,,,,,,,,,
+                                                                 , ,,,,,,,,,,,,,,
+                                                                           @
+                                                                      ,,,,,,,,,,,,,,
+(a + b)n ,,,,,,,,,,,,,,,,,,,,
+              ,,,,,,,,,,,,,,,                                   ,,,,
+                                                                ,,,,,
+                                                                ,,,,,, ,,,,,,,,,,,,,,
+                                                                        ,,,,,,,,,,,,,,
+                                                                         ,,,,,,,,,,,,,,
+           , ,,,,,,,,,,,,,,                                     ,,,,,,,   ,,,,,,,,,,,,,,
+          @,,,,,,,,,,,,,                                        ,,,,,,,,   ,,,,,,,,,,,,,
+                           @                                   @                 @
+          ,,,,
+          ,,,,,
+          ,,,,,, ,,,,,,,,,,,,
+                  ,,,,,,,,,,,
+                   ,,,,,,,,,,                                   ,,,,,,,,,
+                                                                ,,,,,,,,,,
+                                                                ,,,,,,,,,,, ,,,,,,,,,,,,
+                                                                             ,,,,,,,,,,,
+                                                                              ,,,,,,,,,,@
+          ,,,,,,,
+          ,,,,,,,,
+          ,,,,,,,,, ,,,,,,,,,
+                     ,,,,,,,,                               an         @
+                  @,,,,,,,
+                              @
+          ,,,,,,,,,,   ,,,,,,
+      an ,,,,,,,,,,,    ,,,,,   @                                            @            @
+                        @         @                                                @        @
+                             @      @x + y = n                                          @     @x + y = n
+       1                      @       @ x                    1                            @     @ x
+         1                  an @        n                      1                        an @ n
+                              x + y = (a + b)n                                          x + y = (a + b)n
+
+
+        Figure 2: Rainbow solutions (shaded) over all possible χ(a, b)
+
+
+
+
+     Coupling the expressions in Table 2 with the function in Lemma 5.5, we
+can now give the number of monochromatic and rainbow solutions to x+y <
+z with x ≤ y in [1, n] under χ(a, b) ∈ D. Letting G(a, b) = Gχ(a,b) (J ; 3) and
+suppressing all O(n2 ) terms, we use Maple to determine the following:
+                    Gallai-Schur Triples and Related Problems                                     21
+
+
+ Type     Number of Rainbow Solutions                                               Domain
+           an (a+b)n
+          X     X                 (2b − a)a                                          a < b,
+ I                  (n − x − y) +           (1 − a − b)n3
+                                      2                                              2a + b < 1
+          x=1 y=(a+b)n−x
+            n−(a+b)n  (a+b)n                    an            n−x
+              X           X                     X             X
+                              (n − x − y) +                         (n − x − y)
+              x=1   y=(a+b)n−x              x=n−an−bn y=(a+b)n−x
+                                                                                     a < b,
+ II
+                                                                                     2a + b ≥ 1
+                                          (2b − a)a
+                                     +              (1 − a − b)n3
+                                              2
+          (a+b)n    n−y
+            X       X                     b2                                         a ≥ b,
+ III                      (n − x − y) +      (1 − a − b)n3
+                                          2                                          2a > 1
+           y=an x=(a+b)n−y
+          (a+b)n    an
+            X       X                     b2                                         a ≥ b,
+ IV                       (n − x − y) +      (1 − a − b)n3
+                                          2                                          2a + b ≤ 1
+           y=an x=(a+b)n−y
+            n−an    an                    (a+b)n      n−y
+             X      X                      X          X
+                          (n − x − y) +                      (n − x − y)             a ≥ b,
+            y=an x=(a+b)n−y              y=n−an x=(a+b)n−y
+ V                                                                                   2a ≤ 1
+                                          b2                                         1 < 2a + b
+                                     +       (1 − a − b)n3
+                                          2
+
+
+Table 2: Enumerated rainbow solutions over all possible χ(a, b)
+
+
+
+                    1 − 6a + 12a2 − 7a3 − 6b + 36ab−
+                 
+                 
+                          42a2 b + 12b2 − 30ab2 − 10b3          for a ≥ b and a + b ≤ 21 ;
+                 
+                 
+                 
+                 
+                 
+                 
+                     1 − 6a + 12a2 − 10a3 − 6b + 36ab
+                 
+                 
+                 
+                 
+                         −33a2 b + 12b2 − 39ab2 − 7b3           for a < b and a + b ≤ 12 ;
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                 
+                       a3 + 12ab − 18a2 b − 6ab2 − 2b3          for a ≥ b, a + b > 21 ,
+                 
+                 
+                 
+                 
+                 
+                                                                and 2a + b ≤ 1;
+                 
+                 
+                 
+                 
+                 
+     12G(a, b)       −2a3 + 12ab − 9a2 b − 15ab2 + b3
+                 
+               =                                                for a < b, a + b > 12 ,
+        n3       
+                 
+                                                               and 2a + b ≤ 1;
+                 
+                   a3 + 6b − 12ab + 6a2 b − 6b2 + 6ab2
+                 
+                                                                for a ≥ b, a ≥ 21 , a + b ≤ 1;
+                 
+                 
+                 
+                 
+                 
+                 
+                        12a − 24a2 + 17a3 + 6b − 12ab
+                 
+                 
+                 
+                 
+                               +6a2 b − 6b2 + 6ab2 − 2          for a ≥ b, a < 21 , 2a + b > 1;
+                 
+                 
+                 
+                 
+                 
+                 
+                        12a − 24a2 + 14a3 + 6b − 12ab
+                 
+                 
+                 
+                 
+                        +15a2 b − 6b2 − 3ab2 + 3b3 − 2          for a < b, a + b ≤ 1,
+                 
+                 
+                 
+                 
+                 
+                                                                and 2a + b > 1.
+    At this stage it becomes a calculus problem, where we find all critical
+points where ∂G      ∂G
+              ∂a = ∂b = 0 and compare  againstall the boundaries. Using
+                                                           √
+                                                      3      2
+Maple, we find that the minimum of                   196 − 147      n3 + O(n2 ) occurs along
+22                            Yaping Mao et al.
+
+                                                √
+the exterior boundary, in particular at a = 4−7 2 and b = 0 (and two other
+points both leading to the same 2-coloring, just with different colors). As can
+be gleaned in Figure 3, the minimum occurs when we have 2-colorings (and
+hence no rainbow solutions); this minimum is the same as that determined
+in [17].
+    This gives us
+                                                √ 
+                                          3        2
+           GM (J ; 3) ≤ GMD (J ; 3) =         −        n3 + O(n2 ).
+                                         196 147
+
+
+
+
+                         Figure 3: Graphs of G(a,b)
+                                              n3
+
+
+    This is a bit of an unsatisfying answer, so we consider a perhaps more
+appropriate measure of the minimum monochromatic and rainbow content
+in r-colorings of [1, n]. To this end, consider the following definition.
+Definition 5.6. We say that an r-coloring of [1, n] is k-exact if each color
+is used at least k times.
+    Before continuing, we should point out that even though the minimum
+number of monochromatic and rainbow solutions over all 3-colorings in D
+occurs in a 2-coloring, this does not mean we do not have fewer monochro-
+matic and rainbow solutions over some 3-coloring not in D. This seems to
+be a very difficult problem.
+    Considering only δn-exact 3-colorings in D (with δ ∈ 0, 13 ), and denot-
+                                                                
+
+ing these by Dδ , using the work previously done in this section, we need only
+adjust the exterior boundary of the problem and compare all new boundary
+                Gallai-Schur Triples and Related Problems                  23
+
+
+points to any critical points. As can be visually seen in Figure 3, and eas-
+ily confirmed, no criticalpoint is a local minimum. Thus, we can conclude
+that for a given δ ∈ 0, 31 , the value of GMDδ (J ; 3) occurs along one of the
+                     
+
+planes a = δ, b = δ, or a + b = 1 − δ.
+Example. Let δ = .1. Then GMDδ (x + y < z; 3) = Cn3 + O(n2 ), where
+                              √ 
+                     5501    23 46
+             C=            −          ≈ 0.01764970347.
+                    294000 147000
+                                                √
+This occurs along the boundary where a = 26−70 46 and b = δ.
+
+5.3. Optimizing the Number of Rainbow Solutions to x + y < z
+
+We have in place all the tools (see Table 2) to determine the minimum
+number of rainbow solutions over all colorings in Dδ . Obviously, the answer
+is O(n2 ) if we do not restrict to δn-exact 3-colorings for some δ > 0. We
+start by graphing the function given in Table 2. The result is in Figure 4.
+
+
+
+
+Figure 4: Graph of the number of rainbow solutions to x + y < z in colorings
+G(a, b)
+
+   As we can see, asking for the minimum is not the correct question. This
+makes some intuitive sense since rainbow (sometimes referred to as anti-
+Ramsey) solutions are in some sense a dual of monochromatic (sometimes
+24                            Yaping Mao et al.
+
+
+referred to as Ramsey) solutions. Hence, asking for the maximal number
+of rainbow solutions to x + y < z over r-colorings of [1, n] is the correct
+question.
+     As we can see from the graph in Figure 4, this reduces to finding the
+maximum function value over all critical points (on the graph it appears
+there is only a single relative maximum). Using Maple we verify that there
+is indeed a single relative maximum, which is the absolute maximum, which
+allows us to state the following result.
+Theorem 5.7. The maximal number of rainbow solutions to x + y < z
+over all 3-colorings of [1, n] with each color class being a single interval, is
+Cn3 + O(n2 ), where
+                               √
+                              3 3−5
+                        C=             ≈ 0.0326920707.
+                                 6
+                                               √ √ 
+This maximum occurs in the coloring G 2 − 3, 3−1       2    ≈ G(.268, .366).
+
+     We note here that the maximum in Theorem 5.7 is significantly more
+                  3              3
+than the 33!3 · n12 + O(n2 ) = n54 + O(n3 ) expected under a random 3-coloring
+of [1, n] (about 76.5% more).
+     We have attempted (in vain) to determine the maximum number of
+rainbow solutions to x + y < z over all 3-colorings of [1, n] but have made
+little progress. We can provide the following bounds.
+Theorem 5.8. Let RM 3 (n) be the maximum number of rainbow solutions
+to x + y < z with x ≤ y over all 3-colorings of [1, n]. Then
+
+                  n3                         n3
+                     (1 + o(1)) < RM 3 (n) ≤    (1 + o(1)).
+                  31                         27
+Proof. √The lower bound follows from Theorem 5.7 along with the fact that
+ 1    3 3−5
+31 <     6  . For the upper bound, consider a 3-coloring with r red, b blue,
+and n − r − b green integers. To determine an upper bound on our maximum
+RM 3 (n), consider the situation where every possible rainbow triple satisfies
+x + y < z. There are rb(n − r − b) such triples. Maximizing this expression
+over r and b gives the upper bound of the theorem (when r = b = n3 ).
+
+                           6. Open Questions
+
+Question 1. Comparing Theorems 3.1 and 3.4, explain why we have equal-
+            ity when b is odd, even though the number of colors used is
+            different.
+                  Gallai-Schur Triples and Related Problems                          25
+
+
+Question 2. Noting that the upper bound in Theorem 4.3 is independent of
+            r and that the notion of exact coloring may not be appropriate
+            here, for r ≥ 3, determine bounds on the minimum number of
+            Gallai-Schur triples over all k-exact r-colorings of [1, n] (see
+            Definition 5.6).
+                            What conclusion can be drawn when k = δn
+            with δ ∈ 0, 1r ?
+Question 3. Determine, as a function of δ, the asymptotic minimum num-
+            ber of monochromatic and rainbow solutions to x + y < z that
+            can occur over all 3-colorings in Dδ .
+Question 4. Determine, asymptotically, the minimum number of rainbow
+            solutions to x + y = z over all δn-exact 3-colorings of [1, n].
+Question 5. Determine, asymptotically, the maximum number of rainbow
+            solutions to x + y < z over all 3-colorings of [1, n]. We conjec-
+            ture that the value in Theorem 5.7 is the correct value.
+
+
+                              Acknowledgements
+
+The authors thank Fred Rowley for useful comments on a preprint of this
+article.
+    Yaping Mao is supported by the JSPS KAKENHI (No. 22F20324).
+Chenxu Yang is supported by the National Science Foundation of China
+(No. 12061059) and the Qinghai Key Laboratory of Internet of Things
+Project (2017-ZJ-Y21). The other authors did not receive support from any
+organization for the submitted work.
+
+                                    References
+[1] R. Ageron, P. Casteras, T. Pellerin, and Y. Portella, A. Rimmel, and J. Tomasik, New
+    lower bounds for Schur and weak Schur numbers, arXiv:2112.03175, preprint.
+[2] M. Axenovich and P. Iverson, Edge-colorings avoiding rainbow and monochromatic
+    subgraphs, Discrete Math. 308(20) (2008), 4710–4723.
+[3] F.A. Behrend, On sets of integers which contain no three terms in arithmetical pro-
+    gression, Proc. Nat. Acad. Sci. U.S.A. 32 (1946), 331–332.
+[4] E. Berlekamp, A construction for partitions avoiding long arithmetical progression,
+    Canad. Math. Bull. 11 (1968), 409–414.
+[5] T.C. Brown, B. Landman, and A. Robertson, Bounds on some van der Waerden
+    numbers, J. Combin. Theory, Ser. A 115 (2008), 1304–1309.
+[6] M. Budden, Schur numbers involving rainbow colorings, Ars Math. Contem. 18(2)
+    (2020), 281–288.
+26                                 Yaping Mao et al.
+
+
+[7] K. Cameron and J. Edmonds, Lambda composition, J. Graph Theory 26(1) (1997),
+    9–16.
+[8] F.R.K. Chung and R.L. Graham, Edge-colored complete graphs with precisely colored
+    subgraphs, Combinatorica 3(3-4) (1983), 315–324.
+[9] J. Cummings, D. Král, F. Pfender, K. Sperfeld, A. Treglown, and M. Young,
+    Monochromatic triangles in three-coloured graphs, J. Combin. Theory, Series B 103
+    (2013), 489-503.
+[10] B. Datskovsky, On the number of monochromatic Schur triples, Adv. Appl. Math. 31
+    (2003), 193–198.
+[11] S. Fujita, C. Magnant, and K. Ozeki, Rainbow generalizations of Ramsey theory–a
+    dynamic survey, Theo. Appl. Graphs, 0(1), 2014.
+[12] T. Gallai, Transitiv orientierbare Graphen, Acta Math. Acad. Sci. Hungar 18 (1967),
+    25–66.
+[13] R. Graham, V. Rödl, and A. Ruciński, On Schur properties of random subsets of
+    integers, J. Number Theory 61 (1996), 388–408.
+[14] A. Gyárfás, G. Sárközy, A. Sebő, and S. Selkow, Edge colorings of complete graphs
+    without tricolored triangles, J. Graph Theory 64(3) (2010), 233–243.
+[15] A. Gyárfás and G. Simonyi, Edge colorings of complete graphs without tricolored
+    triangles, J. Graph Theory 46(3) (2004), 211–216.
+[16] M.J.H. Heule, Schur number five, Proceedings of the AAAI Conference on Artificial
+    Intelligence 32 (2018), 6598-6606.
+[17] W. Kosek, A. Robertson, D. Sabo, and D. Schaal, Multiplicity of monochromatic
+    solutions to x + y < z, J. Combin. Theory, Ser. A 117 (2010), 1127–1135.
+[18] W. Kosek and D. Schaal, A note on disjunctive Rado number, Adv. Appl. Math. 31
+    (2003), 433–439.
+                                                                Pm−1
+[19] W. Kosek and D. Schaal, Rado numbers for the equation        i=1 xi + c = xm , for
+    negative values of c, Adv. Appl. Math. 27(4) (2001), 805–815.
+[20] B. M. Landman and A. Robertson, Ramsey Theory on the Integers, American Math-
+    ematical Society, second edition, Providence, 2014.
+[21] Y. Mao, K. Ozeki, A. Robertson, and Z. Wang, Arithmetic progressions, quasi pro-
+    gressions, and Gallai-Ramsey colorings, J. Combin. Theory, Ser. A 193 (2023), 105672.
+[22] S.P. Radziszowski, Small Ramsey numbers, Electron. J. Combin., 1:Dynamic Survey
+    1, 30 pp. (electronic), 1994.
+[23] A. Robertson, Fundamentals of Ramsey Theory, CRC Press, Discrete Mathematics
+    and Its Applications, Boca Raton, Florida, 2021.
+[24] A. Robertson and D. Schaal, Off-diagonal generalized Schur numbers, Adv. Appl.
+    Math. 26 (2001), 252–257.
+[25] A. Robertson and D. Zeilberger, A 2-coloring of [1, n] can have (1/22)N 2 + O(N )
+    monochromatic Schur triples, but not less!, Electron. J. Combin. 5 (1998), R19.
+                   Gallai-Schur Triples and Related Problems                           27
+
+
+[26] F. Ramsey, On a problem of formal logic, Proceedings London Math. Society 30
+    (1930), 264-286.
+[27] F. Rowley, A generalised linear Ramsey graph construction, Australas. J. Combin.
+    81 (2020), 245-256.
+[28] D. Schaal, On generalized Schur numbers, Congr. Numer. 98 (1993), 178-187.
+[29] D. Schaal, A family of 3-color Rado numbers, Congr. Numer. 111 (1995), 150-160.
+[30] D. Schall and M. Zinter, Continuous Rado number for the equation a1 x1 + a2 x2 +
+    · · · + am−1 xm−1 + c = xm , Congr. Numer. 207 (2011), 97–104.
+[31] T. Schoen, The number of monochromatic Schur triples, European J. Combin. 20
+    (1999), 855–866.
+[32] T. Thanatipanonda, On the monochromatic Schur Triples type problem, Electron. J.
+    Combin. 16 (2009), #R14.
+[33] B.L. van der Waerden, Beweis einer Baudetschen Vermutung, Nieuw Arch. Wisk. 15
+    (1927), 212–216.
+
+
+                                   A. Appendix
+
+In this appendix we provide a proof of Lemma 2.4. In order to do so, we will
+rely on the following lemma.
+Lemma 6.1. Let n, r ∈ Z+ with r ≥ 2. If χ is a palindromic Gallai-Schur
+r-coloring of [1, n], then ψ = ⟨χ, r + 1, χ, r + 2, χ, r + 2, χ⟩ is a Gallai-Schur
+(r + 2)-coloring of [1, 4n + 3].
+Proof of Lemma 6.1. Suppose, for a contradiction, that there is a Gallai-
+Schur triple (x, y, z) with x ≤ y < z under ψ.
+Case 1. z ≤ 3n + 2. Let γ = ⟨χ, r + 1, χ, r + 2, χ⟩ so that γ(i) = ψ(i)
+for 1 ≤ i ≤ 3n + 2. Suppose, for a contradiction, that there is a Gallai-
+Schur triple (x, y, z) with x ≤ y < z under γ. By Lemma 2.3, we have
+z ≥ 2n+2; otherwise (x, y, z) is a Gallai-Schur triple under χ∗ , contradicting
+the fact that χ∗ is Gallai-Schur coloring. If z = 2n + 2, since ⟨χ, r + 1, χ⟩ is a
+palindromic coloring, it follows that γ(x) = γ(2n + 2 − x) = γ(y) ̸= r + 2 =
+γ(z), which contradicts the assumption that (x, y, z) is a Gallai-Schur triple.
+Thus z ∈ [2n + 3, 3n + 2] and x ≤ 2n + 1.
+     If y ∈ [2n + 3, 3n + 2], then setting y ′ = y − n − 1 and z ′ = z − n − 1 gives
+γ(y ) = γ(y) and γ(z ′ ) = γ(z), where y ′ , z ′ ≤ 2n + 1. It follows that (x, y ′ , z ′ )
+    ′
+
+is a Gallai-Schur triple under γ, a contradiction. If y = 2n + 2, then it is
+easy to see that γ(x) = γ(x + 2n + 2) ̸= γ(2n + 2), a contradiction. Hence
+y ≤ 2n + 1.
+28                                 Yaping Mao et al.
+
+
+       Now let x′ = 2n + 2 − x and z ′ = z − 2n − 2 so that x′ , z ′ ≤ 2n + 1. Since
+⟨χ, r + 1, χ⟩ is a palindromic Gallai-Schur coloring, we see that γ(x′ ) = γ(x)
+and γ(z ′ ) = γ(z). Moreover, x′ + z ′ = z − x = y implies that (x′ , z ′ , y) or
+(z ′ , x′ , y) is a Gallai-Schur triple, the final contradiction that finishes this
+case.
+Case 2. z ≥ 3n + 3. If z = 3n + 3, since (n + 1, 2n + 2, 3n + 3) is neither
+monochromatic nor rainbow under ψ, it follows that x ̸= n + 1. Since χ is a
+palindromic coloring, it follows that ψ(x) = ψ(3n + 3 − x) = ψ(y) ̸= r + 2 =
+ψ(z), which contradicts the assumption that (x, y, z) is monochromatic or
+rainbow. Hence z ∈ [3n + 4, 4n + 3] and x ≤ 2n + 1.
+    If y ∈ [3n + 4, 4n + 3], then setting y ′ = y − n − 1 and z ′ = z − n − 1 yields
+ψ(y ) = ψ(y) and ψ(z ′ ) = ψ(z), where y ′ , z ′ ≤ 3n+2. It follows that (x, y ′ , z ′ )
+    ′
+
+is a monochromatic or rainbow Schur triple under ψ, contradicting the fact
+that ⟨χ, r+1, χ, r+2, χ⟩ is a Gallai-Schur coloring (see Case 1). If y = 3n+3,
+then x ≤ n and it is easy to see that ψ(x) = ψ(x + 3n + 3) ̸= ψ(3n + 3), a
+contradiction. Hence y ≤ 3n + 2. Now let x′ = 3n + 3 − x and z ′ = z − 3n − 3.
+Clearly, we have ψ(z ′ ) = ψ(z). If x ̸= n + 1, then ψ(x′ ) = ψ(x). Then
+x′ + z ′ = z − x = y implies that either (x′ , z ′ , y) or (z ′ , x′ , y) is a Gallai-Schur
+triple, which contradicts the fact that ⟨χ, r + 1, χ, r + 2, χ⟩ is a Gallai-Schur
+coloring. If x = n+1, then ψ(z) = ψ(z −n−1) = ψ(y) ̸= ψ(x) = r +1, which
+contradicts the assumption that (x, y, z) is monochromatic or rainbow.
+
+    We can now present our proof of Lemma 2.4. As a reminder of the
+notation used, if χ is an r-coloring of [1, n], then χ∗ = ⟨χ, r + 1, χ⟩ is an
+(r + 1)-coloring of [1, 2n + 1] and χ∗∗ = ⟨χ, r + 1, χ, r + 2, χ, r + 2, χ, r + 1, χ⟩
+is an (r + 2)-coloring of [5n + 4].
+Remark 6.2. Note that for all i ∈ [1, n] and j ∈ {1, 2, 3, 4}, we have
+
+                   χ∗∗ (i + (j − 1)(n + 1)) = χ∗∗ (i + j(n + 1)).
+
+Proof of Lemma 2.4. Clearly, χ∗∗ is a palindromic coloring. Suppose to the
+contrary that there is a Gallai-Schur triple (x, y, z) with x ≤ y < z under χ∗∗ .
+By Lemma 6.1 we have z ≥ 4n+4, for otherwise (x, y, z) is a monochromatic
+or rainbow Schur triple under ⟨χ, r + 1, χ, r + 2, χ, r + 2, χ⟩, contradicting
+the fact that ⟨χ, r + 1, χ, r + 2, χ, r + 2, χ⟩ is a Gallai-Schur coloring. If
+z = 4n + 4, since both (n + 1, 3n + 3, 4n + 4) and (2n + 2, 2n + 2, 4n + 4) are
+neither monochromatic nor rainbow, we have x ̸= n + 1, 2n + 2. But then
+χ∗∗ (x) = χ∗∗ (4n + 4 − x) = χ∗∗ (y) ̸= r + 1 = χ∗∗ (z), a contradiction. Thus
+z ∈ [4n + 5, 5n + 4].
+                   Gallai-Schur Triples and Related Problems                             29
+
+
+     If y ∈ [4n + 5, 5n + 4], let y ′ = y − n − 1 and z ′ = z − n − 1, then
+we have χ∗∗ (y ′ ) = χ∗∗ (y) and χ∗∗ (z ′ ) = χ∗∗ (z). It follows that (x, y ′ , z ′ ) is a
+monochromatic or rainbow Schur triple under χ∗∗ , contradicting Lemma 6.1.
+If y = 4n+4, then x ≤ n and, by Remark 6.2, we have χ∗∗ (x) = χ∗∗ (x+4n+
+4) ̸= χ∗∗ (4n + 4), a contradiction. Hence y ≤ 4n + 3. Now let x′ = 4n + 4 − x
+and z ′ = z−4n−4. Clearly, we have χ∗∗ (z ′ ) = χ∗∗ (z). If x ̸= n+1, 2n+2, then
+χ∗∗ (x′ ) = χ∗∗ (x). Then x′ + z ′ = z − x = y implies that (x′ , z ′ , y) or (z ′ , x′ , y)
+is a monochromatic or rainbow Schur triple, which contradicts Lemma 6.1.
+If x = n + 1, then χ∗∗ (z) = χ∗∗ (z − n − 1) = χ∗∗ (y) ̸= χ∗∗ (x) = r + 1, which
+contradicts the assumption that (x, y, z) is monochromatic or rainbow. If
+x = 2n + 2, then χ∗∗ (z) = χ∗∗ (z − 2n − 2) = χ∗∗ (y) ̸= χ∗∗ (x) = r + 2, which
+contradicts the assumption that (x, y, z) is monochromatic or rainbow. Thus,
+χ∗∗ is a Gallai-Schur coloring.
+
+Yaping Mao
+Faculty of Environment and Information Sciences, Yokohama
+National University, Hodogaya-ku, Yokohama
+Japan
+E-mail address: mao-yaping-ht@ynu.ac.jp
+Aaron Robertson
+Department of Mathematics, Colgate University, Hamilton, New
+York
+United States
+E-mail address: arobertson@colgate.edu
+Jian Wang
+Department of Mathematics, Taiyuan University of Technology,
+Taiyuan
+China
+E-mail address: wangjian01@tyut.edu.cn
+Chenxu Yang
+School of Computer Science, Qinghai Normal University, Xining,
+Qinghai
+China
+E-mail address: cxuyang@aliyun.com
+Gang Yang
+Graduate School of Environment and Information Sciences,
+Yokohama National University, Hodogaya-ku, Yokohama
+Japan
+E-mail address: gangyang98@outlook.com
+
+Received 8 July 2024
+30   Yaping Mao et al.
+
