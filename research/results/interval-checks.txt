@@ -1,0 +1,2 @@
+P_8^3 witness: 12 edges, edge-connectivity 3
+standard H_3,8: edge-connectivity 3, bandwidth 4
