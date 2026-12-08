@@ -1,0 +1,64 @@
+{
+  "seed": 20261207,
+  "cases": [
+    {
+      "generated_residual_rank_bound": 0,
+      "cases": 120,
+      "robust_feasible": 120,
+      "representative_calls": 120,
+      "exhaustive_corner_calls": 4640,
+      "sum_raw_ranks": 327,
+      "sum_residual_ranks": 0
+    },
+    {
+      "generated_residual_rank_bound": 1,
+      "cases": 120,
+      "robust_feasible": 83,
+      "representative_calls": 229,
+      "exhaustive_corner_calls": 5140,
+      "sum_raw_ranks": 410,
+      "sum_residual_ranks": 109
+    },
+    {
+      "generated_residual_rank_bound": 2,
+      "cases": 120,
+      "robust_feasible": 65,
+      "representative_calls": 719,
+      "exhaustive_corner_calls": 5596,
+      "sum_raw_ranks": 427,
+      "sum_residual_ranks": 186
+    }
+  ],
+  "interval_false_alarm_example": {
+    "cycle_constant": 3,
+    "actual_uncertainty": 0,
+    "independent_edge_lower_cycle_sum": -17
+  },
+  "projected_cube_vertices": [
+    [
+      -2,
+      -2
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      2
+    ]
+  ],
+  "conclusion": "All three exact checks agree on these small generated cases. No speed benchmark, novelty result, or practical prevalence claim."
+}

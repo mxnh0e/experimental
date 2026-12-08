@@ -1,0 +1,1396 @@
+Exact Lower Bounds for Monochromatic Schur
+Triples and Generalizations
+
+Christoph Koutschan and Elaine Wong
+
+
+
+
+                                   Dedicated to Peter Paule, our academic father and
+                                   grandfather. Peter, we wish you many more happy,
+                                   healthy, and productive years.
+
+Abstract We derive exact and sharp lower bounds for the number of monochromatic
+generalized Schur triples (x, y, x + ay) whose entries are from the set {1, . . . , n},
+subject to a coloring with two different colors. Previously, only asymptotic formulas
+for such bounds were known, and only for a ∈ N. Using symbolic computation
+techniques, these results are extended here to arbitrary a ∈ R. Furthermore, we
+give exact formulas for the minimum number of monochromatic Schur triples for
+a = 1, 2, 3, 4, and briefly discuss the case 0 < a < 1.
+
+
+
+1 Introduction and historical background
+
+    Let N denote the set of positive integers. A triple (x, y, z) ∈ N3 is called a Schur
+triple if its entries satisfy the equation x + y = z. The set {1, . . . , n} of all positive
+integers up to n will be denoted by [n]. A coloring of [n] is a map χ : [n] → C for
+some finite set C of colors. For example, a map χ : [n] → {red, blue} is a 2-coloring.
+We say that a Schur triple is monochromatic (with respect to a given coloring) if all
+of its entries have been assigned the same color; we will abbreviate “monochromatic
+Schur triple” by MST.
+Christoph Koutschan
+Johann Radon Institute for Computational and Applied Mathematics, Austrian Academy of Sci-
+ences, Altenberger Straße 69, A-4040 Linz, Austria, e-mail: christoph.koutschan@ricam.oeaw.ac.at
+Elaine Wong
+Johann Radon Institute for Computational and Applied Mathematics (RICAM), Austrian Academy
+of Sciences, Altenberger Straße 69, A-4040 Linz, Austria, e-mail: elaine.wong@ricam.oeaw.ac.at
+The final version of this paper appeared in 2020 in the book Algorithmic Combinatorics: Enu-
+merative Combinatorics, Special Functions and Computer Algebra of the Springer series Texts &
+Monographs in Symbolic Computation, pages 223–248, DOI: 10.1007/978-3-030-44559-1_13.
+
+
+                                                                                              1
+2                                                       Christoph Koutschan and Elaine Wong
+
+   With these notations, one can ask questions like: given n ∈ N and a coloring χ
+of [n], how many MSTs are there in [n]3 ? Let us denote this number as follows:
+
+         M(n, χ) := (x, y, z) ∈ [n]3 : z = x + y ∧ χ(x) = χ(y) = χ(z) .         (1)
+                     
+
+
+    For our purposes, two Schur triples (x, y, x + y) and (y, x, x + y) are considered
+distinct if x , y. We emphasize this convention since sometimes in the literature
+these two triples are counted only once, which is equivalent to imposing the extra
+condition x ≤ y. For example, there are exactly four monochromatic Schur triples
+on [6] = {1, . . . , 6} when 2 and 4 are colored red and 1, 3, 5, 6 are colored blue,
+namely (1, 5, 6), (2, 2, 4), (3, 3, 6), and (5, 1, 6). We will use a short-hand notation
+for 2-colorings, namely as words on the alphabet {R, B}: the i-th letter is R if
+the integer i is colored red and B if it is blue. So the above 2-coloring would be
+denoted by BRBRBB. We will also make use of the power notation for words, e.g.,
+R2 B3 = RRBBB.
+    The namesake of the triples in this work refers to Issai Schur [11], who in 1917
+studied a modular version of Fermat’s last theorem (first formulated and proved by
+Leonard Dickson). In order to give a simpler proof of the theorem, Schur introduced
+a Hilfssatz confirming the existence of a least positive integer n = n(m) such that for
+any m-coloring of [n] an MST exists (this is nowadays known as Schur’s theorem).
+In 1927, Van der Waerden [15] generalized this result to monochromatic arithmetic
+progressions of any length k. Then in 1928, Ramsey proved his eponymous theorem,
+showing the existence of a least positive integer n such that every edge-coloring of a
+complete graph on n vertices, with the colors red and blue, admits either a complete
+red subgraph or a complete blue subgraph. However, a real increase in the popularity
+of these kinds of Ramsey-theoretic problems came with the rediscovery of Ramsey’s
+theorem in a 1935 paper of Erdős and Szekeres [4], which ultimately led to a simpler
+proof of Schur’s theorem, indicating their close connections. For the curious reader,
+this rich history is beautifully depicted in a book by Landman and Robertson [8].
+    We now arrive at a point of more than just questions of existence. In 1959, Alan
+Goodman [5] studied the minimum number of monochromatic triangles under a 2-
+edge coloring of a complete graph on n vertices. Then in 1996, Graham, Rödl, and
+Ruciński [6] found it natural to extend the problem of “determining the minimum
+number under any 2-coloring” to Schur triples. In fact, Graham offered a prize of
+100 USD for an answer to such a question; it has subsequently been successfully
+answered many times over, in an asymptotic sense. In order to give some more
+context to this problem, we first introduce some additional notation.
+    We start by wondering about what we can say about the number of MSTs on
+[n] if we do not Í  prescribe a particular coloring.    It is not difficult to calculate that
+there are exactly i=1 n−1
+                          i = 12 n(n − 1) = n2 Schur triples on [n]. Trivially, this yields
+                                              
+an upper bound for the number of MSTs, which can be achieved by coloring all
+numbers with the same color. This is the reason why it is more natural (and more
+interesting!) to ask for a lower bound for M(n, χ), that is: for given n ∈ N, what is the
+“best” lower bound for the number of MSTs regardless of the choice of coloring? Of
+course, 0 is a trivial such lower bound, but we are aiming for something sharp, in the
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                3
+
+sense that for each n there exists a coloring for which this bound is actually attained.
+Differently stated, we are looking for the minimal number of monochromatic Schur
+triples among all possible colorings of [n]:
+
+                            M(n) :=        min          M(n, χ).                    (2)
+                                      χ : [n]→{R, B }
+
+For example, for n = 6, one cannot avoid the occurrence of monochromatic Schur
+triples, but there exists a 2-coloring for which only a single such triple occurs,
+namely the triple (1, 1, 2) for the coloring RRBBBR. Therefore, we have M(6) =
+M(6, RRBBBR) = 1.
+    As mentioned before, this problem was only studied from an asymptotic point of
+                                                                              1 2
+view: Robertson and Zeilberger [9] was first to give the lower bound 22        n + O(n)
+as n → ∞ (and consequently won Graham’s cash prize), where it has to be noted
+that they count only Schur triples (x, y, x + y) with the condition x ≤ y imposed.
+This lower bound was independently confirmed by Datskovsky [3], Schoen [10],
+and Thanatipanonda [13]. Schoen also provided a proof of an “optimal” coloring
+of [n] that would give such a minimum number, and such a coloring is what we
+assume later in this paper. The asymptotic lower bounds for the generalized Schur
+                                               1
+triples case (x, y, x + ay) for a ≥ 2 is 2a(a2 +2a+3) n2 + O(n) as n → ∞, without the
+requirement of x ≤ y. This was conjectured by Thanatipanonda [13] and Butler,
+Costello, and Graham [1], and subsequently proven in 2017 by Thanatipanonda and
+Wong [14].
+    In this paper, we take a slightly different approach by using known computer
+algebra techniques and creative simplifications to develop exact formulas for the
+minimum number of such triples (in both the Schur triples case and the generalized
+Schur triples case) and give an analysis of the transitional behavior between the
+cases. Thus, in order to keep some consistency for comparison, we will remove the
+assumption of x ≤ y when counting MSTs. In this way, we can explain why the
+behavior of the minimum number of triples jumps when moving from the case a = 1
+to the case a ≥ 2 (note that the above asymptotic formula does not specialize to the
+                      1
+expected prefactor 11    when a = 1 is substituted).
+    The overall plan is to systematically exploit the full force of symbolic computation
+and perform a complete analysis of determining the minimum number of monochro-
+matic triples (x, y, x + ay) in both the discrete context (a ∈ N) and the continuous
+context (a ∈ R+ ). This requires three courses of a mathematical meal. We serve an
+appetizer in Section 2, showing how to derive an exact formula for the minimum in
+the classic Schur triple case (corresponding to a = 1 in the general equation). This
+sets us up for the main course in Section 3, where we perform a full analysis for
+a > 0, illustrating that a global minimum can always be found. Interesting transi-
+tional behaviors occur at many locations for a ∈ (0, 1) and one key transition occurs
+at a ≈ 1.17. Admittedly, this course may be a bit difficult to swallow, and we hope
+that the reader will not suffer from indigestion. For dessert, we follow the procedure
+described in Section 2, and illustrate how it can systematically produce (ostensibly,
+an infinite number) of exact formulas for the minimum number of generalized Schur
+triples. Accordingly, in Section 4, we leave the reader with exact formulas for the
+4                                                              Christoph Koutschan and Elaine Wong
+
+                           ②
+
+
+                         ✸✷
+                         ✸
+                         ✷✽
+                         ✷✻
+                         ✷✹
+                         ✷✷
+                         ✷
+                         ✶✽
+                         ✶✻
+                         ✶✹
+                         ✶✷
+                         ✶
+                           ✽
+                           ✻
+                           ✹
+                           ✷
+                                                                            ①
+                                ✷ ✹ ✻ ✽ ✶ ✶✷ ✶✹ ✶✻ ✶✽ ✷ ✷✷ ✷✹ ✷✻ ✷✽ ✸ ✸✷
+
+
+Fig. 1 All M(33) = 87 monochromatic Schur triples for s = 12 and t = 30 with corresponding
+coloring R12 B18 R3 ; each triple (x, y, x + y) is represented by a dot at position (x, y). The vertical
+lines are given by x = s, x = t, and x = n, the horizonal ones by y = s, y = t, and y = n. The
+three diagonal lines visualize the equations x + y = s, x + y = t, and x + y = n.
+
+
+
+minimum number of generalized Schur triples for a = 2, 3, 4, and a = 21 , with the
+hope that s/he will leave satisfied.
+   For the reader’s convenience, all computations and diagrams are in the Mathe-
+matica notebook [7] that accompanies this paper, freely available at the first author’s
+website. This material may also be of independent interest, since we believe that also
+other problems can be attacked in a similar fashion, see for example the recent study
+on the peacable queens problem [16].
+
+
+
+2 Exact lower bound for monochromatic Schur triples
+
+    It has been shown previously [9, 10] that for fixed n the number M(n, χ) is
+minimized when χ consists of three blocks of numbers with the same color (“runs”),
+                                                                                4
+i.e., when χ is of the form Rs Bt−s Rn−t , where s and t are approximately 11     n and
+10
+11 n, respectively. In this section, we derive exact expressions for the optimal choice
+of s and t, as well as for the corresponding minimum M(n).
+
+Lemma 1 Let n, s, t ∈ N be such that 1 ≤ s ≤ t ≤ n. Moreover, assume that the
+inequalities t ≥ 2s and s ≥ n − t hold. Then the number of monochromatic Schur
+triples on [n] under the coloring Rs Bt−s Rn−t , denoted by M(n, s, t), is exactly
+
+                               s(s − 1) (t − 2s)(t − 2s − 1)
+            M(n, s, t) =               +                     + (n − t)(n − t − 1).                  (3)
+                                   2              2
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                     5
+
+Proof In Figure 1 the situation is depicted for n = 33, s = 12, and t = 30. One sees
+that the dots representing the MSTs are arranged in four regions of right triangular
+shape. The triangles arise as follows:
+1. The dots in the lower left corner correspond to red MSTs, whose components are
+   taken from the first block of red numbers; hence there are s − 1 dots in the first
+   row of this triangle.
+2. The central triangle contains all blue MSTs, whose first two components (x, y)
+   satisfy the inequalities x > s, y > s, and x + y ≤ t. Note that such MSTs only exist
+   if t ≥ 2s + 2 (for t = 2s + 1 and t = 2s the second term in (3) vanishes and the
+   formula is still correct). The number of dots on each side is therefore t − 2s − 1.
+3. The two triangles in the upper left and lower right corners correspond to red MSTs,
+   whose first two entries belong to different blocks of red numbers. By symmetry
+   they have the same shape and they have n − t − 1 dots on their sides. Here we
+   use the condition s ≥ n − t, because otherwise these two regions would no longer
+   be triangles and we would be counting different things beyond the scope of our
+   assumptions.
+Adding up the contributions from these three cases, one obtains the claimed for-
+mula.                                                                         
+    The optimal values for s and t are easily derived using the techniques of multi-
+variable calculus, once the form Rs Bt−s Rn−t is assumed: by letting n go to infinity
+and by scaling the square [0, n]2 ⊂ R2 to the unit square [0, 1]2 , we see that the
+portion of pairs (x, y) ∈ [n]2 for which (x, y, x + y) is an MST among all pairs in [n]2
+equals the area of a certain region in the unit square; for example, see the shaded
+regions in Figure 1. In this limit process, the integers s and t turn into real numbers
+satisfying 0 ≤ s ≤ t ≤ 1. According to (3) the area of the shaded region in Figure 1
+is given by the formula
+
+                     s2 (t − 2s)2     (1 − t)2 5s2 3t 2
+         A(s, t) =     +          +2·         =   +     − 2st − 2t + 1.
+                     2      2            2      2   2
+Equating the gradient
+
+                              ∂A ∂A
+                                   
+                                ,     = (5s − 2t, 3t − 2s − 2)
+                              ∂s ∂t
+                                                                         4 10
+to zero, one immediately gets the location of the minimum (s, t) =       11 , 11       .
+                                                                                   
+
+Lemma 2 For fixed n ∈ N, the integers s0 and t0 that minimize the function M(n, s, t)
+are given by
+                        j 4n + 2 k                     j 10n k
+                   s0 =                 and       t0 =         .
+                            11                            11
+Proof Strictly speaking, we prove the minimality of the function M(n, s, t) under
+the additional assumption t ≥ 2s ∧ s ≥ n − t from Lemma 1. The fact that this is also
+the global minimum for all 1 ≤ s ≤ t ≤ n follows as a special case from the more
+general discussion as described in the proof of Lemma 4.
+6                                                       Christoph Koutschan and Elaine Wong
+
+    The statement is proven by case distinction into 11 cases, according to the remain-
+der n modulo 11. Here we show details for the case n = 11k + 5, and the remaining
+cases can be similarly verified with a computer; for these cases we refer the reader
+to the accompanying electronic material [7].
+    By setting n = 11k + 5 we can eliminate the floors from the definitions of s0
+                          1
+and t0 ; we obtain s0 = b 11 (4n + 2)c = 4k + 2 and t0 = b 10
+                                                           11 nc = 10k + 4. Our goal is
+to show that among all integers i, j ∈ Z the expression M(n, s0 + i, t0 + j) is minimal
+for i = j = 0. Using (3) one gets
+                                         1
+M(11k + 5, 4k + 2 + i, 10k + 4 + j) =      2 + 5i + 5i 2 − 3 j − 4i j + 3 j 2 + 12k + 22k 2 .
+                                                                                           
+                                         2
+The stated goal is equivalent to showing that the polynomial
+
+                          p(i, j) = 5i + 5i 2 − 3 j − 4i j + 3 j 2
+
+is nonnegative for all (i, j) ∈ Z2 . Such a task can, in principle, be routinely executed
+by cylindrical algebraic decomposition (CAD) [2]. In this method, the variables
+i and j are treated as real variables, which causes some problems in the present
+application. The reason is that p(i, j) ≥ 0 does not hold for all i, j ∈ R. The situation
+is depicted in Figure 2, where the ellipse represents the zero set of p(i, j) and its
+inside consists of values (i, j) for which the polynomial p(i, j) is negative. To our
+relief, we see that no integer lattice points lie inside the ellipse, since such points
+would be counterexamples to our claim.
+    Our strategy now is the following: we prove that p(i, j) ≥ 0 for all integer points
+that are close to (0, 0), e.g., for all (i, j) with −2 ≤ i ≤ 2 and −2 ≤ j ≤ 2. These
+points are shown in Figure 2, with the respective value of p(i, j) attached to them. In
+particular, we see that the minimum p(i, j) = 0 is attained several times, namely on
+the three points that lie exactly on the boundary of the ellipse.
+    Then we invoke cylindrical algebraic decomposition on the formula
+
+                 ∀i, j ∈ R : (−2 ≤ i ≤ 2 ∧ −2 ≤ j ≤ 2) ∨ p(i, j) ≥ 0,                    (4)
+
+which states that if the point (i, j) lies outside the square that we have al-
+ready considered, then p(i, j) ≥ 0 holds. Calling the Mathematica command
+CylindricalDecomposition with input (4), we immediately get True.           
+   We are ready to state the main theorem of this section, which is an exact formula
+for the minimal number of MSTs for any 2-coloring of [n]. Apart from the asymptotic
+results mentioned in Section 1, there is only one paper [10] where a similar result is
+stated, but only for the case n = 22k and for Schur triples (x, y, x + y) with x ≤ y. In
+contrast, we consider all x, y ∈ [n] and our formula holds for all n ∈ N.
+
+Theorem 1 The minimal number of monochromatic Schur triples that can be at-
+tained under any 2-coloring of [n] is
+                                          j n2 − 4n + 6 k
+                               M(n) =                       .
+                                                 11
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                               7
+
+                                    32       14          6        8        20
+                               2
+
+
+                                    18           4       0        6        22
+                               1
+
+
+                                    10           0       0        10       30
+                               0
+
+
+                                        8        2       6        20       44
+                              -1
+
+
+                                    12       10          18       36       64
+                              -2
+
+                                   -2       -1       0        1        2
+
+
+
+Fig. 2 Zero set of the polynomial p(i, j) from Lemma 2 and its values at integer lattice points
+(i, j) ∈ Z2 .
+
+
+
+Proof As in Lemma 2, we argue by case distinction n = 11k + `, 0 ≤ ` ≤ 10. Using
+       1
+s0 = b 11 (4n + 2)c and t0 = b 10
+                               11 nc from the lemma, we obtain the following values
+for M(n, s0, t0 ):
+
+     ` = 0 : M(11k, 4k, 10k)                             = 11k 2 − 4k             1
+                                                                                = 11 (n2 − 4n)
+     ` = 1 : M(11k + 1, 4k, 10k)                         = 11k 2 − 2k             1
+                                                                                = 11 (n2 − 4n + 3)
+     ` = 2 : M(11k + 2, 4k, 10k + 1)                     = 11k 2                  1
+                                                                                = 11 (n2 − 4n + 4)
+     ` = 3 : M(11k + 3, 4k + 1, 10k + 2) = 11k 2 + 2k                             1
+                                                                                = 11 (n2 − 4n + 3)
+     ` = 4 : M(11k + 4, 4k + 1, 10k + 3) = 11k 2 + 4k                             1
+                                                                                = 11 (n2 − 4n)
+     ` = 5 : M(11k + 5, 4k + 2, 10k + 4) = 11k 2 + 6k + 1 = 11
+                                                            1
+                                                               (n2 − 4n + 6)
+     ` = 6 : M(11k + 6, 4k + 2, 10k + 5) = 11k 2 + 8k + 1 = 11
+                                                            1
+                                                               (n2 − 4n − 1)
+     ` = 7 : M(11k + 7, 4k + 2, 10k + 6) = 11k 2 + 10k + 2 = 11
+                                                             1
+                                                                (n2 − 4n + 1)
+     ` = 8 : M(11k + 8, 4k + 3, 10k + 7) = 11k 2 + 12k + 3 = 11
+                                                             1
+                                                                (n2 − 4n + 1)
+     ` = 9 : M(11k + 9, 4k + 3, 10k + 8) = 11k 2 + 14k + 4 = 11
+                                                             1
+                                                                (n2 − 4n − 1)
+    ` = 10 : M(11k + 10, 4k + 3, 10k + 9) = 11k 2 + 16k + 6 = 11
+                                                              1
+                                                                 (n2 − 4n + 6)
+                                                                 1
+One easily observes that in each case, the result is of the form 11 (n2 − 4n) + δ` , where
+   1          6
+− 11 ≤ δ` ≤ 11 holds for all `. Hence the claimed formula follows.                      
+The first 25 terms of the sequence M(n) n ≥1 are
+                                            
+
+     0, 0, 0, 0, 1, 1, 2, 3, 4, 6, 7, 9, 11, 13, 15, 18, 20, 23, 26, 29, 33, 36, 40, 44, 48, . . .
+
+We have added this sequence to the Online Encyclopedia of Integer Sequences [12]
+under the number A321195.
+8                                                                 Christoph Koutschan and Elaine Wong
+
+       ②                                                     ②
+
+
+
+    ✝✁✵                                                    ✆ ✵
+
+
+
+
+    ✵✁✆     ✶                                              ✵ ☎
+
+
+
+
+    ✵✁☎                                                    ✵ ✄
+
+
+
+
+    ✵✁✄                                                    ✵ ✂
+
+                   ✶✶
+
+    ✵✁✂                                                    ✵ ✁
+                                                                                                      ✸✶✸
+                                                                             ✷✷✷
+           ✶✶✶                      ✶
+                                                                 ✶✶✶
+                                                    ①                                                       ①
+             ✵✁✂        ✵✁✄   ✵✁☎       ✵✁✆   ✝✁✵                      ✵ ✁    ✵ ✂   ✵ ✄   ✵ ☎   ✆ ✵
+
+
+
+
+Fig. 3 Regions (in red and blue) corresponding to monochromatic generalized Schur triples for
+a = 32 , s = 21 , t = 35 (left) and a = 2, s = 11
+                                               3
+                                                  , t = 10
+                                                        11 (right); their area being measured by A(s, t, a)
+from Lemma 3.
+
+
+
+3 Asymptotic lower bound for generalized Schur triples
+
+    We now turn to generalized Schur triples, i.e., triples (x, y, z) subject to z = x + ay
+for some parameter a ∈ N, as studied by Thanatipanonda and Wong [14]. Here, we
+allow a to be even more general, i.e., a ∈ R+ . Consequently, we have to adapt the
+definition of generalized Schur triples: we use the condition z = x + bayc. The case
+a < 0 does not add new aspects to the analysis, as it can be transformed to the a > 0
+case by exchanging the roles of x and z and by changing the floor function to a
+ceiling.
+    Again, we choose to use the assumption that the minimal number of monochro-
+matic generalized Schur triples (MGSTs) occurs at a coloring in the form of three
+blocks Rs Bt−s Rn−t . We justify using this assumption with the experimental evidence
+of Butler, Costello, and Graham [1] (who argued for the generalized Schur triple case
+a > 1) and adapting the intuition in the argument of Schoen [10] (who only argued
+for the Schur triple case a = 1).
+    We would like to know for which choice of s and t (depending on n and a) the
+minimum occurs. Similar to the previous section, we let n go to infinity and correlate
+the number of MGSTs with the area of polygonal regions in the unit square. We
+then define a function A(s, t, a) that determines this area, and minimize it. Hence,
+throughout this section, s and t are real numbers with 0 ≤ s ≤ t ≤ 1.
+    Figure 3 shows two situations for different choices of a, s, t. In contrast to the pre-
+vious section, we do a very careful case analysis and do not impose extra conditions
+on s and t as in Lemma 1, at the cost of introducing a “few” more case distinctions.
+The full case analysis for normal Schur triples then follows by specializing to a = 1
+in the resulting formulas.
+    In the process of analyzing the different cases, we encounter several conditions on
+a, s, t. For our referencing convenience, we distinguish these conditions here using
+the following abbreviations:
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                       9
+
+                C1 ≡ 1 − as ≥ 0,                     C2 ≡ 1 − as − s ≥ 0,
+                C3 ≡ 1 − as − t ≥ 0,                 C4 ≡ t − as ≥ 0,
+                C5 ≡ t − as − s ≥ 0,                 C6 ≡ 1 − at ≥ 0,
+                C7 ≡ 1 − at − s ≥ 0,                 C8 ≡ 1 − at − t ≥ 0,
+                                                                                            (5)
+                C9 ≡ 1 − a ≥ 0,                     C10 ≡ 1 − a − s ≥ 0,
+                C11 ≡ s − a ≥ 0,                    C12 ≡ 1 − a − t ≥ 0,
+                C13 ≡ t − a ≥ 0,                    C14 ≡ t − a − s ≥ 0,
+                C15 ≡ s − at ≥ 0,                   C16 ≡ t − at − s ≥ 0.
+
+   In Figures 5 and 6, the lines that represent some of these conditions are depicted.
+They split the triangle 0 ≤ s ≤ t ≤ 1 into several regions, depending on the value
+of a.
+
+Lemma 3 Let a, s, t ∈ R with a > 0 and 0 ≤ s ≤ t ≤ 1. Then the area A(s, t, a) of
+the region
+
+         (x, y) ∈ R2 : (x, y, x + ay) ∈ [0, s] ∪ (t, 1] 3 ∨ (x, y, x + ay) ∈ (s, t]3
+                                                      
+
+is given by a piecewise defined function, where 70 case distinctions have to be made.
+For the sake of brevity, only the first 17 cases are listed below, since they will be the
+most important ones in the subsequent analysis; in fact they are sufficient to describe
+A(s, t, a) for a ≥ 1. We label the region corresponding to the i-th case as (Ri ). They
+are expressed in terms of the conditions (5) (where overlines denote negations):
+
+                  conditions on a, s, t    A(s, t, a)
+                                           s 2 −2ts+2s+t 2 −2t+1
+        (R1 )     C1                                  2a
+                                           2as 2 +2s 2 +2as−4ats−2ts+t 2
+        (R2 )     C3 ∧ C4 ∧ C6                              2a
+                                           −a2 s 2 +2as 2 +2s 2 +2as−2ats−2ts
+        (R3 )     C3 ∧ C4 ∧ C6                                2a
+                                           s 2 +2as−2ats−2ts+2s+2t 2 −2t
+        (R4 )     C2 ∧ C4 ∧ C6                              2a
+                                           −a2 s 2 +s 2 +2as−2ts+2s+a2 t 2 +t 2 −2at−2t+1
+        (R5 )     C2 ∧ C4 ∧ C6                                      2a
+                                           −a2 s 2 +s 2 +2as−2ts+2s+t 2 −2t
+        (R6 )     C1 ∧ C2 ∧ C4 ∧ C6                          2a
+                                           a2 s 2 +2as 2 +2s 2 −2ats−2ts+2t 2 −2t+1
+        (R7 )     C2 ∧ C3 ∧ C4 ∧ C6                             2a
+                                           2as 2 +2s 2 −2ts+a2 t 2 +t 2 −2at−2t+2
+        (R8 )     C2 ∧ C3 ∧ C4 ∧ C6                            2a
+                                           2as 2 +2s 2 −2ts+t 2 −2t+1
+        (R9 )     C2 ∧ C3 ∧ C4 ∧ C6                      2a
+                                           2as 2 +2s 2 +2as−4ats−2ts+a2 t 2 +t 2 −2at+1
+        (R10 ) C3 ∧ C4 ∧ C6 ∧ C7                                   2a
+10                                                       Christoph Koutschan and Elaine Wong
+
+                                             −a2 s 2 +2as 2 +2s 2 +2as−2ats−2ts+a2 t 2 −2at+1
+     (R11 ) C3 ∧ C4 ∧ C6 ∧ C7                                           2a
+                                             (1+2a−a2 )s 2 +2s(1−2at+a−t)+(at+t−1)2
+     (R12 ) C4 ∧ C8                                                  2a
+                                             −a2 s 2 +2as 2 +s 2 +2as−4ats−2ts+2s
+     (R13 ) C4 ∧ C7 ∧ C8                                          2a
+                                             (a2 +2a+2)t 2 −2t(3as+a+s+1)+(s+1)(2as+s+1)
+     (R14 ) C4 ∧ C8 ∧ C9                                                2a
+                                             2as 2 +s 2 +2as−6ats−2ts+2s+t 2
+     (R15 ) C4 ∧ C7 ∧ C8 ∧ C9                                 2a
+                                             s 2 +2as−2ats−2ts+2s+a2 t 2 +2t 2 −2at−2t+1
+     (R16 ) C2 ∧ C4 ∧ C6 ∧ C9                                         2a
+                                             a2 s 2 +2as 2 +2s 2 −2ats−2ts+a2 t 2 +2t 2 −2at−2t+2
+     (R17 ) C2 ∧ C3 ∧ C4 ∧ C6 ∧ C9                                       2a
+
+Proof As can be seen in Figure 3, the region whose area we would like to determine
+is the union of several polygons. Let I1 = [0, s], I2 = (s, t], and I3 = (t, 1] denote the
+intervals that correspond to the different blocks of the coloring (I1 and I3 being red
+and I2 being blue). Then x, y ∈ I1 ∧ x +ay ∈ I3 is allowed while x, y ∈ I1 ∧ x +ay ∈ I2
+is not. From this point on, we will refer to the case (x, y, x + ay) ∈ Ii × I j × Ik by
+i j k. It is easy to see that we have to consider only seven cases: 111, 222, 113, 131,
+133, 313, 333. The cases 311 and 331 are clearly impossible since x ≥ t contradicts
+x + ay ≤ s. All other combinations of 1, 2, 3 violate the monochromatic coloring
+condition.
+     In both parts of Figure 3, case 111 corresponds to the triangle that touches the
+origin. The coordinates of its other two vertices are (s, 0) and (0, as ), hence its area
+is 12 · s · as . However, this is valid only for a ≥ 1. If a < 1, then the point (0, as ) is
+above the line y = s and so the top of the triangle is cut off. As a result, one obtains
+a quadrilateral with vertices (0, 0), (s, 0), (s − as, s), (0, s), whose area is given by
+ 1
+ 2 · s · (2s − as).
+     The case 222 is similar, with the difference being that the corresponding polygon
+disappears if t−s a < s; in the right part of Figure 3 the polygon 222 is present while in
+the left part it is not. The polygons 313, 333, and 131 are characterized by comparably
+simple case distinctions, while 133 and 113 require a much more involved analysis.
+In Figure 4, we present such an analysis for 133, and refer to the accompanying
+electronic material [7] for 113.
+     What we have achieved so far is a representation of A(s, t, a) as a sum of seven
+piecewise functions. However, what is required is a representation of A(s, t, a) as a
+single piecewise function, since that will be needed for determining the location of
+the minimum.
+     The conditions that are used to characterize the different pieces in Figure 4 (and
+in the remaining cases that have not been discussed explicitly), are listed in (5). In
+order to combine the seven piecewise functions, we need a common refinement of
+the regions on which they are defined. We start with the finest possible refinement,
+which is obtained by considering all 216 = 65536 logical combinations of Ci and
+Ci for 1 ≤ i ≤ 16. Using Mathematica’s simplification procedures, we remove those
+cases that contain contradictory combinations of conditions, such as C1 ∧ C2 for
+example. After this purging, we are left with a subdivision of the set
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                       11
+
+                       {(s, t, a) : 0 ≤ s ≤ t ≤ 1 ∧ a ≥ 0} ⊂ R3,                             (6)
+
+which is an infinite triangular prism, into 114 polyhedral regions. Finally, we merge
+regions on which A(s, t, a) is defined by the same expression into a single region,
+yielding a representation of A(s, t, a) as a piecewise function defined by 70 different
+expressions. Each of them is of the form a1 p(s, t, a) where p is a polynomial in s, t, a
+of degree at most 2 in each of the variables. For more details, and to see the definition
+of A(s, t, a) in its full glory, see the accompanying electronic material [7].          
+   We have seen that the different domains of definition for A(s, t, a) are polyhedra
+in R3 (some of which are unbounded). In Figures 5 and 6 two 2-dimensional slices
+of the set (6) for particular choices of a are shown. Note that in Figure 5 condition
+C5 is not shown since it was eliminated in the process of merging regions on which
+A is defined by the same expression. Moreover, C9 ≡ a ≤ 1 is not visible since its
+plane a = 1 is parallel to the depicted cross section a = 1.4.
+
+Lemma 4 For a > 0, the minimum of the function A(s, t, a) (defined in Lemma 3) on
+the triangle 0 ≤ s ≤ t ≤ 1,
+
+                                m(a) :=       min A(s, t, a)
+                                            0≤s ≤t ≤1
+
+is given by a piecewise rational function, depending on a, according to the following
+case distinctions (where we also give the location (s0, t0 ) of the minimum):
+
+                              s0                        t0                 m(a)
+                            (a−4)a               −2a2 +4a+2         −a4 +2a3 −2a2 +6a−4
+      0 ≤ a ≤ α1           a3 −a−4                −a3 +a+4               2( a3 −a−4)
+                           a( a2 −3)             a3 +a2 −5a−1           a3 −2a2 +a−2
+      α1 ≤ a ≤ α2          a4 −8a−1                 a4 −8a−1             2( a4 −8a−1)
+                          −2a3 +2a+1             2a3 +a2 −6a−2      a6 +a4 −12a3 +4a2 −1
+      α2 ≤ a ≤ α3         −a4 +8a+3                 a4 −8a−3            2a( a4 −8a−3)
+                          −2a2 +a+1             −2a3 +a2 +4a+1      4a4 −9a3 +2a2 +a−2
+      α3 ≤ a ≤ α4      −4a3 +5a2 +6a+1         −4a3 +5a2 +6a+1       2(4a3 −5a2 −6a−1)
+                           a3 +a+1                 2a2 +4a+1           4a4 −4a3 +a−2
+      α4 ≤ a ≤ α5      −4a3 +3a2 +6a+1         −4a3 +3a2 +6a+1       2(4a3 −3a2 −6a−1)
+                               2 +a−1             −4a2 −2a+1           8a3 −4a2 −5a+2
+      α5 ≤ a ≤ α6      − 4a33a
+                             −4a2 −4a+1         4a3 −4a2 −4a+1       2(4a3 −4a2 −4a+1)
+                             2a+1                  8a2 +6a+1             −2a2 +3a+2
+      α6 ≤ a ≤ α7            7a+1                  7a2 +8a+1            2(a+1)(7a+1)
+                            (a+1)2                (a+1)(4a+1)       −7a4 +6a3 +6a2 −2a−1
+      α7 ≤ a ≤ 1           a(7a+4)                  a(7a+4)              2a2 (7a+4)
+                             (a+1)2            (a+1)( a2 +2a+2)          a4 −a2 −2a+4
+      1 ≤ a ≤ α8       a4 +2a3 +3a2 +2a+3     a4 +2a3 +3a2 +2a+3   2a( a4 +2a3 +3a2 +2a+3)
+                                                    a2 +2a+2                   1
+      α8 ≤ a                   a+1
+                            a2 +2a+3                a2 +2a+3            2a( a2 +2a+3)
+
+Here, the quantities α1, . . . , α8 stand for the following algebraic numbers, where
+Root(p, I) denotes the unique real root of the polynomial p in the interval I:
+12                                                                             Christoph Koutschan and Elaine Wong
+
+        (1)       t < 1/a ≤ 1 ∧ 1 − at ≤ s                            (2)       t < 1/a ≤ 1 ∧ (1 − s)/a > t
+                  1                                                               1
+                                                                                1/a
+              1/a
+
+                                                                                                       (1 − s)/a
+                  t                                                                  t
+                       0             1 − at        s                                     0         s
+
+                                              (3) 0 < 1 − a ≤ s ∧ 1 − at ≤ s
+                           (3.1)    t/a ≤ 1                                              (3.2)   t/a > 1
+                           1−a                                                 t−a               1−a
+              1                                                       1
+
+         t/a
+
+              t                                                       t
+                  0 t − at               1 − at        s                    0                t − at             1 − at s
+
+                                          (4) 0 < 1 − a ≤ s ∧ (1 − s)/a > t
+                       (4.1)        t/a ≤ 1                                              (4.2)   t/a > 1
+                            1−a                                                t−a               1−a
+          1                                                           1
+        t/a
+                                                                                                                (1 − s)/a
+                                              (1 − s)/a
+          t                                                           t
+                  0        t − at        s                                  0                t − at         s
+
+                                                           (5) 1 − a > s
+          (5.1)            t/a ≤ 1 ∧ t − at ≤ s                        (5.2)            t/a ≤ 1 ∧ (t − s)/a > t
+                       1                                                          1
+                      t/a                                                       t/a
+
+
+
+                                                                                                       (t − s)/a
+                       t                                                            t
+                             0      t − at s                                             0         s
+
+         (5.3)         t/a > 1 ∧ t − at ≤ s                          (5.4)          t/a > 1 ∧ t < (t − s)/a < 1
+                           t−a                                                               t−a
+                  1                                                        1
+
+
+                                                                                                            (t − s)/a
+                  t                                                        t
+                       0             t − at s                                   0                       s
+
+Fig. 4 Case distinctions for polygon 133, showing all possibilities of admissible regions in the top
+left corner (depending on conditions for a, s, t). The empty cases (not shown) correspond to the
+conditions 1/a ≤ t or t − a ≥ s.
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                         13
+
+
+
+
+Fig. 5 Domains of definition of A(s, t, a) for a = 1.4, according to Lemma 3. Note that not all 17
+cases listed in the lemma are present for this particular choice of a.
+
+
+
+
+Fig. 6 Domains of definition of the area function A(s, t, a) for a = 0.44.
+14                                                       Christoph Koutschan and Elaine Wong
+
+           α1 = 0.295597... = Root a3 + a2 + 3a − 1, [0, 1] ,
+                                                           
+
+           α2 = 0.395065... = Root a5 − 9a2 + a + 1, [0, 1] ,
+                                                           
+
+           α3 = 0.405669... = Root 2a4 − a3 − 6a2 + 1, [0, 1] ,
+                                                             
+
+           α4 = 0.553409... = Root 12a4 − 15a3 − 24a2 + 5a + 6, [0, 1] ,
+                                                                         
+
+           α5 = 0.622179... = Root 4a3 − 8a2 − 3a + 4, [0, 1] ,
+                                                             
+                                                             √
+           α6 = 0.647363... = Root 8a2 + a − 4, [0, 1] = 16
+                                                          1
+                                                                129 − 1 ,
+                                                                      
+
+           α7 = 0.931478... = Root 7a3 − 5a − 1, [0, 1] ,
+                                                        
+
+           α8 = 1.174559... = Root a3 + a2 − 3, [1, 2] .
+                                                      
+
+Proof We locate the minimum in a similar fashion as in Section 2, by identifying
+points (s, t) where the gradient of the area function A vanishes. What complicates
+our task is the additional parameter a. Since A is defined in pieces, it may not be
+differentiable at the boundaries between different regions, and therefore, we should
+be aware that such locations could contain the minimum. For each region (Ri ),
+1 ≤ i ≤ 70, on which A(s, t, a) is defined, we perform the following steps:
+                                  
+• compute the gradient ∂A       ∂A
+                            ∂s ∂t ,
+                              ,
+• find all points (s, t) where the gradient is zero, and
+• for each such point determine for which values of a it actually lies in (Ri ).
+    On the region (R1 ) from Lemma 3, the gradient of A is a1 (s − t + 1, t − s − 1), which
+vanishes on all points (s, s + 1); however, since the region (R1 ) is characterized by
+C1 ≡ s > a1 (and the general condition s ≤ t ≤ 1), one sees that none of these points
+lie in it. Continuing in this manner, we find that in each of the regions (R2 ) − (R70 )
+there is exactly one point (s, t) for which the gradient of A vanishes, but in most
+cases this point lies outside the region for all a. For example, on (R2 ) the gradient is
+ 1
+ a (2as − 2at + 2s − t + a, t − 2as − s), which equals zero for
+
+                                                     a(2a + 1)
+                                                                
+                                            a
+                        (s, t) =                   ,               .                    (7)
+                                       4a2 + 2a − 1 4a2 + 2a − 1
+
+In order to find the values of a that give us that (s, t) ∈ (R2 ), the conditions defining
+(R2 ) (plus the global assumptions) need to be satisfied, namely:
+
+                  as + t ≤ 1 ∧ t ≥ as ∧ at > 1 ∧ 0 < s < t < 1.
+
+After substituting s and t with the right hand side of (7) and clearing denomina-
+tors, one gets a system of polynomial inequalities, involving only the variable a.
+Cylindrical algebraic decomposition simplifies it to
+
+               a ≥ Root 2a3 − 3a2 − 2a + 1, [1, 2] = 1.889228559...
+                                                   
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                          15
+
+
+       0.5
+
+
+
+       0.4
+
+
+
+       0.3
+
+
+
+       0.2
+
+
+
+       0.1
+
+
+
+                                                                                          a
+                     0.5          1.0         1.5         2.0         2.5          3.0
+
+
+Fig. 7 Plot of A(s, t, a) on the 17 different intervals of a identified from the 17 local minima in
+the proof of Lemma 4 for 0 ≤ a ≤ 3; the shading under the graph indicates the main 10 intervals
+that are needed to describe the global minimum function m(a).
+
+
+
+Hence, for each a satisfying this condition we have a local minimum at the point
+given in (7).
+    We proceed in similar fashion and identify 17 local minima, each occurring only
+for a in a certain interval. Some of these intervals partly overlap, which means that
+we have to study a subdivision of the positive real line that is a refinement of all 17
+intervals. When two functions intersect in the interior of an interval, it is split into
+two subintervals. CAD is once again employed to find the smallest among the local
+minima; this is done individually for each of the refined intervals. As a result, we
+obtain the piecewise description of the function m(a) given above; see Figure 7 and
+the accompanying electronic material [7] for details.
+    It is clear from construction that A(s, t, a) must be a continuous function, since
+the admissible polygons (shaded regions in Figure 3) cannot jump or disappear if the
+parameters a, s, t are changed infinitesimally, i.e., if the lines in Figure 3 are shifted
+or slanted by a little bit. In contrast, it is not obvious why it should be differentiable.
+Therefore, there is a possibility that the minimum can occur where the derivative
+does not exist. Hence, it is necessary to study the values of A(s, t, a) along the
+boundaries of the different domains of definition. To accomplish this task, we view
+A as a bivariate function in s and t, with a parameter a. For each inequality in the
+list of conditions (5), the corresponding equation defines a line in R2 . For each such
+line, we proceed to determine the range of a for which the line intersects the triangle
+0 ≤ s ≤ t ≤ 1. On the resulting line segment, the pieces of A(s, t, a) are given by
+univariate polynomials, still involving the parameter a. Equating their derivatives
+to zero, we find all of the local minima on this line segment, which could give rise
+to local minima of A(s, t, a). After looking at all 16 lines, each of which splits into
+at most 70 segments, we find 225 candidates for minima. CAD confirms that none
+16                                                  Christoph Koutschan and Elaine Wong
+
+of them are actually smaller than the one given by m(a). This fact also becomes
+apparent by plotting these candidates against the function m(a), as shown in Figure 8
+(top part).
+    Finally, we should also check all points where any two lines defined by (5)
+intersect. We find 54 points that lie inside the triangle 0 ≤ s ≤ t ≤ 1, at least
+for certain choices of a. The value of A(s, t, a) at a particular point is given by a
+piecewise function depending on a. Assembling all pieces for all points, we obtain
+348 cases. For each of them, CAD confirms (rigorously!) that the value of A(s, t, a)
+does not go below m(a). A “non-rigorous proof” of this fact is shown in Figure 8
+(bottom part).
+    Summarizing, we have shown that, for each particular choice of a > 0, the
+minimum of the function A(s, t, a) on the triangle 0 ≤ s ≤ t ≤ 1 is given by m(a),
+and we have determined the location (s0, t0 ) where this minimum is attained. This
+immediately establishes an asymptotic lower bound for MGSTs on[n], as n goes to
+infinity.                                                                          
+
+    We wrap up this section with some remarks on the consquences of Lemma 4 and
+on what appears to be erratic (jumpy) behavior for some values of a in Figure 8.
+We assure the reader that it is not due to the amount of alcohol that was consumed
+throughout this meal, but rather an indication of the appearance and disappearance
+of certain admissible regions for the MGSTs as a changes.
+    First, we would like to note that Lemma 4 explains why the asymptotic formula
+for MGSTs for integral a ≥ 2 given in [1, 13, 14] does not specialize to the previously
+known case a = 1: this phenomenon is due to the piecewise definition of m(a), with
+a transition at 1 < α8 < 2. Geometrically speaking, α8 marks the point where the
+polygon 133 (see Figure 3) disappears, when a increases from 1 to 2, and s = s0 (a)
+and t = t0 (a) are updated constantly.
+    A second interesting  finding that follows from Lemma 4 is that there is a jump
+of s0 (a), t0 (a) at a = α4 = 0.5534...; the function m(a) however is continuous. In
+                 
+Figure 7 one sees that at a = α4 the functions of two local minima intersect, and
+therefore this point marks the jump from one branch to another one. In Figure 9 the
+situation is shown for two different values of a close to α4 : while the shaded area
+in both parts of the figure is almost the same, the values of s and t change quite
+dramatically. We invite the reader to play with such transitions in the accompanying
+electronic material [7].
+    In the next section, we bring up the fact that the coloring pattern of three blocks
+that we generously assumed for a > 0 does not actually give the global minimum
+on 0 < a < 1 over any 2-coloring of [n] and we take care to emphasize this in the
+statement of the theorems. This will therefore explain the erratic behavior at a = 1
+in both graphs of Figure 8.
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                      17
+
+
+         ✶ ✵
+
+
+
+
+         ✵ ☎
+
+
+
+
+         ✵ ✄
+
+
+
+
+         ✵ ✂
+
+
+
+
+         ✵ ✷
+
+
+
+
+                                                                                    ❛
+                      ✵ ✁        ✶ ✵        ✶ ✁        ✷ ✵        ✷ ✁        ✸ ✵
+
+
+
+
+         ✶ ✵
+
+
+
+
+         ✵ ☎
+
+
+
+
+         ✵ ✄
+
+
+
+
+         ✵ ✂
+
+
+
+
+         ✵ ✷
+
+
+
+
+                                                                                    ❛
+                      ✵ ✁        ✶ ✵        ✶ ✁        ✷ ✵        ✷ ✁        ✸ ✵
+
+
+
+
+Fig. 8 Global minimum of A(s, t, a) (red curve) compared to potential minima along lines (green
+curves, top part) and potential minima on intersection points (blue curves, bottom part).
+
+
+
+4 Exact bounds for generalized Schur triples
+
+In this section we apply the results from the last section, i.e., from the continuous
+setting, to the discrete enumeration problem of monochromatic generalized Schur
+triples (MGSTs). Hence, s and t are now integers with 1 ≤ s ≤ t ≤ n that describe
+the coloring Rs Bt−s Rn−t of [n]. Throughout this section we use the convention that
+a sum whose lower bound is greater than its upper bound is zero, i.e.,
+                        j
+                                   (
+                       Õ             f (i) + · · · + f ( j), if i ≤ j,
+                           f (x) =
+                       x=i
+                                     0,                      if i > j.
+
+  Analogous to Section 2 we use the notation M (a) to count MGSTs. More precisely,
+we define M (a) (n, s, t) and M (a) (n), as follows:
+18                                                          Christoph Koutschan and Elaine Wong
+
+       M (a) (n, s, t) := T = (x, y, x + bayc) ∈ [n]3 :
+                          
+
+                                T ∈ ([s] ∪ {t + 1, . . . , n})3 ∨ T ∈ {s + 1, . . . , t}3 ,
+
+             M (a) (n) :=     min M (a) (n, s, t).
+                            1≤s ≤t ≤n
+
+In contrast to the previous section, we will now mostly look at special cases for a,
+since we cannot hope to get an exact formula for the minimal number of MGSTs for
+general a ∈ R+ .
+
+Lemma 5 Let a ∈ R with a ≥ 1 and let n, s, t ∈ N with 1 ≤ s ≤ t ≤ n. Fur-
+thermore, assume that the inequalities as + t ≥ n, t ≥ as, and s + as ≤ t
+hold. Then the number M (a) (n, s, t) of monochromatic generalized Schur triples
+of [n] under the coloring Rs Bt−s Rn−t is given by
+      bs/ac
+       Õ s−Õbay c           b(t−s)/ac
+                               Õ t−Õ  bay c        b(n−t)/ac
+                                                      Õ n−Õ  bay c          bn/ac
+                                                                             Õ n−Õbay c
+                     1 +                    1 +                       1 +                  1.
+       y=1     x=1           y=s+1      x=s+1         y=1     x=t+1         y=t+1    x=1
+
+Moreover, the explicit list of these MGSTs (x, y, x + bayc) can be directly read off
+from the above formula.
+
+Proof Under the given assumptions, we have to consider monochromatic triples of
+types 111, 222, 313, and 133, see, e.g., Figure 3. Obviously, the four sums correspond
+exactly to these four cases. Note that if at > n, then the case 133 is not present,
+which is reflected by the fact that the corresponding sum is zero in this case.      
+
+   The assumed inequalities in Lemma 5 tell us that we are either in (R7 ) (when
+at > n) or in (R17 ) (when at ≤ n); these regions were introduced in Lemma 3. Recall
+α8 = 1.174559... from Lemma 4, and also that the global minimum of the area
+function A(s, t, a) is located in (R7 ) (when a ≥ α8 ) or in (R17 ) (when 1 ≤ a ≤ α8 ).
+
+Theorem 2 The minimal number of monochromatic generalized Schur triples of the
+form (x, y, x + 2y) that can be attained under any 2-coloring of [n] of the form
+Rs Bt−s Rn−t is                         2
+                                        n − 10n + 33
+                                                     
+                           M (2) (n) =                 .
+                                             44
+Proof For a = 2 we clearly have α8 ≤ a, and by Lemma 4 it follows that the optimal
+choice for s and t is expected around the point
+
+                            a+1      a2 + 2a + 2     3n 10n
+                                                         
+                    n· 2            , 2           =    ,      .
+                          a + 2a + 3 a + 2a + 3      11 11
+
+The three conditions 2s + t ≥ n, t ≥ 2s, 3s ≤ t are satisfied (at least for large n), and
+therefore we can use Lemma 5 to compute the exact number of MGSTs:
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                                              19
+
+                       bs/2c
+                       Õ s−2yÕ              b(t−s−1)/2c
+                                                Õ       t−2y
+                                                        Õ                 b(n−t)/2c
+                                                                             Õ n−2y Õ
+  M (2) (n, s, t) =                  1 +                           1 +                        1=
+                        y=1 x=1                y=s+1       x=s+1             y=1      x=t+1
+            s s−1     n−t n−t−1     t−s t−s−1
+                                   
+       =           +             +              + 2s2 − st + s.
+            2   2      2    2        2    2
+
+From now on, we proceed in an analogous fashion as in the proofs of Lemma 2 and
+Theorem 1. Empirically, we find that for each n ∈ N, the minimum of M (2) (n, s, t) is
+attained at
+                                             (
+                   3n + 1               10n      −1, if n = 22k + 10,
+                                    
+            s0 =            ,    t0 =        +
+                     11                  11      0,    otherwise.
+
+When we plug in s0 + i and t0 + j into the above formula for M (2) (n, s, t), we need
+to make a case distinction n = 22k + ` for 0 ≤ ` ≤ 21 in order to get rid of the
+floors. Moreover, we need to distinguish even and odd i (resp. j). Evaluating and
+simplifying
+
+       M (2) (22k + `, s0 + 2i1 + i2, t0 + 2 j1 + j2 ),                  0 ≤ ` ≤ 21, i2, j2 ∈ {0, 1},
+
+we obtain 88 polynomials in i1, j1, k. Applying CAD individually to each of these
+polynomials and by checking a few values explicitly (not unlike what we did in
+the proof of Lemma 5), one proves that the minimum is indeed attained at (s0, t0 ).
+Finally, one evaluates M (2) (22k + `, s0, t0 ) for all ` = 0, . . . , 21 and finds that it is
+                    1
+always of the form 44  n2 − 10n + δ` , where the values δ0, . . . , δ21 are
+          9 4 21 6 25 6 21 4 9
+       0, 44 , 11 , 44 , 11 , 44 , 11 , 44 , 11 , 44 , 0, 34 , 11
+                                                               5 5 8 13              2 13 8 5 5 3
+                                                                  , 44 , 11 , 44 , − 11 , 44 , 11 , 44 , 11 , 4 .
+
+Since the largest value is 34 and since the smallest value is greater than − 14 (i.e., all
+values δ` lie inside an interval of length 1), the claimed formula follows.
+   One last detail: we still have to examine for which n the conditions 2s + t ≥ n,
+t ≥ 2s, 3s ≤ t are satisfied, as it could happen that for small n the point (s0, t0 ) lies
+not inside the correct region (R17 ), due to the rounding errors. With the (somewhat
+generous) assumptions 3n+1                3n+1       10n           10n
+                           11 − 1 ≤ s ≤ 11 and 11 − 2 ≤ t ≤ 11 we find that the
+above conditions are satisfied for all n ≥ 25. For the remaining values n < 25, the
+claimed formula can be verified by an explicit computation.                             
+
+Theorem 3 The minimal number of monochromatic generalized Schur triples of the
+form (x, y, x + 3y) that can be attained under any 2-coloring of [n] of the form
+Rs Bt−s Rn−t is
+
+               2               1,                            if n = 54k + 36,
+                    18n + 101
+                                
+               n  −
+                                
+      M (n) =                  + −1,
+       (3)
+                                
+                                
+                                                                if n = 54k + 30 or n = 54k + 42,
+                     108
+                                 0,
+                                
+                                                                otherwise.
+                                
+                                
+20                                                      Christoph Koutschan and Elaine Wong
+
+Proof For a = 3, it follows by Lemma 4 that the optimal choice for s and t is
+expected around the point
+
+                          a+1     a2 + 2a + 2     4n 17n
+                                                      
+                  n· 2           , 2           =    ,      .
+                       a + 2a + 3 a + 2a + 3      18 18
+
+This means that the proof will require 18 · a = 54 case distinctions n = 54k + ` for
+0 ≤ ` ≤ 53. Empirically, we find that for each n ∈ N, the minimum of M (3) (n, s, t)
+is attained at
+                       (
+                      4n       1, if n = 54k + 18,
+               s0 =       −
+                      18       0, otherwise,
+                             1,        if n = 9k + i for i ∈ {3, 4, 7, 8},
+                       17n
+                            
+                             
+                  t0 =
+                             
+                             
+                            − 2,         if n = 54k + 18,
+                        18
+                              0,        otherwise.
+                             
+                             
+                             
+Applying CAD to the 486 polynomials
+
+     M (3) (54k + `, s0 + 3i1 + i2, t0 + 3 j1 + j2 ),   0 ≤ ` ≤ 53, i2, j2 ∈ {0, 1, 2},
+
+proves that our choice of (s0, t0 ) locates the minimum. Evaluating M (n, 1s0, t0 ) for
+                                                                         (3)
+                           1     2
+n = 54k + `, one obtains 108 n − 18n + δ` , where δ36 = 1, δ30 = δ42 = − 3 , and all
+                             1
+remaining δ` range from − 27    to 101
+                                    108 . Hence, the claimed formula follows.         
+
+Theorem 4 The minimal number of monochromatic generalized Schur triples of the
+form (x, y, x + 4y) that can be attained under any 2-coloring of [n] of the form
+Rs Bt−s Rn−t is
+                       2              (
+                       n − 28n + 245       1, if n = 108k + i for i ∈ I,
+           M (n) =
+              (4)
+                                        −
+                            216            0, otherwise,
+
+where I = {0, 1, 27, 28, 43, 47, 48, 53, 58, 63, 67, 68, 69, 73, 78, 83, 88, 89, 93}.
+
+Proof For a = 4, it follows by Lemma 4 that the optimal choice for s and t is
+expected around the point
+
+                          a+1      a2 + 2a + 2     5n 26n
+                                                       
+                  n· 2           ,              =    ,      .
+                       a + 2a + 3 a2 + 2a + 3      27 27
+
+This means that the proof will require 27 · a = 108 case distinctions of the form
+n = 108k +` for 0 ≤ ` ≤ 107. Empirically, we find that for each n ∈ N, the minimum
+of M (4) (n, s, t) is attained at
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                                         21
+
+      ②                                                  ②
+                ✶✸✸                                                    ✶✸✸
+
+
+    ✆ ✵                                                ✆ ✵
+
+
+
+
+    ✵ ☎                                                ✵ ☎
+                                      ✸✸✸
+
+
+
+    ✵ ✄                                                ✵ ✄
+
+
+
+                                                                             ✷✷✷
+    ✵ ✂                                                ✵ ✂
+                      ✷✷✷
+
+
+
+    ✵ ✁                                                ✵ ✁
+                                                               ✶✶✶
+
+          ✶✶✶                          ✸✶✸
+                                                                                               ✸✶✸
+                                                   ①                                                       ①
+                ✵ ✁       ✵ ✂   ✵ ✄    ✵ ☎   ✆ ✵                 ✵ ✁     ✵ ✂       ✵ ✄   ✵ ☎         ✆ ✵
+
+
+
+
+Fig. 9 The red and blue polygons correspond to monochromatic generalized Schur triples for
+a = 12 , s = 19
+             4        12
+                , t = 19 (left) and a = 0.56, s = 0.377, t = 0.841 (right).
+
+
+
+                            −1, if n = 108k + 28,
+                  5n − 4
+                           
+                            
+           s0 =           + 1,
+                            
+                            
+                                    if n = 108k + i for i ∈ {0, 87, 103},
+                    27
+                             0,    otherwise.
+                            
+                            
+                            
+                                −1, if n = 108k + i for i ∈ {28, 33, 38, 43},
+                               
+                               
+                               
+                                 1,    if n = 108k + i
+                               
+                            
+                  26n − 34
+                              
+                               
+           t0 =             +
+                               
+                               
+                                        for i ∈ {1, 77, 78, 82, 83, 88, 93, 98, 104},
+                     27
+                                 2,    if n = 108k + i for i ∈ {0, 87, 103},
+                               
+                               
+                               
+                               
+                               
+                                0,    otherwise.
+                               
+                               
+                               
+Applying CAD to the 1728 polynomials
+
+   M (4) (108k + `, s0 + 4i1 + i2, t0 + 4 j1 + j2 ),         0 ≤ ` ≤ 107, i2, j2 ∈ {0, 1, 2, 3},
+
+proves that our choice of (s0, t0 ) locates the minimum. Evaluating M (4) (n, s0, t0 ) for
+                                                                          1
+n = 108k + `, 0 ≤ ` ≤ 107, one obtains 108 polynomials of the form 216       n2 − 28n +
+δ` . At this point, the analysis deviates a bit from the previous two theorems, because
+we observe that the range of the computed δ` ’s is much larger than 1. Therefore, we
+would like to choose an appropriate interval to contain the largest number of δ` such
+that we minimize the number of exceptional cases (i.e., the necessary corrections
+resulting from applying the floor function to numbers that are out of range).
+                                                                            29
+    To accomplish this, we find that shifting all of the values down by 216    gives the
+minimum number (19, to be precise) of δ` that are not within range (i.e., not in
+[0, 1)). We now realize that these are the values that give us our desired count, so we
+add 1 to make sure it is recognized by the floor function. Hence, the optimal delta is
+ 29          245
+216 + 1 = 216 . Finally, for each of the nineteen δ` ’s that are out of bounds (in this
+case, less than 0), we remove 1 and this gives us our claimed formula.                   
+22                                                        Christoph Koutschan and Elaine Wong
+
+Theorem 5 The minimal     number of monochromatic generalized Schur triples of the
+form x, y, x + b 12 yc that can be attained under any 2-coloring of [n] of the form
+                      
+Rs Bt−s Rn−t is given by
+
+                                        1,       if n = 38k + 18 or n = 38k + 20,
+                            15n2 + 72
+                                       
+                                        
+                      (n) =            + −1,
+              (1/2)
+                                        
+                                        
+          M                                        if n = 38k + 19,
+                               76
+                                         0,
+                                        
+                                                   otherwise.
+                                        
+                                        
+
+Proof For a = 12 , it follows by Lemma 4 that the optimal choice for s and t is
+expected around the point
+
+                 −2a2 + a + 1       −2a3 + a2 + 4a + 1     4n 12n
+                                                                
+         n·                       ,                     =     ,      .
+              −4a3 + 5a2 + 6a + 1 −4a3 + 5a2 + 6a + 1      19 19
+
+For this choice of parameters we end up in region (R69 ) (see Figure 6). Under the
+conditions that characterize this region, more precisely
+                                 n     2n         n
+                                   ≤t≤    ∧ t−s ≤   ∧ 2s ≤ t,
+                                 2      3         2
+the number of MGSTs is given by
+
+                           Õ   by/2c
+                           s s−Õ        t
+                                        Õ   by/2c
+                                          t−Õ            by/2c
+                                                     s n−Õ
+                                                     Õ
+     M (1/2) (n, s, t) =            1 +          1 +          1+
+                           y=1    x=1    y=s+1 x=s+1        y=1   x=t+1
+                                                  n
+                                                  Õ           s
+                                                              Õ           2n−2t−1
+                                                                            Õ n−Õ by/2c
+                                            +                      1 +                    1.
+                                                y=2t−2s+1 x=t+1− by/2c    y=t+1   x=t+1
+
+The five double sums correspond to the cases 111, 222, 313, 133, 333, respectively,
+and the summation ranges are chosen such that they actually agree with the first two
+coordinates of the monochromatic triples in question, see Figure 9.
+    In order to eliminate all floor functions, a case distinction n = 38k + ` is made. It
+is conjectured that the minimum is attained at (s, t) = (s0, t0 ) with
+                                        (
+                                4n + 7      1, if n = 19k + 17,
+                              
+                        s0 =            +
+                                  19        0, otherwise,
+                                         (
+                                12n + 6       1, if n = 19k + 4,
+                              
+                        t0 =              +
+                                   19         0, otherwise.
+
+This conjecture is proven by case distinction and CAD, as in Theorem 2. As a final
+result, one obtains the claimed formula, see [7] for the details.               
+   It has to be noted that all results presented so far in this section (Theorems 2–5)
+are based on the assumption of the optimal coloring being of the form Rs Bt−s Rn−t .
+While we have strong evidence that this assumption is valid for a > 1 (and in fact
+Exact Lower Bounds for Monochromatic Schur Triples and Generalizations                       23
+
+we know it to be true [10] for a = 1), it seems to be inappropriate for 0 < a < 1.
+More concretely, we can construct explicit examples where we get fewer MGSTs for
+a = 12 than predicted in Theorem 5: the first instance is n = 4, where Theorem 5
+yields four MGSTs for the coloring RBBR, namely (1, 1, 1), (4, 1, 4), (2, 2, 3), (2, 3, 3),
+but where the better coloring RBRB exists, that allows only three MGSTs, namely
+(1, 1, 1), (3, 1, 3), and (2, 4, 4). Note, however, that this is not a counter-example to the
+theorem because the coloring RBRB is not of the form Rs Bt−s Rn−t .
+    We close this section by stating a conjecture about what we believe is the true
+minimum for a = 12 .
+Conjecture 1 For n ≥ 12, the minimal  number of monochromatic generalized Schur
+triples of the form x, y, x + b 12 yc that can be attained under any 2-coloring of [n]
+is given by                             2
+                                         n +5
+                                               
+                                                 ,
+                                            6
+and it occurs at the coloring Rs Bt−s Ru−t B n−u for
+
+                       n+3                n+1                        5n + 3
+                                                                       
+                 s=           ,     t=            ,         u=                .
+                         6                  2                          6
+
+   Curiously, the conjectured formula is not valid for n = 11, where it would give a
+minimum number of 21 MGSTs with a four-block coloring. The true minimum is 20
+and it is attained at the coloring RBRBBRRBRBB.
+
+
+
+5 Conclusions and outlook
+
+    In this paper we have presented, for the first time, exact formulas for the mini-
+mum number of monochromatic (generalized) Schur triples. We give such formulas
+explicitly only for the few cases a = 1, 2, 3, 4, but we want to point out that we could
+do many more special cases, say a = 5, 6, 7, . . . or a = 23 , 54 , . . . , based on the general
+analysis carried out in Section 3. In fact, the proofs would be done in completely
+analogous fashion, requiring only little human interaction, but an increasing amount
+of computation time. In this sense, our paper contains a hidden treasure, which is an
+infinite set of theorems that just have to be unveiled.
+    For future research, we propose to look more closely at the cases of generalized
+Schur triples (x, y, x + bayc) with 0 < a < 1. Our analysis is based on the assumption
+that the optimal coloring that produces the least number of monochromatic triples
+consists of three blocks. Computational experiments suggest that this assumption
+is not valid for 0 < a < 1. For example, we believe that four blocks are necessary
+to capture the minimum in the case a = 12 , as conjectured in the previous section.
+For some less nice rational numbers a < 1 we were even not able to detect a block
+pattern in the optimal coloring, but that may be an artifact due to the limited size of n
+for which we can do exhaustive searches (note that there are 2n possible colorings).
+24                                                       Christoph Koutschan and Elaine Wong
+
+   Our results are heavily based on symbolic computation techniques, such as cylin-
+drical algebraic decomposition and symbolic summation. Often our proofs require
+case distinctions into several dozens or even several hundred cases, and it would be
+too tedious to check all of them by hand. The reader should be convinced by now
+that symbolic computation can be very useful and that it could be adapted to solve
+problems in other areas of mathematics. We provide all details of our calculations in
+the supplementary electronic material [7], which we hope is instructive for readers
+who would like to become more acquainted with the techniques that we used here.
+
+Acknowledgment. We would like to thank our colleagues Thotsaporn Thanati-
+panonda, Thibaut Verron, Herwig Hauser, and Carsten Schneider for inspiring dis-
+cussions, comments, and encouragement. The first author was supported by the
+Austrian Science Fund (FWF): P29467-N32. The second author was supported by
+the Austrian Science Fund (FWF): F5011-N15.
+
+
+
+References
+
+ 1. Steve Butler, Kevin P. Costello, and Ron Graham. Finding patterns avoiding many monochro-
+    matic constellations. Experimental Mathematics, 19(4):399–411, 2010.
+ 2. George E. Collins. Quantifier elimination for the elementary theory of real closed fields by
+    cylindrical algebraic decomposition. Lecture Notes in Computer Science, 33:134–183, 1975.
+ 3. Boris A. Datskovsky. On the number of monochromatic Schur triples. Advances in Applied
+    Mathematics, 31(1):193–198, 2003.
+ 4. Paul Erdős and George Szekeres. A combinatorial problem in geometry. Compositio Mathe-
+    matica, 2:463–470, 1935.
+ 5. Adolph Goodman. On sets of acquaintances and strangers at any party. The American
+    Mathematical Monthly, 66(9):778–783, 1959.
+ 6. Ronald Graham, Vojtech Rödl, and Andrzej Ruciński. On schur properties of random subsets
+    of integers. Journal of Number Theory, 61:388–408, 1996.
+ 7. Christoph Koutschan and Elaine Wong. Mathematica notebook SchurTriples.nb, 2019.
+    http://www.koutschan.de/data/schur/.
+ 8. Bruce Landman and Aaron Robertson. Ramsey Theory on the Integers. AMS, 2004.
+ 9. Aaron Robertson and Doron Zeilberger. A 2-coloring of [1, N ] can have (1/22)N 2 + O(N )
+    monochromatic Schur triples, but not less! Electronic Journal of Combinatorics, 5:1–4, 1998.
+10. Tomasz Schoen. The number of monochromatic Schur triples. European Journal of Combi-
+    natorics, 20(8):855–866, 1999.
+11. Issai Schur. Über die Kongruenz x m + y m ≡ z m (mod. p). Jahresbericht der Deutschen
+    Mathematiker-Vereinigung, 25:114–116, 1917.
+12. Neil J. A. Sloane. The on-line encyclopedia of integer sequences. OEIS Foundation Inc.,
+    http://oeis.org.
+13. Thotsaporn Thanatipanonda. On the monochromatic Schur triples type problem. Electronic
+    Journal of Combinatorics, 16:1–12, 2009. article #R14.
+14. Thotsaporn Thanatipanonda and Elaine Wong. On the minimum number of monochromatic
+    generalized Schur triples. Electronic Journal of Combinatorics, 24(2), 2017. article #P2.20.
+15. Bartel Leedert van der Waerden. Beweis einer Baudetschen Vermutung. Nieuw. Arch. Wisk.,
+    15:212–216, 1927.
+16. Yukun Yao and Doron Zeilberger. Numerical and symbolic studies of the peaceable queens
+    problem. Experimental Mathematics, 2019. preprint on arXiv:1902.05886.
+
