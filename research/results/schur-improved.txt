@@ -1,0 +1,5 @@
+r=3 blocks [(20, 1), (28, 2), (4, 1), (56, 3), (2, 1), (22, 2), (2, 1)] sum 134
+  density 1/134 =1/134 ; greedy 47/6238=1/132.72 ; improved: True
+  as multiple of n^2/276 (Mao et al. 2024 scale): 2.0597014925373136 (published upper 2.08)
+r=4 blocks [(56, 2), (76, 3), (10, 2), (150, 0), (4, 2), (60, 3), (4, 2), (364, 1), (58, 3), (144, 0), (58, 3)] sum 984
+  density 1/984 =1/984 ; greedy ~1/963.3176 ; improved: True

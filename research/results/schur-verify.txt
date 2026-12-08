@@ -1,0 +1,9 @@
+exact density of 20,28,4,56,2,22,2 : 1/134 134.0
+conjecture 47/6238 = 0.007534466175056108  strictly below conjecture: True
+n=134: triples=129, n^2/triples=139.194, n^2/134=134.0, 47n^2/6238=135.3
+n=268: triples=526, n^2/triples=136.548, n^2/134=536.0, 47n^2/6238=541.2
+n=536: triples=2124, n^2/triples=135.262, n^2/134=2144.0, 47n^2/6238=2164.6
+n=1072: triples=8536, n^2/triples=134.628, n^2/134=8576.0, 47n^2/6238=8658.5
+n=2144: triples=34224, n^2/triples=134.313, n^2/134=34304.0, 47n^2/6238=34634.0
+greedy n=3119: triples=73167, n^2/triples=132.958
+new    n=3082: triples=70771, n^2/triples=134.218
